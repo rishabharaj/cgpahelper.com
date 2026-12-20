@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import { gradingSystems } from '../data/grading-systems.js';
 
-const title = 'FREE CGPA Calculator — GPA & CGPA Calculator | CGPAHelper';
-const description = 'Calculate your Semester GPA (SGPA) and Cumulative GPA (CGPA) in real time. Convert CGPA to percentage with official university scales.';
+const title = 'CGPA Calculator — Calculate CGPA, SGPA & Percentage Online';
+const description = 'Calculate your Cumulative GPA (CGPA) and Semester GPA (SGPA) in real time, and convert CGPA to percentage using official university scales.';
 
 const sgpaFaqs = [
   { question: 'What is SGPA and how is it different from CGPA?', answer: 'SGPA (Semester Grade Point Average) measures your academic performance for a single semester. CGPA (Cumulative Grade Point Average) is the weighted average across all semesters. SGPA focuses on one semester\'s courses, while CGPA combines all semesters.' },
@@ -51,13 +51,17 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 <Layout
   title={title}
   description={description}
-  canonicalPath="/cgpa-calculator"
+  canonicalPath="/cgpa-calculator/"
   keywords="cgpa calculator, sgpa calculator, cumulative gpa calculator, semester gpa calculator, cgpa to percentage, cgpa to percentage converter, sgpa to cgpa"
   faqs={[...cgpaFaqs, ...sgpaFaqs, ...percentageFaqs]}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'CGPA Calculator', url: '/cgpa-calculator' }
+    { name: 'CGPA Calculator', url: '/cgpa-calculator/' }
   ]}
+  webApp={{
+    name: 'CGPA Helper — Cumulative GPA & SGPA Calculator',
+    description: description
+  }}
 >
   <!-- ── Breadcrumb ── -->
   <nav aria-label="Breadcrumb" class="container-page pt-6 pb-2">
@@ -100,8 +104,8 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       </div>
     </div>
 
-    <!-- CGPA Header -->
-    <div id="header-cgpa" class="tab-header hidden">
+    <!-- CGPA Header (visible by default in SSR HTML for crawlers & zero CLS) -->
+    <div id="header-cgpa" class="tab-header">
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.15] mb-3">
         CGPA <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Calculator</span>
       </h1>
@@ -697,7 +701,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       </div>
 
       <!-- FAQ CGPA Panel -->
-      <div id="faq-panel-cgpa" class="faq-panel hidden max-w-2xl mx-auto space-y-3">
+      <div id="faq-panel-cgpa" class="faq-panel max-w-2xl mx-auto space-y-3">
         {cgpaFaqs.map((faq) => (
           <details class="group bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
             <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
@@ -739,7 +743,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       <h2 class="text-2xl font-semibold tracking-tight text-center mb-8">Related GPA Calculators & Guides</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Card 1 -->
-        <a href="/universal-gpa-converter" class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md">
+        <a href="/universal-gpa-converter/" class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md">
           <h3 class="font-bold text-neutral-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1.5">
             🌍 Universal GPA Converter
             <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -751,7 +755,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
           </p>
         </a>
         <!-- Card 2 -->
-        <a href="/cgpa-to-gpa-calculator" class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md">
+        <a href="/cgpa-to-gpa-calculator/" class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md">
           <h3 class="font-bold text-neutral-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1.5">
             🎓 CGPA to GPA Converter
             <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -763,7 +767,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
           </p>
         </a>
         <!-- Card 3 -->
-        <a href="/cgpa-vs-sgpa" class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md sm:col-span-2 lg:col-span-1">
+        <a href="/cgpa-vs-sgpa/" class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md sm:col-span-2 lg:col-span-1">
           <h3 class="font-bold text-neutral-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1.5">
             🔑 CGPA vs SGPA Comparison
             <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -776,7 +780,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
         </a>
       </div>
       <div class="mt-8 text-center">
-        <a href="/universities" class="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+        <a href="/universities/" class="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
           Browse all supported universities & boards
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -866,7 +870,6 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 </style>
 
 <script>
-  import { jsPDF } from 'jspdf';
   import { 
     gradingSystems, 
     conversionRules, 
@@ -1688,6 +1691,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     `;
 
     try {
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pageWidth = doc.internal.pageSize.getWidth();
       const margin = 20;

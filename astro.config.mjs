@@ -5,18 +5,20 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://cgpahelper.com',
+  trailingSlash: 'always',
   integrations: [
     sitemap({
       filter: (page) => {
         const exclude = [
           '/404',
           '/500',
-          '/sgpa-calculator',
-          '/cgpa-to-percentage',
-          '/percentage-to-cgpa',
           '/board-cgpa-calculator'
         ];
         return !exclude.some((path) => page.endsWith(path) || page.endsWith(path + '/'));
+      },
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
       }
     })
   ],

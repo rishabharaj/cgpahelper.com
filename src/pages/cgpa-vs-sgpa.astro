@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { gradingSystems } from '../data/grading-systems.js';
 
-const title = 'Free CGPA vs SGPA Guide — What is CGPA? CGPA Full Form, Meaning & GPA Differences';
+const title = 'CGPA vs SGPA Guide — Difference, Full Form, Formula & Simulator';
 const description = 'Understand CGPA meaning, the difference between CGPA vs GPA and CGPA vs SGPA, and step-by-step formulas to convert SGPA to CGPA.';
 
 const faqs = [
@@ -48,13 +48,17 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 <Layout
   title={title}
   description={description}
-  canonicalPath="/cgpa-vs-sgpa"
+  canonicalPath="/cgpa-vs-sgpa/"
   keywords="cgpa vs sgpa, difference between cgpa and sgpa, what is cgpa, sgpa to cgpa formula, cgpa meaning, sgpa meaning, cumulative gpa vs semester gpa"
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'CGPA vs SGPA Guide', url: '/cgpa-vs-sgpa' }
+    { name: 'CGPA vs SGPA Guide', url: '/cgpa-vs-sgpa/' }
   ]}
+  webApp={{
+    name: 'CGPA vs SGPA Interactive Simulator',
+    description: description
+  }}
 >
   <div class="container-page py-10 md:py-16">
 
@@ -466,7 +470,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
           How CGPA and SGPA Are Used in Higher Education Admissions
         </h3>
         <p>
-          For graduate studies (such as MS or MBA applications), admission panels look at both metrics but place different weights on them. Your overall CGPA represents your complete academic history. However, a student who had a weak start in Semester 1 (low SGPA) but showed a steady upward trend in subsequent semesters (rising SGPAs) is viewed very favourably. This shows resilience and adaptability. If you are preparing for international applications, check out our <a href="/cgpa-to-gpa-calculator" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA to GPA Converter</a> to translate your scores to the US scale.
+          For graduate studies (such as MS or MBA applications), admission panels look at both metrics but place different weights on them. Your overall CGPA represents your complete academic history. However, a student who had a weak start in Semester 1 (low SGPA) but showed a steady upward trend in subsequent semesters (rising SGPAs) is viewed very favourably. This shows resilience and adaptability. If you are preparing for international applications, check out our <a href="/cgpa-to-gpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA to GPA Converter</a> to translate your scores to the US scale.
         </p>
 
         <h3 class="text-xl font-semibold text-neutral-900 dark:text-white mt-8 mb-2">
@@ -486,7 +490,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
           Target SGPA = ((Target CGPA × Total Cumulative Credits) - (Current CGPA × Current Credits)) ÷ Upcoming Credits
         </div>
         <p>
-          To manage these calculations easily, we recommend using our dedicated <a href="/cgpa-calculator" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA Calculator</a> and <a href="/cgpa-calculator?tab=sgpa" class="text-indigo-600 dark:text-indigo-400 hover:underline">SGPA Calculator</a>. Keeping track of these scores regularly prevents unexpected drops. If your college reports results in percentages, use our <a href="/cgpa-calculator?tab=percentage&mode=to-percentage" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA to Percentage tool</a> to maintain an accurate record of your equivalent marks.
+          To manage these calculations easily, we recommend using our dedicated <a href="/cgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA Calculator</a> and <a href="/sgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">SGPA Calculator</a>. Keeping track of these scores regularly prevents unexpected drops. If your college reports results in percentages, use our <a href="/cgpa-to-percentage/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA to Percentage tool</a> to maintain an accurate record of your equivalent marks.
         </p>
 
         <h3 class="text-xl font-semibold text-neutral-900 dark:text-white mt-8 mb-2">
@@ -536,7 +540,6 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 </Layout>
 
 <script>
-  import { jsPDF } from 'jspdf';
   import { gradingSystems, getGradeClassification } from '../data/grading-systems.js';
 
   // ── DOM References ──
@@ -746,6 +749,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     `;
 
     try {
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pageWidth = doc.internal.pageSize.getWidth();
       const margin = 20;

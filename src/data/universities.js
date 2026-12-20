@@ -1090,5 +1090,607 @@ export const universities = [
     est: '1991',
     system: 'my-4-0',
     website: 'https://ku.edu.np'
+  },
+  // Additional High-Demand Indian Universities (GSC Recovery & Top Search Volume)
+  {
+    slug: 'makaut-cgpa-calculator',
+    abbreviation: 'MAKAUT',
+    name: 'Maulana Abul Kalam Azad University of Technology (MAKAUT / WBUT)',
+    location: 'Kolkata, West Bengal, India',
+    country: 'India',
+    description: 'MAKAUT (formerly WBUT) is the premier public state technical university of West Bengal, affiliating over 200 engineering, management, and pharmacy colleges.',
+    est: '2000',
+    system: 'cbse-ugc-india',
+    website: 'https://makautwb.ac.in'
+  },
+  {
+    slug: 'mdu-cgpa-calculator',
+    abbreviation: 'MDU',
+    name: 'Maharshi Dayanand University (MDU Rohtak)',
+    location: 'Rohtak, Haryana, India',
+    country: 'India',
+    description: 'Maharshi Dayanand University (MDU) is a NAAC A+ state university in Rohtak, Haryana, offering undergraduate and postgraduate programs across hundreds of affiliated colleges.',
+    est: '1976',
+    system: 'cbse-ugc-india',
+    website: 'https://mdu.ac.in'
+  },
+  {
+    slug: 'csvtu-cgpa-calculator',
+    abbreviation: 'CSVTU',
+    name: 'Chhattisgarh Swami Vivekanand Technical University',
+    location: 'Bhilai, Chhattisgarh, India',
+    country: 'India',
+    description: 'CSVTU Bhilai is the state technological university of Chhattisgarh regulating engineering, diploma, pharmacy, and management institutions across the state.',
+    est: '2005',
+    system: 'cbse-ugc-india',
+    website: 'https://csvtu.ac.in'
+  },
+  {
+    slug: 'dbatu-cgpa-calculator',
+    abbreviation: 'DBATU',
+    name: 'Dr. Babasaheb Ambedkar Technological University',
+    location: 'Lonere, Maharashtra, India',
+    country: 'India',
+    description: 'DBATU Lonere is the statutory state technological university of Maharashtra overseeing engineering, architecture, and pharmacy colleges across the state.',
+    est: '1989',
+    system: 'cbse-ugc-india',
+    website: 'https://dbatu.ac.in'
+  },
+  {
+    slug: 'sgbau-cgpa-calculator',
+    abbreviation: 'SGBAU',
+    name: 'Sant Gadge Baba Amravati University',
+    location: 'Amravati, Maharashtra, India',
+    country: 'India',
+    description: 'Sant Gadge Baba Amravati University (SGBAU) is a major public state university in Maharashtra serving the Vidarbha region across engineering, arts, science, and commerce.',
+    est: '1983',
+    system: 'cbse-ugc-india',
+    website: 'https://sgbau.ac.in'
+  },
+  {
+    slug: 'ptu-cgpa-calculator',
+    abbreviation: 'PTU',
+    name: 'I.K. Gujral Punjab Technical University (IKGPTU)',
+    location: 'Kapurthala, Punjab, India',
+    country: 'India',
+    description: 'IKGPTU (formerly PTU Jalandhar) is Punjab\'s flagship state technical university overseeing engineering, management, and pharmacy colleges.',
+    est: '1997',
+    system: 'cbse-ugc-india',
+    website: 'https://ptu.ac.in'
+  },
+  {
+    slug: 'kiit-cgpa-calculator',
+    abbreviation: 'KIIT',
+    name: 'Kalinga Institute of Industrial Technology (KIIT)',
+    location: 'Bhubaneswar, Odisha, India',
+    country: 'India',
+    description: 'KIIT Deemed to be University is an Institution of Eminence in Bhubaneswar, Odisha, widely recognized for engineering, law, management, and medical programs.',
+    est: '1992',
+    system: 'cbse-ugc-india',
+    website: 'https://kiit.ac.in'
+  },
+  {
+    slug: 'geu-cgpa-calculator',
+    abbreviation: 'GEU',
+    name: 'Graphic Era Deemed to be University',
+    location: 'Dehradun, Uttarakhand, India',
+    country: 'India',
+    description: 'Graphic Era University (GEU) is a leading private deemed university in Dehradun known for computer science, engineering, and strong campus placements.',
+    est: '1993',
+    system: 'cbse-ugc-india',
+    website: 'https://geu.ac.in'
+  },
+  {
+    slug: 'upes-cgpa-calculator',
+    abbreviation: 'UPES',
+    name: 'University of Petroleum and Energy Studies (UPES)',
+    location: 'Dehradun, Uttarakhand, India',
+    country: 'India',
+    description: 'UPES Dehradun is a multidisciplinary private university specializing in engineering, energy, law, design, computer science, and business programs.',
+    est: '2003',
+    system: 'cbse-ugc-india',
+    website: 'https://www.upes.ac.in'
+  },
+  {
+    slug: 'smu-cgpa-calculator',
+    abbreviation: 'SMU',
+    name: 'Sikkim Manipal University',
+    location: 'Gangtok, Sikkim, India',
+    country: 'India',
+    description: 'Sikkim Manipal University (SMU) is a prominent public-private university in Sikkim offering engineering (SMIT), medical sciences, and online degree programs.',
+    est: '1995',
+    system: 'cbse-ugc-india',
+    website: 'https://smu.edu.in'
+  },
+  {
+    slug: 'kl-university-cgpa-calculator',
+    abbreviation: 'KL University',
+    name: 'Koneru Lakshmaiah Education Foundation (KL University)',
+    location: 'Vaddeswaram, Andhra Pradesh, India',
+    country: 'India',
+    description: 'KL University (KLEF) is a NAAC A++ deemed university near Vijayawada known for engineering, architecture, management, and flexible credit grading.',
+    est: '1980',
+    system: 'cbse-ugc-india',
+    website: 'https://www.kluniversity.in'
+  },
+  {
+    slug: 'nit-trichy-cgpa-calculator',
+    abbreviation: 'NIT Trichy',
+    name: 'National Institute of Technology Tiruchirappalli',
+    location: 'Tiruchirappalli, Tamil Nadu, India',
+    country: 'India',
+    description: 'NIT Trichy (NITT) is India\'s top-ranked National Institute of Technology and an Institute of National Importance renowned for engineering and architecture.',
+    est: '1964',
+    system: 'cbse-ugc-india',
+    website: 'https://www.nitt.edu'
+  },
+  {
+    slug: 'nit-rourkela-cgpa-calculator',
+    abbreviation: 'NIT Rourkela',
+    name: 'National Institute of Technology Rourkela',
+    location: 'Rourkela, Odisha, India',
+    country: 'India',
+    description: 'NIT Rourkela (NITRKL) is a premier Institute of National Importance in Odisha offering B.Tech, M.Tech, M.Sc, and doctoral programs on a 10-point CGPA scale.',
+    est: '1961',
+    system: 'cbse-ugc-india',
+    website: 'https://www.nitrkl.ac.in'
+  },
+  {
+    slug: 'nit-warangal-cgpa-calculator',
+    abbreviation: 'NIT Warangal',
+    name: 'National Institute of Technology Warangal',
+    location: 'Warangal, Telangana, India',
+    country: 'India',
+    description: 'NIT Warangal (NITW) is the first Regional Engineering College established in India and a premier Institute of National Importance for engineering and sciences.',
+    est: '1959',
+    system: 'cbse-ugc-india',
+    website: 'https://www.nitw.ac.in'
+  },
+  {
+    slug: 'nit-surathkal-cgpa-calculator',
+    abbreviation: 'NITK Surathkal',
+    name: 'National Institute of Technology Karnataka, Surathkal',
+    location: 'Mangaluru, Karnataka, India',
+    country: 'India',
+    description: 'NITK Surathkal is one of India\'s top public technical universities located on the coast of Karnataka, known for rigorous academics and global placements.',
+    est: '1960',
+    system: 'cbse-ugc-india',
+    website: 'https://www.nitk.ac.in'
+  },
+  {
+    slug: 'nit-calicut-cgpa-calculator',
+    abbreviation: 'NIT Calicut',
+    name: 'National Institute of Technology Calicut',
+    location: 'Kozhikode, Kerala, India',
+    country: 'India',
+    description: 'NIT Calicut (NITC) is a premier Institute of National Importance in Kerala offering undergraduate and postgraduate degrees in engineering and architecture.',
+    est: '1961',
+    system: 'cbse-ugc-india',
+    website: 'https://nitc.ac.in'
+  },
+  {
+    slug: 'iiit-hyderabad-cgpa-calculator',
+    abbreviation: 'IIIT Hyderabad',
+    name: 'International Institute of Information Technology, Hyderabad',
+    location: 'Hyderabad, Telangana, India',
+    country: 'India',
+    description: 'IIIT Hyderabad (IIITH) is a leading autonomous research university globally acclaimed for computer science, AI, robotics, and electronics engineering.',
+    est: '1998',
+    system: 'cbse-ugc-india',
+    website: 'https://www.iiit.ac.in'
+  },
+  {
+    slug: 'dit-cgpa-calculator',
+    abbreviation: 'DIT University',
+    name: 'DIT University Dehradun',
+    location: 'Dehradun, Uttarakhand, India',
+    country: 'India',
+    description: 'DIT University is a well-known private university in Dehradun offering engineering, architecture, pharmacy, and management programs.',
+    est: '1998',
+    system: 'cbse-ugc-india',
+    website: 'https://www.dituniversity.edu.in'
+  },
+  {
+    slug: 'amrita-cgpa-calculator',
+    abbreviation: 'Amrita',
+    name: 'Amrita Vishwa Vidyapeetham',
+    location: 'Coimbatore, Tamil Nadu, India',
+    country: 'India',
+    description: 'Amrita Vishwa Vidyapeetham is a top-ranked multi-campus deemed research university in India with campuses in Coimbatore, Amritapuri, Bengaluru, Chennai, and Kochi.',
+    est: '1994',
+    system: 'cbse-ugc-india',
+    website: 'https://www.amrita.edu'
+  },
+  {
+    slug: 'kashmir-university-cgpa-calculator',
+    abbreviation: 'Kashmir Univ',
+    name: 'University of Kashmir',
+    location: 'Srinagar, Jammu & Kashmir, India',
+    country: 'India',
+    description: 'The University of Kashmir is a NAAC A+ public university in Srinagar offering CBCS undergraduate, postgraduate, and research degrees across Jammu & Kashmir.',
+    est: '1948',
+    system: 'cbse-ugc-india',
+    website: 'https://www.kashmiruniversity.net'
+  },
+  {
+    slug: 'pec-cgpa-calculator',
+    abbreviation: 'PEC',
+    name: 'Punjab Engineering College (Deemed to be University)',
+    location: 'Chandigarh, India',
+    country: 'India',
+    description: 'Punjab Engineering College (PEC Chandigarh) is one of India\'s oldest engineering institutions, famous for aerospace, computer science, and core engineering.',
+    est: '1921',
+    system: 'cbse-ugc-india',
+    website: 'https://pec.ac.in'
+  },
+  {
+    slug: 'gbu-cgpa-calculator',
+    abbreviation: 'GBU',
+    name: 'Gautam Buddha University',
+    location: 'Greater Noida, Uttar Pradesh, India',
+    country: 'India',
+    description: 'Gautam Buddha University (GBU) is a state university in Greater Noida offering engineering, biotechnology, management, law, and humanities programs.',
+    est: '2008',
+    system: 'cbse-ugc-india',
+    website: 'https://www.gbu.ac.in'
+  },
+  {
+    slug: 'galgotias-university-cgpa-calculator',
+    abbreviation: 'Galgotias',
+    name: 'Galgotias University',
+    location: 'Greater Noida, Uttar Pradesh, India',
+    country: 'India',
+    description: 'Galgotias University is a NAAC A+ private university in Greater Noida with a large student body across B.Tech, BCA, BBA, MBA, and law programs.',
+    est: '2011',
+    system: 'cbse-ugc-india',
+    website: 'https://www.galgotiasuniversity.edu.in'
+  },
+  {
+    slug: 'cuh-cgpa-calculator',
+    abbreviation: 'CUH',
+    name: 'Central University of Haryana',
+    location: 'Mahendergarh, Haryana, India',
+    country: 'India',
+    description: 'Central University of Haryana (CUH) is a central public university established by the Government of India following the UGC Choice Based Credit System (CBCS).',
+    est: '2009',
+    system: 'cbse-ugc-india',
+    website: 'https://www.cuh.ac.in'
+  },
+  {
+    slug: 'jntuk-cgpa-calculator',
+    abbreviation: 'JNTUK',
+    name: 'Jawaharlal Nehru Technological University, Kakinada',
+    location: 'Kakinada, Andhra Pradesh, India',
+    country: 'India',
+    description: 'JNTUK Kakinada is a major public technological university in Andhra Pradesh affiliating hundreds of engineering and pharmacy colleges under R16, R19, R20, and R23 regulations.',
+    est: '1946',
+    system: 'cbse-ugc-india',
+    website: 'https://www.jntuk.edu.in'
+  },
+  {
+    slug: 'jntua-cgpa-calculator',
+    abbreviation: 'JNTUA',
+    name: 'Jawaharlal Nehru Technological University, Anantapur',
+    location: 'Anantapur, Andhra Pradesh, India',
+    country: 'India',
+    description: 'JNTUA Anantapur is a leading public technical university in Rayalaseema, Andhra Pradesh, regulating B.Tech, M.Tech, MBA, and MCA programs.',
+    est: '1946',
+    system: 'cbse-ugc-india',
+    website: 'https://www.jntua.ac.in'
+  },
+  {
+    slug: 'ignou-cgpa-calculator',
+    abbreviation: 'IGNOU',
+    name: 'Indira Gandhi National Open University (IGNOU)',
+    location: 'New Delhi, India',
+    country: 'India',
+    description: 'IGNOU is the world\'s largest open university serving millions of distance and online learners across India and abroad under UGC grading regulations.',
+    est: '1985',
+    system: 'cbse-ugc-india',
+    website: 'https://www.ignou.ac.in'
+  },
+  {
+    slug: 'bhu-cgpa-calculator',
+    abbreviation: 'BHU',
+    name: 'Banaras Hindu University (BHU)',
+    location: 'Varanasi, Uttar Pradesh, India',
+    country: 'India',
+    description: 'Banaras Hindu University (BHU) is a historic central research university in Varanasi offering multidisciplinary undergraduate and postgraduate programs on a 10-point CGPA scale.',
+    est: '1916',
+    system: 'cbse-ugc-india',
+    website: 'https://www.bhu.ac.in'
+  },
+  {
+    slug: 'chandigarh-university-cgpa-calculator',
+    abbreviation: 'CU Mohali',
+    name: 'Chandigarh University',
+    location: 'Mohali, Punjab, India',
+    country: 'India',
+    description: 'Chandigarh University (CU) is a NAAC A+ private university near Chandigarh known for engineering, computing, management, and strong national placements.',
+    est: '2012',
+    system: 'cbse-ugc-india',
+    website: 'https://www.cuchd.in'
   }
 ];
+
+/**
+ * Institution-specific official CGPA-to-Percentage conversion rules & official notes.
+ * Ensures every university page displays accurate, non-generic conversion formulas.
+ */
+export const universityFormulaOverrides = {
+  'vtu-cgpa-calculator': {
+    conversionRule: 'minus-0-75',
+    officialNote: 'VTU (Visvesvaraya Technological University) officially uses Percentage = (CGPA − 0.75) × 10 for the 2015, 2017, and 2018 CBCS schemes. For the newer 2021 and 2022 schemes, VTU updated the formula to Percentage = CGPA × 10.'
+  },
+  'makaut-cgpa-calculator': {
+    conversionRule: 'minus-0-75',
+    officialNote: 'MAKAUT (formerly WBUT) officially prescribes Percentage = (DGPA/CGPA − 0.75) × 10 for converting both semester SGPA and final DGPA/CGPA to percentage marks.'
+  },
+  'csvtu-cgpa-calculator': {
+    conversionRule: 'minus-0-75',
+    officialNote: 'CSVTU Bhilai uses Percentage = (CPI/CGPA − 0.75) × 10 under its CBCS engineering regulations (with CPI × 10 − 7.5 printed on official grade sheets).'
+  },
+  'dbatu-cgpa-calculator': {
+    conversionRule: 'minus-0-75',
+    officialNote: 'DBATU Lonere converts CGPA to percentage using the formula Percentage = (CGPA − 0.75) × 10 for B.Tech and M.Tech degree conversions (or CGPA × 10 − 7.5).'
+  },
+  'mumbai-university-cgpa-calculator': {
+    conversionRule: 'mumbai-university',
+    officialNote: 'Mumbai University (CBCS 10-point grading system, Circular No. UG/01 of 2018) uses the official linear formula Percentage = (7.1 × CGPA) + 11. Older 7-point batches use (7.25 × CGPA) + 11.'
+  },
+  'sppu-cgpa-calculator': {
+    conversionRule: 'sppu-8-9',
+    officialNote: 'Savitribai Phule Pune University (SPPU) uses Percentage = CGPA × 8.9 for the 2019 pattern (Circular No. 322/2020). Some engineering slabs also apply CGPA × 8.8 or tiered grade-band conversions — verify against your marksheet reverse.'
+  },
+  'gtu-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'Gujarat Technological University (GTU) officially converts SPI, CPI, and CGPA to percentage using the formula Percentage = (CGPA − 0.5) × 10.'
+  },
+  'jntuh-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'JNTUH Hyderabad (R16, R18, R22 regulations) officially specifies Percentage = (CGPA − 0.5) × 10 on the back of official grade memos.'
+  },
+  'jntuk-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'JNTUK Kakinada officially applies Percentage = (CGPA − 0.5) × 10 (or CGPA × 10 − 5) for R16, R19, R20, and R23 B.Tech regulations.'
+  },
+  'jntua-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'JNTUA Anantapur uses the official formula Percentage = (CGPA − 0.5) × 10 for converting CGPA/SGPA to equivalent aggregate percentage.'
+  },
+  'bput-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'BPUT Odisha officially defines Equivalent Percentage = (CGPA − 0.5) × 10 for B.Tech, MBA, MCA, and B.Pharm degrees.'
+  },
+  'iet-davv-gpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'IET DAVV Indore (Devi Ahilya Vishwavidyalaya) uses Percentage = (CGPA − 0.5) × 10 for engineering grade conversions.'
+  },
+  'kiit-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'KIIT Deemed to be University officially calculates equivalent percentage as Percentage = (CGPA − 0.5) × 10 on transcript conversion certificates.'
+  },
+  'nit-rourkela-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'NIT Rourkela officially converts CGPA to percentage using the formula Percentage = (CGPA − 0.5) × 10.'
+  },
+  'nit-warangal-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'NIT Warangal uses Percentage = (CGPA − 0.5) × 10 for official percentage equivalence certificates.'
+  },
+  'nit-surathkal-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'NITK Surathkal uses Percentage = (CGPA − 0.5) × 10 for equivalent percentage conversion on academic transcripts.'
+  },
+  'nit-calicut-cgpa-calculator': {
+    conversionRule: 'iet-davv',
+    officialNote: 'NIT Calicut officially specifies Equivalent Percentage = (CGPA − 0.5) × 10 (note: some earlier batches used CGPA × 10; confirm your batch ordinance).'
+  },
+  'anna-university-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Anna University (Regulation 2017 & Regulation 2021) officially uses Percentage = CGPA × 10 for converting CGPA and GPA to marks percentage.'
+  },
+  'aktu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'AKTU (Dr. A.P.J. Abdul Kalam Technical University, Lucknow) officially uses Percentage = CGPA × 10 for B.Tech, B.Pharm, and MBA CBCS programs.'
+  },
+  'ktu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'APJ Abdul Kalam Technological University (KTU Kerala) uses Percentage = CGPA × 10 for the 2019 and 2024 schemes. Older 2015 scheme students use (CGPA × 10) − 3.75 or check the KTU conversion circular.'
+  },
+  'rgpv-cgpa-calculator': {
+    conversionRule: 'rgpv',
+    officialNote: 'RGPV Bhopal (Rajiv Gandhi Proudyogiki Vishwavidyalaya) officially specifies Equivalent Percentage = CGPA × 10 (and SGPA × 10) for CBCS engineering programs.'
+  },
+  'sgsits-cgpa-calculator': {
+    conversionRule: 'rgpv',
+    officialNote: 'SGSITS Indore follows the 10-point grading system with Percentage = CGPA × 10 for autonomous engineering degree conversions.'
+  },
+  'rtu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Rajasthan Technical University (RTU Kota) uses Percentage = CGPA × 10 for converting B.Tech CGPA and SGPA into percentage.'
+  },
+  'vit-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'VIT (Vellore Institute of Technology) officially certifies Percentage = CGPA × 10 across Vellore, Chennai, AP, and Bhopal campuses.'
+  },
+  'srm-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'SRM Institute of Science and Technology officially converts CGPA to percentage using Percentage = CGPA × 10.'
+  },
+  'manipal-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Manipal Academy of Higher Education (MAHE / MIT Manipal) uses Percentage = CGPA × 10 for transcript equivalence.'
+  },
+  'iit-delhi-gpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'IIT Delhi awards grades on a 10-point scale and certifies Percentage = CGPA × 10 where percentage equivalence is required.'
+  },
+  'iit-bombay-gpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'IIT Bombay uses a 10-point CPI/SPI scale; for external forms requiring percentage, CPI × 10 is commonly applied (note: IIT Bombay does not formally equate CPI to percentage on transcripts).'
+  },
+  'iit-madras-gpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'IIT Madras uses a 10-point CGPA scale; Percentage = CGPA × 10 is the standard conversion used when external applications require percentages.'
+  },
+  'iit-kharagpur-gpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'IIT Kharagpur officially converts CGPA on its 10-point scale using Percentage = CGPA × 10 (some older circulars reference (CGPA − 0.5) × 10; check your senate certificate).'
+  },
+  'iit-roorkee-gpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'IIT Roorkee uses a 10-point CGPA scale with standard Percentage = CGPA × 10 (earlier ordinances used CGPA × 9.5 for select batches).'
+  },
+  'bits-pilani-gpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'BITS Pilani operates on a 10-point CGPA scale; Percentage = CGPA × 10 is used whenever a percentage equivalent is requested.'
+  },
+  'dtu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Delhi Technological University (DTU) officially specifies Equivalent Percentage = CGPA × 10 on official grade sheets.'
+  },
+  'nit-trichy-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'NIT Tiruchirappalli (NIT Trichy) officially certifies Equivalent Percentage = CGPA × 10.'
+  },
+  'manit-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'MANIT Bhopal (NIT Bhopal) uses a 10-point CGPA scale with Percentage = CGPA × 10 for standard equivalence.'
+  },
+  'iiit-hyderabad-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'IIIT Hyderabad follows a 10-point CGPA system with Percentage = CGPA × 10 for general equivalence.'
+  },
+  'delhi-university-cgpa-calculator': {
+    conversionRule: 'cbse-ugc-india',
+    officialNote: 'University of Delhi (DU) uses Percentage = CGPA × 9.5 for CBCS batches admitted before 2022. Under the NEP 2022 UGCF framework (batches from 2022–23 onward), DU updated the official multiplier to CGPA × 10.'
+  },
+  'mdu-cgpa-calculator': {
+    conversionRule: 'cbse-ugc-india',
+    officialNote: 'Maharshi Dayanand University (MDU Rohtak) officially uses Percentage = CGPA × 9.5 under UGC CBCS regulations (and SGPA × 9.5 for semester marksheets).'
+  },
+  'panjab-university-cgpa-calculator': {
+    conversionRule: 'cbse-ugc-india',
+    officialNote: 'Panjab University Chandigarh applies Percentage = CGPA × 9.5 for UGC CBCS courses (some engineering departments use CGPA × 10).'
+  },
+  'gndu-cgpa-calculator': {
+    conversionRule: 'cbse-ugc-india',
+    officialNote: 'Guru Nanak Dev University (GNDU Amritsar) officially uses Percentage = CGPA × 9.5 for CBCS credit-based programs (select courses apply × 10).'
+  },
+  'ptu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'IKGPTU (Punjab Technical University) commonly uses Percentage = CGPA × 10 (or CGPA × 9.5 depending on the course ordinance — check your DMC reverse).'
+  },
+  'sgbau-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Sant Gadge Baba Amravati University (SGBAU) uses a 10-point CBCS grading scale; Percentage = CGPA × 10 (some engineering regulations use (CGPA − 0.75) × 10 or CGPA × 9.5).'
+  },
+  'lpu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Lovely Professional University (LPU) uses Percentage = CGPA × 9.5 or CGPA × 10 depending on batch; verify your LPU UMS transcript note (CGPA × 9 is also used in select older batches).'
+  },
+  'amity-university-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Amity University uses Percentage = CGPA × 10 for converting 10-point CGPA/SGPA to percentage.'
+  },
+  'thapar-university-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Thapar Institute of Engineering and Technology (TIET Patiala) uses Percentage = CGPA × 10 for standard equivalence.'
+  },
+  'ggsipu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Guru Gobind Singh Indraprastha University (GGSIPU / IPU Delhi) officially specifies Equivalent Percentage = CGPA × 10.'
+  },
+  'amrita-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Amrita Vishwa Vidyapeetham officially uses Percentage = CGPA × 10 (with older regulations noting CGPA × 9.5 in select streams).'
+  },
+  'kl-university-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'KL University uses Percentage = CGPA × 10 (or (CGPA − 0.75) × 10 for select older batches; check your official grade card).'
+  },
+  'geu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Graphic Era Deemed to be University (GEU) uses Percentage = CGPA × 10 for B.Tech and postgraduate degree equivalence.'
+  },
+  'upes-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'UPES Dehradun uses Percentage = CGPA × 10 for converting 10-point SGPA/CGPA to percentage.'
+  },
+  'dit-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'DIT University Dehradun converts 10-point CGPA to percentage using Percentage = CGPA × 10.'
+  },
+  'pec-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Punjab Engineering College (PEC Chandigarh) officially converts 10-point CGPA using Percentage = CGPA × 10.'
+  },
+  'gbu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Gautam Buddha University (GBU Greater Noida) uses Percentage = CGPA × 10 for 10-point CGPA equivalence.'
+  },
+  'galgotias-university-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Galgotias University converts 10-point CGPA to percentage using Percentage = CGPA × 10.'
+  },
+  'chandigarh-university-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Chandigarh University (CU Mohali) officially uses Percentage = CGPA × 10 on degree conversion certificates.'
+  },
+  'bhu-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Banaras Hindu University (BHU) uses Percentage = CGPA × 10 for its 10-point CBCS grading scale.'
+  },
+  'ignou-cgpa-calculator': {
+    conversionRule: 'cbse-ugc-india',
+    officialNote: 'IGNOU follows UGC grading guidelines where 10-point CGPA converts via Percentage = CGPA × 9.5 (for 5-point A–E letter grades, check IGNOU\'s grade card weighted average).'
+  },
+  'sastra-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'SASTRA Deemed University uses Percentage = CGPA × 10 on its 10-point grading system.'
+  },
+  'sathyabama-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'Sathyabama Institute of Science and Technology uses Percentage = CGPA × 10 for CGPA-to-percentage conversion.'
+  },
+  'nmims-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'NMIMS uses a 4.0 or 10.0 CGPA scale depending on school (MPSTME/SBM); 10-point courses convert via CGPA × 10.'
+  },
+  'cusat-cgpa-calculator': {
+    conversionRule: 'standard-10-point',
+    officialNote: 'CUSAT Kochi converts 10-point CGPA to percentage via Percentage = (CGPA − 0.5) × 10 or CGPA × 10 depending on regulation; confirm your scheme ordinance.'
+  }
+};
+
+/**
+ * Returns the resolved conversion rule ID and official note for any university entry.
+ */
+export function getUniversityConversionMeta(uni) {
+  const override = universityFormulaOverrides[uni.slug];
+  if (override) {
+    return override;
+  }
+  const fallbackRuleBySystem = {
+    'cbse-ugc-india': 'cbse-ugc-india',
+    'rgpv': 'rgpv',
+    'us-4-0': 'us-4-0',
+    'pk-bd-unis': 'pk-bd-unis',
+    'five-point': 'five-point',
+    'aus-7-0': 'aus-7-0',
+    'can-4-33': 'can-4-33',
+    'ects': 'ects',
+    'uk-honours': 'uk-honours',
+    'sg-5-0': 'sg-5-0',
+    'nz-9-0': 'nz-9-0',
+    'my-4-0': 'my-4-0',
+    'icse-board': 'icse-board'
+  };
+  const ruleId = fallbackRuleBySystem[uni.system] || 'cbse-ugc-india';
+  return {
+    conversionRule: ruleId,
+    officialNote: `${uni.name} follows the ${uni.country === 'India' ? 'UGC 10-point grading framework' : `${uni.country} university grading scale`}. Always verify final percentage equivalence against your official ${uni.abbreviation} transcript or registrar circular.`
+  };
+}
+

@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const title = 'FREE ICSE Percentage Calculator — CBSE, ICSE & State Boards | CGPAHelper';
-const description = 'Calculate board exam CGPA and convert to percentage for CBSE, ICSE, State Board, and IGCSE. Live conversion with official board grading scales.';
+const title = 'ICSE & Board Percentage Calculator — ICSE Best of 5, CBSE & State Boards';
+const description = 'Calculate ICSE Class 10 & 12 percentage with the Best of 5 rule, plus CBSE, IGCSE, and Indian State Board CGPA-to-percentage conversion.';
 
 const faqs = [
   {
@@ -31,13 +31,17 @@ const faqs = [
 <Layout
   title={title}
   description={description}
-  canonicalPath="/icse-percentage-calculator"
+  canonicalPath="/icse-percentage-calculator/"
   keywords="cbse cgpa calculator, icse percentage calculator, board cgpa calculator, convert cbse cgpa to percentage, board exam percentage calculator, best of 5 rule"
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Board CGPA Calculator', url: '/icse-percentage-calculator' }
+    { name: 'ICSE & Board Percentage Calculator', url: '/icse-percentage-calculator/' }
   ]}
+  webApp={{
+    name: 'ICSE & Board Percentage Calculator',
+    description: description
+  }}
 >
   <!-- ── Breadcrumb ── -->
   <nav aria-label="Breadcrumb" class="container-page pt-6 pb-2">
@@ -265,7 +269,7 @@ const faqs = [
         CGPA = (GP₁ + GP₂ + GP₃ + GP₄ + GP₅) ÷ 5
       </div>
       <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-        For example, if a student scores 95, 88, 76, 82, and 91 in five subjects, the corresponding Grade Points are 10, 9, 8, 9, and 10. The CBSE CGPA equals (10 + 9 + 8 + 9 + 10) ÷ 5 = <strong>9.20</strong>. You can use our <a href="/cgpa-calculator" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA Calculator</a> for university-level semester CGPA as well. This <strong>board CGPA calculator</strong> makes it extremely easy to visualize your aggregate grades without manual conversions.
+        For example, if a student scores 95, 88, 76, 82, and 91 in five subjects, the corresponding Grade Points are 10, 9, 8, 9, and 10. The CBSE CGPA equals (10 + 9 + 8 + 9 + 10) ÷ 5 = <strong>9.20</strong>. You can use our <a href="/cgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA Calculator</a> for university-level semester CGPA as well. This <strong>board CGPA calculator</strong> makes it extremely easy to visualize your aggregate grades without manual conversions.
       </p>
 
       <h3 class="text-xl font-semibold text-neutral-900 dark:text-white mt-8 mb-3">
@@ -292,7 +296,7 @@ const faqs = [
         CBSE CGPA to Percentage: The Official 9.5 Multiplier
       </h3>
       <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-        Converting <strong>CBSE CGPA to percentage</strong> is straightforward — multiply your CGPA by 9.5. This conversion factor is officially recommended by CBSE and recognized by the University Grants Commission (UGC). For a student with a CGPA of 8.8, the equivalent percentage is 8.8 × 9.5 = <strong>83.6%</strong>. Use our dedicated <a href="/cgpa-calculator?tab=percentage&mode=to-percentage" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA to Percentage converter</a> for more grading scale options.
+        Converting <strong>CBSE CGPA to percentage</strong> is straightforward — multiply your CGPA by 9.5. This conversion factor is officially recommended by CBSE and recognized by the University Grants Commission (UGC). For a student with a CGPA of 8.8, the equivalent percentage is 8.8 × 9.5 = <strong>83.6%</strong>. Use our dedicated <a href="/cgpa-to-percentage/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA to Percentage converter</a> for more grading scale options.
       </p>
       <div class="p-5 my-4 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-xl border border-indigo-100 dark:border-indigo-900/30 text-center font-mono text-base sm:text-lg text-indigo-700 dark:text-indigo-400">
         Percentage = CGPA × 9.5
@@ -380,7 +384,7 @@ const faqs = [
         Board CGPA for College Admissions
       </h3>
       <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-        Your board CGPA plays a critical role during college admissions, especially for undergraduate programs at central universities. CBSE and ICSE board percentages (derived from CGPA) are directly compared against admission cutoffs. Some universities accept CGPA directly, while others require the converted percentage. Understanding the relationship between your board exam CGPA and the cutoff format is essential for successful applications. Check the difference between cumulative and semester averages with our <a href="/cgpa-vs-sgpa" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA vs SGPA comparison guide</a>.
+        Your board CGPA plays a critical role during college admissions, especially for undergraduate programs at central universities. CBSE and ICSE board percentages (derived from CGPA) are directly compared against admission cutoffs. Some universities accept CGPA directly, while others require the converted percentage. Understanding the relationship between your board exam CGPA and the cutoff format is essential for successful applications. Check the difference between cumulative and semester averages with our <a href="/cgpa-vs-sgpa/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA vs SGPA comparison guide</a>.
       </p>
       <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
         Whether you are a CBSE student looking to convert your CGPA to percentage for DU admissions, or an ICSE student needing an unofficial board CGPA for comparison, this <strong>board exam percentage calculator</strong> gives you accurate, instant results. Select your board from the dropdown above and get started.
@@ -413,7 +417,7 @@ const faqs = [
 </Layout>
 
 <script>
-  import { jsPDF } from 'jspdf';
+  // jsPDF loaded lazily on PDF download click
   // ── Types & Structures ──
   interface BoardConfig {
     name: string;
@@ -923,6 +927,7 @@ const faqs = [
     `;
 
     try {
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pageWidth = doc.internal.pageSize.getWidth();
       const margin = 20;

@@ -30,13 +30,17 @@ const systemEntries = Object.entries(gradingSystems);
 <Layout
   title={title}
   description={description}
-  canonicalPath="/universal-gpa-converter"
+  canonicalPath="/universal-gpa-converter/"
   keywords="universal gpa converter, gpa converter, convert gpa, ects to gpa converter, gpa scale converter, wes gpa calculator, grade point average converter"
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Universal GPA Converter', url: '/universal-gpa-converter' }
+    { name: 'Universal GPA Converter', url: '/universal-gpa-converter/' }
   ]}
+  webApp={{
+    name: 'Universal GPA Converter',
+    description: description
+  }}
 >
   <div class="container-page pt-6 pb-20">
 
@@ -464,7 +468,7 @@ const systemEntries = Object.entries(gradingSystems);
           <li><strong>Europe:</strong> The <strong>ECTS to GPA converter</strong> maps the ECTS grade distributions (where A represents top 10%, B next 25%, etc.) directly to standard point values.</li>
         </ul>
         <p>
-          Our tool supports all these target destinations. If you need to quickly check standard Indian-to-US conversions, you can use our <a href="/cgpa-to-gpa-calculator" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">CGPA to GPA Converter</a>. If you want to compute your cumulative score across semesters, try the <a href="/cgpa-calculator" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">CGPA Calculator</a>, or convert your score to percentages using our <a href="/cgpa-calculator?tab=percentage&mode=to-percentage" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">CGPA to Percentage Converter</a>.
+          Our tool supports all these target destinations. If you need to quickly check standard Indian-to-US conversions, you can use our <a href="/cgpa-to-gpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">CGPA to GPA Converter</a>. If you want to compute your cumulative score across semesters, try the <a href="/cgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">CGPA Calculator</a>, or convert your score to percentages using our <a href="/cgpa-to-percentage/" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">CGPA to Percentage Converter</a>.
         </p>
 
         <h3 class="text-xl font-semibold text-neutral-900 dark:text-white mt-8 mb-2">
@@ -512,7 +516,6 @@ const systemEntries = Object.entries(gradingSystems);
 </Layout>
 
 <script>
-  import { jsPDF } from 'jspdf';
   import { gradingSystems, convertGrade } from '../data/grading-systems.js';
   import { universities } from '../data/universities.js';
 
@@ -1162,6 +1165,7 @@ const systemEntries = Object.entries(gradingSystems);
     `;
 
     try {
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pageWidth = doc.internal.pageSize.getWidth();
       const margin = 20;

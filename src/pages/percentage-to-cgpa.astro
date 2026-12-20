@@ -1,3 +1,217 @@
 ---
-return Astro.redirect('/cgpa-calculator?tab=percentage&mode=from-percentage');
+import Layout from '../layouts/Layout.astro';
+import { conversionRules } from '../data/grading-systems.js';
+
+const title = 'Percentage to CGPA Calculator — Convert Marks % to 10-Point & 4.0 CGPA';
+const description = 'Convert your percentage marks to CGPA on 10-point, 4.0, or 5.0 grading scales using official CBSE (÷9.5), VTU, MAKAUT, Mumbai University, SPPU, GTU, and US formulas.';
+
+const reverseChart = [50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100].map((pct) => ({
+  pct: `${pct}%`,
+  cbse: Math.min(10, pct / 9.5).toFixed(2),
+  tenX: (pct / 10).toFixed(2),
+  vtu: Math.min(10, (pct / 10) + 0.75).toFixed(2),
+  gtu: Math.min(10, (pct / 10) + 0.5).toFixed(2),
+  us4: (pct / 25).toFixed(2)
+}));
+
+const faqs = [
+  {
+    question: 'How do I convert percentage to CGPA on a 10-point scale?',
+    answer: 'For CBSE and UGC India universities, divide your percentage by 9.5 (CGPA = Percentage ÷ 9.5). For universities using a 10× scale (AKTU, Anna University, RGPV, VIT, SRM), divide by 10. For VTU (2018) and MAKAUT, use (Percentage ÷ 10) + 0.75. For GTU, JNTUH, and BPUT, use (Percentage ÷ 10) + 0.5.'
+  },
+  {
+    question: 'What is 80% in CGPA?',
+    answer: '80% equals 8.42 CGPA under CBSE/UGC (÷ 9.5), 8.00 CGPA under standard 10-point (÷ 10), 8.75 CGPA at MAKAUT/VTU (2018), 8.50 CGPA at GTU/JNTUH/BPUT, and 3.20 GPA on a 4.0 scale.'
+  },
+  {
+    question: 'What is 75% in CGPA?',
+    answer: '75% equals 7.89 CGPA under CBSE/UGC (÷ 9.5), 7.50 CGPA under standard 10-point (÷ 10), 8.25 CGPA at MAKAUT/VTU (2018), 8.00 CGPA at GTU/JNTUH, and 3.00 GPA on a 4.0 scale.'
+  },
+  {
+    question: 'How do I convert percentage to a 4.0 GPA?',
+    answer: 'Using the linear formula, divide your percentage by 25 (e.g., 85% ÷ 25 = 3.40 GPA). For official US graduate school applications, agencies like WES also perform course-by-course evaluations — try our Universal GPA Converter for course-level estimates.'
+  }
+];
 ---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/percentage-to-cgpa/"
+  keywords="percentage to cgpa, percentage to cgpa calculator, convert percentage to cgpa, 80 percent in cgpa, 75 percent in cgpa, marks percentage to gpa"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Percentage to CGPA Calculator', url: '/percentage-to-cgpa/' }
+  ]}
+  webApp={{
+    name: 'Percentage to CGPA Calculator',
+    description: description
+  }}
+>
+  <nav aria-label="Breadcrumb" class="container-page pt-6 pb-2">
+    <ol class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-500">
+      <li><a href="/" class="hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><span class="text-neutral-700 dark:text-neutral-200 font-medium" aria-current="page">Percentage to CGPA Calculator</span></li>
+    </ol>
+  </nav>
+
+  <header class="container-page pt-6 pb-10">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.15] mb-4">
+      Percentage to CGPA <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Calculator</span>
+    </h1>
+    <p class="text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
+      Convert aggregate percentage marks into 10-point CGPA, 4.0 GPA, or 5.0 GPA instantly using official CBSE, UGC, VTU, MAKAUT, Mumbai University, SPPU, GTU, and international reverse formulas.
+    </p>
+  </header>
+
+  <section class="container-page pb-16">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 md:p-8 max-w-3xl mx-auto">
+      <div class="space-y-6">
+        <div>
+          <label for="p2c-rule" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-mono mb-2">
+            Select University / Target Grading Scale
+          </label>
+          <select
+            id="p2c-rule"
+            class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-sm font-medium text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 cursor-pointer"
+          >
+            {Object.entries(conversionRules).map(([id, rule]) => (
+              <option value={id} selected={id === 'cbse-ugc-india'}>{rule.name} — {rule.reverseFormula}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6 items-center">
+          <div>
+            <label for="p2c-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-mono mb-2">
+              Enter Percentage (0 – 100%)
+            </label>
+            <input
+              id="p2c-input"
+              type="number"
+              step="0.01"
+              min="0"
+              max="100"
+              value="80"
+              class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3.5 text-2xl font-semibold tabular-nums text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+            />
+            <p id="p2c-formula" class="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-2">
+              Formula: CGPA = Percentage ÷ 9.5
+            </p>
+          </div>
+
+          <div class="p-6 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 text-center">
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-mono mb-1">
+              Equivalent CGPA
+            </p>
+            <div id="p2c-result" class="text-4xl md:text-5xl font-bold tabular-nums text-neutral-900 dark:text-white">
+              8.42
+            </div>
+            <p id="p2c-scale" class="text-xs font-medium text-neutral-600 dark:text-neutral-400 mt-2">
+              out of 10.0
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+          <a href="/cgpa-to-percentage/" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Switch to CGPA to Percentage &rarr;
+          </a>
+          <span class="text-neutral-300 dark:text-neutral-700">|</span>
+          <a href="/universal-gpa-converter/" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Course-by-Course Universal GPA Converter &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart -->
+  <section class="container-page pb-16">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-2xl font-semibold tracking-tight mb-2">Percentage to CGPA Conversion Table (50% – 100%)</h2>
+      <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-6">Compare equivalent CGPA and 4.0 GPA values across major conversion systems.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200 dark:border-neutral-800">
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">Percentage</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">CBSE/UGC (÷9.5)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">10-Point (÷10)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">VTU/MAKAUT</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">GTU/JNTU</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5">US 4.0 GPA</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reverseChart.map((row) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0 hover:bg-neutral-50 dark:hover:bg-neutral-800/20">
+                <td class="py-2.5 pr-4 font-mono font-semibold text-neutral-900 dark:text-white">{row.pct}</td>
+                <td class="py-2.5 pr-4 font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums">{row.cbse}</td>
+                <td class="py-2.5 pr-4 tabular-nums text-neutral-700 dark:text-neutral-300">{row.tenX}</td>
+                <td class="py-2.5 pr-4 tabular-nums text-neutral-700 dark:text-neutral-300">{row.vtu}</td>
+                <td class="py-2.5 pr-4 tabular-nums text-neutral-700 dark:text-neutral-300">{row.gtu}</td>
+                <td class="py-2.5 tabular-nums text-neutral-700 dark:text-neutral-300">{row.us4}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-white dark:bg-neutral-900 border-y border-neutral-200 dark:border-neutral-800">
+    <div class="container-page py-16">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 font-mono mb-2 block">FAQ</span>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Percentage to CGPA FAQs</h2>
+      </div>
+      <div class="max-w-2xl mx-auto space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { conversionRules, percentageToCGPA } from '../data/grading-systems.js';
+
+  const ruleSelect = document.getElementById('p2c-rule') as HTMLSelectElement;
+  const input = document.getElementById('p2c-input') as HTMLInputElement;
+  const formulaEl = document.getElementById('p2c-formula')!;
+  const resultEl = document.getElementById('p2c-result')!;
+  const scaleEl = document.getElementById('p2c-scale')!;
+
+  function update() {
+    const ruleId = ruleSelect.value;
+    const rule = conversionRules[ruleId] || conversionRules['cbse-ugc-india'];
+    formulaEl.textContent = `Formula: ${rule.reverseFormula}`;
+    scaleEl.textContent = `out of ${rule.maxGPA}`;
+
+    const val = parseFloat(input.value);
+    if (isNaN(val) || val < 0) {
+      resultEl.textContent = '—';
+      return;
+    }
+    const clamped = Math.min(val, 100);
+    const cgpa = Math.max(0, Math.min(rule.maxGPA, percentageToCGPA(ruleId, clamped) ?? 0));
+    resultEl.textContent = cgpa.toFixed(2);
+  }
+
+  ruleSelect.addEventListener('change', update);
+  input.addEventListener('input', update);
+  update();
+</script>

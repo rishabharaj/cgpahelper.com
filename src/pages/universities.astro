@@ -1,19 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { universities } from '../data/universities.js';
+import { universities, getUniversityConversionMeta } from '../data/universities.js';
+import { conversionRules } from '../data/grading-systems.js';
 
-const title = 'Browse University GPA & CGPA Calculators';
-const description = 'Find your university-specific GPA and CGPA calculator pre-loaded with the official grading system for colleges in India, Bangladesh, Pakistan, and worldwide.';
+const title = '120+ University CGPA & Percentage Calculators Directory';
+const description = 'Find your university-specific CGPA to percentage and SGPA calculator pre-loaded with official grading formulas for colleges in India, US, UK, Canada, Australia, Bangladesh, Pakistan, and worldwide.';
+
+function getUniHref(uni: any) {
+  if (!uni.isBoard) return `/university/${uni.slug}/`;
+  if (uni.slug.includes('cbse')) return '/cbse-cgpa-to-percentage-calculator/';
+  if (uni.slug.includes('icse')) return '/icse-percentage-calculator/';
+  if (uni.slug.includes('state-board')) return '/icse-percentage-calculator/?board=state-board';
+  return '/icse-percentage-calculator/?board=igcse';
+}
 ---
 
 <Layout
   title={title}
   description={description}
-  canonicalPath="/universities"
-  keywords="university cgpa calculator, college gpa calculator, grading systems, college gpa scale, university credit system"
+  canonicalPath="/universities/"
+  keywords="university cgpa calculator, college gpa calculator, university cgpa to percentage formula, indian university grading systems"
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'University Calculators', url: '/universities' }
+    { name: 'University Calculators', url: '/universities/' }
   ]}
 >
   <div class="container-page py-12 md:py-16">
@@ -47,7 +56,7 @@ const description = 'Find your university-specific GPA and CGPA calculator pre-l
 
       <!-- Country Filters -->
       <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-        {['All', 'India', 'United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Pakistan'].map((filter, index) => (
+        {['All', 'India', 'United States', 'United Kingdom', 'Canada', 'Australia', 'Bangladesh', 'Pakistan', 'Singapore', 'Malaysia', 'New Zealand', 'Nepal', 'Germany'].map((filter, index) => (
           <button
             type="button"
             data-filter={filter}
@@ -70,7 +79,10 @@ const description = 'Find your university-specific GPA and CGPA calculator pre-l
       id="universities-grid"
       class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
     >
-      {universities.map((uni) => (
+      {universities.map((uni) => {
+        const meta = getUniversityConversionMeta(uni);
+        const rule = conversionRules[meta.conversionRule] || conversionRules['cbse-ugc-india'];
+        return (
         <div
           data-uni-name={uni.name.toLowerCase()}
           data-uni-abbr={uni.abbreviation.toLowerCase()}
@@ -79,7 +91,7 @@ const description = 'Find your university-specific GPA and CGPA calculator pre-l
         >
           <!-- Card Top Bar -->
           <div class="flex items-start justify-between gap-4 mb-4">
-            <span class="inline-flex items-center justify-center font-mono text-xl font-bold bg-neutral-100 dark:bg-neutral-800 text-indigo-600 dark:text-indigo-400 w-16 h-10 rounded-lg shrink-0">
+            <span class="inline-flex items-center justify-center font-mono text-sm font-bold bg-neutral-100 dark:bg-neutral-800 text-indigo-600 dark:text-indigo-400 px-2.5 h-10 rounded-lg shrink-0">
               {uni.abbreviation}
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-100/50 dark:border-indigo-900/30">
@@ -89,8 +101,13 @@ const description = 'Find your university-specific GPA and CGPA calculator pre-l
 
           <!-- University Name -->
           <h3 class="text-lg font-bold mb-1 tracking-tight text-neutral-900 dark:text-white leading-tight">
-            {uni.name}
+            <a href={getUniHref(uni)} class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {uni.name}
+            </a>
           </h3>
+          <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-2">
+            {rule.formula}
+          </p>
           <p class="text-xs text-neutral-400 dark:text-neutral-500 mb-3 flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -128,7 +145,7 @@ const description = 'Find your university-specific GPA and CGPA calculator pre-l
               )}
             </div>
             <a
-              href={uni.isBoard ? `/icse-percentage-calculator?board=${uni.slug.includes('cbse') ? 'cbse' : uni.slug.includes('icse') ? 'icse' : uni.slug.includes('state-board') ? 'state-board' : 'igcse'}` : `/university/${uni.slug}`}
+              href={getUniHref(uni)}
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors group-hover:translate-x-0.5"
             >
               Open Calculator
@@ -138,7 +155,8 @@ const description = 'Find your university-specific GPA and CGPA calculator pre-l
             </a>
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
 
     <!-- Empty State -->
@@ -198,6 +216,14 @@ const description = 'Find your university-specific GPA and CGPA calculator pre-l
     } else {
       emptyState.classList.add('hidden');
     }
+  }
+
+  // Support ?q= query string (e.g. from Google SearchAction)
+  const initQuery = new URLSearchParams(window.location.search).get('q');
+  if (initQuery && searchInput) {
+    searchInput.value = initQuery;
+    currentSearch = initQuery.toLowerCase().trim();
+    updateList();
   }
 
   // Search input listener

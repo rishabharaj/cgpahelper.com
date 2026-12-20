@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { conversionRules } from '../data/grading-systems.js';
+
+const title = 'SGPA to Percentage Calculator — MAKAUT, VTU, SPPU, GTU, Mumbai Univ & UGC';
+const description = 'Convert SGPA to marks percentage instantly using official university formulas including MAKAUT ((SGPA−0.75)×10), VTU, GTU/JNTUH/BPUT ((SGPA−0.5)×10), Mumbai University, SPPU, and CBSE/UGC (×9.5).';
+
+const sgpaChart = [5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0].map((sgpa) => ({
+  sgpa: sgpa.toFixed(1),
+  makautVtu: Math.max(0, (sgpa - 0.75) * 10).toFixed(2),
+  gtuJntu: Math.max(0, (sgpa - 0.5) * 10).toFixed(2),
+  ugc95: (sgpa * 9.5).toFixed(2),
+  tenX: (sgpa * 10).toFixed(2),
+  sppu: (sgpa * 8.9).toFixed(2)
+}));
+
+const topLinks = [
+  { name: 'MAKAUT SGPA to Percentage', formula: '(SGPA − 0.75) × 10', href: '/university/makaut-cgpa-calculator/' },
+  { name: 'VTU SGPA to Percentage', formula: '(SGPA − 0.75) × 10 / × 10', href: '/university/vtu-cgpa-calculator/' },
+  { name: 'Mumbai Univ SGPA to %', formula: '(7.1 × SGPA) + 11', href: '/university/mumbai-university-cgpa-calculator/' },
+  { name: 'SPPU Pune SGPA to %', formula: 'SGPA × 8.9', href: '/university/sppu-cgpa-calculator/' },
+  { name: 'GTU SPI / SGPA to %', formula: '(SGPA − 0.5) × 10', href: '/university/gtu-cgpa-calculator/' },
+  { name: 'JNTUH SGPA to %', formula: '(SGPA − 0.5) × 10', href: '/university/jntuh-cgpa-calculator/' },
+  { name: 'BPUT SGPA to %', formula: '(SGPA − 0.5) × 10', href: '/university/bput-cgpa-calculator/' },
+  { name: 'AKTU SGPA to %', formula: 'SGPA × 10', href: '/university/aktu-cgpa-calculator/' },
+  { name: 'MDU Rohtak SGPA to %', formula: 'SGPA × 9.5', href: '/university/mdu-cgpa-calculator/' }
+];
+
+const faqs = [
+  {
+    question: 'How do I convert SGPA to marks percentage?',
+    answer: 'Apply your university\'s official SGPA-to-percentage formula. The most widely used formulas in India are: (SGPA − 0.75) × 10 (MAKAUT, VTU 2015–2018, CSVTU, DBATU), (SGPA − 0.5) × 10 (GTU, JNTUH, JNTUK, BPUT), SGPA × 10 (AKTU, Anna University, RGPV, VIT, SRM, KTU 2019), and SGPA × 9.5 (UGC CBCS, MDU, DU CBCS).'
+  },
+  {
+    question: 'What is the MAKAUT SGPA to marks percentage formula?',
+    answer: 'MAKAUT (formerly WBUT) officially uses Percentage = (SGPA − 0.75) × 10. For example, an 8.0 SGPA at MAKAUT equals (8.0 − 0.75) × 10 = 72.5%.'
+  },
+  {
+    question: 'What is 8.0 SGPA in percentage?',
+    answer: '8.0 SGPA equals 72.5% at MAKAUT and VTU (2018), 75.0% at GTU/JNTUH/BPUT, 76.0% under UGC (×9.5), 80.0% at AKTU/Anna University/RGPV/VIT (×10), and 71.2% at SPPU.'
+  },
+  {
+    question: 'Can I use the same formula for both SGPA and CGPA?',
+    answer: 'Yes. Nearly all Indian universities apply the exact same conversion formula to both semester SGPA (or SPI) and cumulative CGPA (or DGPA/CPI).'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/sgpa-to-percentage-calculator/"
+  keywords="sgpa to percentage, sgpa to marks percentage, sgpa to percentage calculator, makaut sgpa to marks percentage, vtu sgpa to percentage, bput sgpa to percentage, sppu sgpa to percentage"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'SGPA to Percentage Calculator', url: '/sgpa-to-percentage-calculator/' }
+  ]}
+  webApp={{
+    name: 'SGPA to Percentage Calculator',
+    description: description
+  }}
+>
+  <nav aria-label="Breadcrumb" class="container-page pt-6 pb-2">
+    <ol class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-500">
+      <li><a href="/" class="hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><span class="text-neutral-700 dark:text-neutral-200 font-medium" aria-current="page">SGPA to Percentage Calculator</span></li>
+    </ol>
+  </nav>
+
+  <header class="container-page pt-6 pb-10">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.15] mb-4">
+      SGPA to Percentage <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Calculator</span>
+    </h1>
+    <p class="text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
+      Convert your Semester Grade Point Average (SGPA) into marks percentage instantly. Pre-loaded with official formulas for MAKAUT (WBUT), VTU, GTU, JNTUH, BPUT, Mumbai University, SPPU, AKTU, Anna University, RGPV, and UGC CBCS universities.
+    </p>
+  </header>
+
+  <section class="container-page pb-16">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 md:p-8 max-w-3xl mx-auto space-y-6">
+      <div>
+        <label for="s2p-rule" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 font-mono mb-2">
+          Select Your University Formula
+        </label>
+        <select
+          id="s2p-rule"
+          class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-sm font-medium text-neutral-900 dark:text-white cursor-pointer"
+        >
+          {Object.entries(conversionRules).map(([id, rule]) => (
+            <option value={id} selected={id === 'minus-0-75'}>{rule.name} — {rule.formula.replace(/CGPA/g, 'SGPA')}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6 items-center">
+        <div>
+          <label for="s2p-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 font-mono mb-2">
+            Enter Semester SGPA
+          </label>
+          <input
+            id="s2p-input"
+            type="number"
+            step="0.01"
+            min="0"
+            max="10"
+            value="8.25"
+            class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3.5 text-2xl font-semibold tabular-nums text-neutral-900 dark:text-white"
+          />
+          <p id="s2p-formula" class="text-xs font-mono text-neutral-500 mt-2">Formula: Percentage = (SGPA − 0.75) × 10</p>
+        </div>
+        <div class="p-6 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 text-center">
+          <p class="text-xs font-mono uppercase text-indigo-600 dark:text-indigo-400 font-semibold mb-1">Marks Percentage</p>
+          <div id="s2p-result" class="text-4xl md:text-5xl font-bold tabular-nums text-neutral-900 dark:text-white">75.00%</div>
+          <p id="s2p-note" class="text-xs text-neutral-600 dark:text-neutral-400 mt-2">MAKAUT / VTU CBCS Formula</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SGPA Chart -->
+  <section class="container-page pb-16">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-2xl font-semibold tracking-tight mb-2">SGPA to Marks Percentage Chart (5.5 – 10.0)</h2>
+      <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-6">Compare equivalent semester percentages across major Indian university formulas.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200 dark:border-neutral-800">
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">SGPA</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">MAKAUT / VTU (−0.75)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">GTU / JNTU / BPUT (−0.5)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">UGC / MDU (×9.5)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5 pr-4">AKTU / Anna / RGPV (×10)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2.5">SPPU (×8.9)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sgpaChart.map((row) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0 hover:bg-neutral-50 dark:hover:bg-neutral-800/20">
+                <td class="py-2.5 pr-4 font-mono font-semibold">{row.sgpa}</td>
+                <td class="py-2.5 pr-4 font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums">{row.makautVtu}%</td>
+                <td class="py-2.5 pr-4 tabular-nums">{row.gtuJntu}%</td>
+                <td class="py-2.5 pr-4 tabular-nums">{row.ugc95}%</td>
+                <td class="py-2.5 pr-4 tabular-nums">{row.tenX}%</td>
+                <td class="py-2.5 tabular-nums">{row.sppu}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct University Calculators -->
+  <section class="container-page pb-16">
+    <h2 class="text-2xl font-semibold tracking-tight mb-6">University-Specific SGPA to Percentage Calculators</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {topLinks.map((item) => (
+        <a href={item.href} class="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 transition-all group">
+          <h3 class="font-semibold text-sm text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{item.name}</h3>
+          <p class="font-mono text-xs text-indigo-600 dark:text-indigo-400 mt-1">{item.formula}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white dark:bg-neutral-900 border-y border-neutral-200 dark:border-neutral-800">
+    <div class="container-page py-16">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 font-mono mb-2 block">FAQ</span>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">SGPA to Percentage FAQs</h2>
+      </div>
+      <div class="max-w-2xl mx-auto space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { conversionRules, cgpaToPercentage } from '../data/grading-systems.js';
+
+  const ruleSelect = document.getElementById('s2p-rule') as HTMLSelectElement;
+  const input = document.getElementById('s2p-input') as HTMLInputElement;
+  const formulaEl = document.getElementById('s2p-formula')!;
+  const resultEl = document.getElementById('s2p-result')!;
+  const noteEl = document.getElementById('s2p-note')!;
+
+  function update() {
+    const id = ruleSelect.value;
+    const rule = conversionRules[id] || conversionRules['minus-0-75'];
+    input.max = String(rule.maxGPA);
+    formulaEl.textContent = `Formula: ${rule.formula.replace(/CGPA/g, 'SGPA')}`;
+    noteEl.textContent = rule.shortName;
+
+    const val = parseFloat(input.value);
+    if (isNaN(val) || val < 0) {
+      resultEl.textContent = '—';
+      return;
+    }
+    const clamped = Math.min(val, rule.maxGPA);
+    const pct = Math.max(0, Math.min(100, cgpaToPercentage(id, clamped) ?? 0));
+    resultEl.textContent = `${pct.toFixed(2)}%`;
+  }
+
+  ruleSelect.addEventListener('change', update);
+  input.addEventListener('input', update);
+  update();
+</script>

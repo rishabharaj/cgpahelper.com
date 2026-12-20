@@ -14,7 +14,24 @@ const articleData = {
 };
 ---
 
-<Layout title={title} description={description} canonicalPath="/blog/cbse-cgpa-to-percentage" ogType="article">
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/blog/cbse-cgpa-to-percentage/"
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog/' },
+    { name: 'CBSE CGPA to Percentage', url: '/blog/cbse-cgpa-to-percentage/' }
+  ]}
+  article={{
+    headline: title,
+    description: description,
+    datePublished: '2026-06-23',
+    dateModified: '2026-12-20',
+    authorName: articleData.author
+  }}
+>
   <div class="container-page py-12 md:py-16 max-w-4xl">
     
     <!-- ── Breadcrumb ── -->
@@ -29,7 +46,7 @@ const articleData = {
           </svg>
         </li>
         <li>
-          <a href="/blog" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Blog</a>
+          <a href="/blog/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Blog</a>
         </li>
         <li aria-hidden="true">
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -169,13 +186,13 @@ const articleData = {
       </p>
       <div class="flex flex-wrap justify-center gap-3">
         <a
-          href="/icse-percentage-calculator?board=cbse"
+          href="/cbse-cgpa-to-percentage-calculator/"
           class="px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-neutral-900 hover:bg-neutral-100 transition-colors"
         >
           Open CBSE Board Calculator
         </a>
         <a
-          href="/blog"
+          href="/blog/"
           class="px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors"
         >
           Browse All Blogs

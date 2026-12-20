@@ -1,46 +1,100 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { gradingSystems } from '../../data/grading-systems.js';
-import { universities } from '../../data/universities.js';
+import { gradingSystems, conversionRules, cgpaToPercentage } from '../../data/grading-systems.js';
+import { universities, getUniversityConversionMeta } from '../../data/universities.js';
 
 export async function getStaticPaths() {
-  return universities.map((uni) => ({
-    params: { slug: uni.slug },
-    props: { uni }
-  }));
+  return universities
+    .filter((uni) => !uni.isBoard)
+    .map((uni) => ({
+      params: { slug: uni.slug },
+      props: { uni }
+    }));
 }
 
 const { uni } = Astro.props;
+const systemInfo = gradingSystems[uni.system] || gradingSystems['cbse-ugc-india'];
+const { conversionRule, officialNote } = getUniversityConversionMeta(uni);
+const ruleInfo = conversionRules[conversionRule] || conversionRules['cbse-ugc-india'];
+const maxGPA = systemInfo.maxGPA;
 
-if (uni.isBoard) {
-  let boardKey = 'cbse';
-  if (uni.slug.includes('icse')) boardKey = 'icse';
-  else if (uni.slug.includes('state-board')) boardKey = 'state-board';
-  else if (uni.slug.includes('igcse')) boardKey = 'igcse';
-  return Astro.redirect(`/icse-percentage-calculator?board=${boardKey}`);
+// Build pre-rendered conversion chart rows unique to this university's exact formula
+const samplePoints =
+  maxGPA === 10
+    ? [5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0]
+    : maxGPA === 9
+      ? [4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0]
+      : maxGPA === 7
+        ? [4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0]
+        : maxGPA === 5
+          ? [2.5, 3.0, 3.5, 4.0, 4.25, 4.5, 4.75, 5.0]
+          : maxGPA === 4.33
+            ? [2.0, 2.5, 2.75, 3.0, 3.33, 3.67, 4.0, 4.33]
+            : [2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0];
+
+function getStandingLabel(pct: number): string {
+  if (pct >= 75) return 'First Class with Distinction';
+  if (pct >= 60) return 'First Class / Division';
+  if (pct >= 50) return 'Second Class / Division';
+  if (pct >= 40) return 'Pass Class';
+  return 'Below Pass Threshold';
 }
 
-const systemInfo = gradingSystems[uni.system];
+const conversionChart = samplePoints.map((val) => {
+  const rawPct = cgpaToPercentage(conversionRule, val) ?? 0;
+  const pct = Math.max(0, Math.min(100, rawPct));
+  return {
+    gpa: val.toFixed(maxGPA === 4.33 || maxGPA === 4 || maxGPA === 5 ? 2 : 1),
+    pct: pct.toFixed(2),
+    standing: getStandingLabel(pct)
+  };
+});
 
-const title = `Free ${uni.abbreviation} CGPA & SGPA Calculator — Online Grade Tool`;
-const description = `Free online GPA, SGPA, and CGPA calculators for ${uni.name} in ${uni.country}. Pre-loaded with the official ${systemInfo.name} grading system.`;
+// Worked example values tailored to this university's scale & exact formula
+const exampleGpa = maxGPA === 10 ? 8.25 : maxGPA === 9 ? 7.5 : maxGPA === 7 ? 6.0 : maxGPA === 5 ? 4.2 : 3.5;
+const examplePct = Math.max(0, Math.min(100, cgpaToPercentage(conversionRule, exampleGpa) ?? 0)).toFixed(2);
+const faqGpaA = maxGPA === 10 ? 7.5 : maxGPA === 9 ? 7.0 : maxGPA === 7 ? 5.5 : maxGPA === 5 ? 4.0 : 3.2;
+const faqPctA = Math.max(0, Math.min(100, cgpaToPercentage(conversionRule, faqGpaA) ?? 0)).toFixed(2);
+const faqGpaB = maxGPA === 10 ? 8.5 : maxGPA === 9 ? 8.0 : maxGPA === 7 ? 6.5 : maxGPA === 5 ? 4.5 : 3.7;
+const faqPctB = Math.max(0, Math.min(100, cgpaToPercentage(conversionRule, faqGpaB) ?? 0)).toFixed(2);
+
+// Related universities for strong internal linking mesh (deterministic per university)
+const sameCountryUnis = universities.filter((u) => !u.isBoard && u.slug !== uni.slug && u.country === uni.country);
+const fallbackUnis = universities.filter((u) => !u.isBoard && u.slug !== uni.slug && u.country !== uni.country);
+const allPeers = [...sameCountryUnis, ...fallbackUnis];
+const currentIdx = universities.findIndex((u) => u.slug === uni.slug);
+const relatedUniversities = [];
+for (let i = 0; i < Math.min(6, allPeers.length); i++) {
+  relatedUniversities.push(allPeers[(currentIdx + i) % allPeers.length]);
+}
+
+const title = `${uni.abbreviation} CGPA to Percentage & SGPA Calculator (Official Formula)`;
+const description = `Convert ${uni.abbreviation} CGPA or SGPA to percentage using the official ${ruleInfo.formula} formula. Includes interactive ${uni.name} CGPA calculator, grade chart, and worked examples.`;
 
 const faqs = [
   {
-    question: `How is the ${uni.name} CGPA calculated?`,
-    answer: `The CGPA (Cumulative Grade Point Average) at ${uni.name} is calculated as a credit-weighted average of your semester GPAs. The formula is: CGPA = Σ(Semester GPA × Semester Credits) ÷ Σ(Semester Credits).`
+    question: `How do I convert ${uni.abbreviation} CGPA to percentage?`,
+    answer: `For ${uni.name} (${uni.abbreviation}), use the formula: ${ruleInfo.formula}. For example, a CGPA of ${exampleGpa} equals ${examplePct}%. ${officialNote}`
   },
   {
-    question: `How is the ${uni.name} SGPA calculated?`,
-    answer: `The SGPA (Semester Grade Point Average) at ${uni.name} is calculated by multiplying each course's grade points by its credit hours, summing the products, and dividing by the total credits taken in that semester. Formula: SGPA = Σ(Grade Points × Credits) ÷ Σ(Credits).`
+    question: `What is ${faqGpaA} CGPA in percentage at ${uni.abbreviation}?`,
+    answer: `Using the ${uni.abbreviation} conversion formula (${ruleInfo.formula}), a ${faqGpaA} CGPA (or SGPA) converts to ${faqPctA}%.`
   },
   {
-    question: `Does this calculator support the official ${uni.name} grading system?`,
-    answer: `Yes, this calculator is pre-configured with the official grading scale used by ${uni.name} (${systemInfo.name}). You can use the tab switcher to calculate either your course-wise SGPA or semester-wise CGPA.`
+    question: `What is ${faqGpaB} CGPA in percentage at ${uni.abbreviation}?`,
+    answer: `At ${uni.name}, ${faqGpaB} CGPA converts to ${faqPctB}% using the formula ${ruleInfo.formula}.`
   },
   {
-    question: `Is the calculation accurate for ${uni.name}?`,
-    answer: `Yes, the calculation uses the official weightages and grading values. However, always refer to your official transcript from ${uni.name} for final validation.`
+    question: `How is ${uni.abbreviation} CGPA calculated from semester SGPAs?`,
+    answer: `Your ${uni.abbreviation} CGPA is the credit-weighted average of all semester SGPAs: CGPA = Σ(Semester SGPA × Semester Credits) ÷ Σ(Semester Credits). Use the Semester-Wise CGPA tab above to calculate it instantly.`
+  },
+  {
+    question: `How is ${uni.abbreviation} SGPA calculated for a single semester?`,
+    answer: `${uni.abbreviation} SGPA is calculated by multiplying each subject's grade points (on the ${maxGPA}-point ${systemInfo.shortName} scale) by its credit hours, summing those values, and dividing by total semester credits.`
+  },
+  {
+    question: `How do I convert percentage back to ${uni.abbreviation} CGPA?`,
+    answer: `Use the reverse formula: ${ruleInfo.reverseFormula}. You can also toggle to "Percentage → CGPA" inside the converter above to calculate it automatically.`
   }
 ];
 
@@ -65,18 +119,22 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 <Layout
   title={title}
   description={description}
-  canonicalPath={`/university/${uni.slug}`}
-  keywords={`${uni.name} gpa calculator, ${uni.abbreviation} cgpa calculator, ${uni.name} grading system, ${uni.abbreviation} sgpa calculator`}
+  canonicalPath={`/university/${uni.slug}/`}
+  keywords={`${uni.abbreviation} cgpa to percentage, ${uni.abbreviation} sgpa to percentage, ${uni.name} cgpa calculator, ${uni.abbreviation} cgpa calculator, ${uni.abbreviation} grading system, ${uni.abbreviation} percentage formula`}
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Universities', url: '/universities' },
-    { name: uni.name, url: `/university/${uni.slug}` }
+    { name: 'Universities', url: '/universities/' },
+    { name: `${uni.abbreviation} Calculator`, url: `/university/${uni.slug}/` }
   ]}
+  webApp={{
+    name: `${uni.name} CGPA to Percentage & SGPA Calculator`,
+    description: description
+  }}
 >
   <!-- ── Breadcrumb ── -->
   <nav aria-label="Breadcrumb" class="container-page pt-6 pb-2">
-    <ol class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-500">
+    <ol class="flex flex-wrap items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-500">
       <li>
         <a href="/" class="hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">Home</a>
       </li>
@@ -86,7 +144,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
         </svg>
       </li>
       <li>
-        <a href="/universities" class="hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">Universities</a>
+        <a href="/universities/" class="hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">Universities</a>
       </li>
       <li aria-hidden="true">
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -101,15 +159,25 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 
   <!-- ── Page Header ── -->
   <header class="container-page pt-6 pb-10 md:pt-8 md:pb-12">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40 mb-4">
+      <span>{uni.country}</span>
+      <span>•</span>
+      <span>Official Scale: {maxGPA}.0</span>
+      <span>•</span>
+      <span class="font-mono">{ruleInfo.formula}</span>
+    </div>
     <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.15] mb-4">
-      {uni.name} <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Calculators</span>
+      {uni.name} <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">CGPA to Percentage &amp; SGPA Calculator</span>
     </h1>
-    <p class="text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed mb-6">
-      Pre-configured for {uni.name} in {uni.location} using the {systemInfo.shortName} scale. Select a tool below to calculate your semester SGPA or cumulative CGPA.
+    <p class="text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed mb-6">
+      Instantly convert {uni.abbreviation} CGPA or SGPA to percentage, or calculate your semester-wise CGPA and course-wise SGPA using the official {uni.name} ({uni.location}) grading scale.
     </p>
-    <div class="p-5 rounded-xl bg-neutral-100/50 dark:bg-neutral-900/30 border border-neutral-200/50 dark:border-neutral-800/50 max-w-2xl text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+    <div class="p-5 rounded-xl bg-neutral-100/60 dark:bg-neutral-900/40 border border-neutral-200/70 dark:border-neutral-800/70 max-w-3xl text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+      <div class="mb-2">
+        <span class="font-semibold text-neutral-800 dark:text-neutral-200">Official {uni.abbreviation} Formula:</span> {officialNote}
+      </div>
       <div class="mb-3">
-        <span class="font-semibold text-neutral-700 dark:text-neutral-300">About {uni.abbreviation}:</span> {uni.description} (Established in {uni.est})
+        <span class="font-semibold text-neutral-800 dark:text-neutral-200">About {uni.abbreviation}:</span> {uni.description} (Established {uni.est}, {uni.location}.)
       </div>
       {uni.website && (
         <a
@@ -118,7 +186,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
         >
-          Visit Official Website
+          Visit Official {uni.abbreviation} Website
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
           </svg>
@@ -127,17 +195,112 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     </div>
   </header>
 
-  <!-- ── Main Section ── -->
+  <!-- ── Main Calculator Section ── -->
   <section class="container-page pb-16">
-    <!-- Grading System Select (Global for both calculators) -->
-    <div class="mb-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
+    <!-- Switch Tabs -->
+    <div class="flex justify-center mb-8">
+      <div class="inline-flex flex-wrap justify-center p-1 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200/50 dark:border-neutral-700/50 gap-1" role="tablist">
+        <button
+          id="tab-pct"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-pct"
+          class="px-4 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer bg-white dark:bg-neutral-900 shadow-sm text-neutral-900 dark:text-neutral-100"
+        >
+          CGPA / SGPA to Percentage
+        </button>
+        <button
+          id="tab-cgpa"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-cgpa"
+          class="px-4 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200"
+        >
+          CGPA Calculator (Semester-Wise)
+        </button>
+        <button
+          id="tab-sgpa"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-sgpa"
+          class="px-4 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200"
+        >
+          SGPA Calculator (Course-Wise)
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Tab Panel 0: CGPA / SGPA to Percentage Converter ── -->
+    <div id="panel-pct" role="tabpanel" aria-labelledby="tab-pct" class="block">
+      <div
+        id="uni-pct-converter"
+        data-rule-id={conversionRule}
+        data-max-gpa={maxGPA}
+        data-uni-abbr={uni.abbreviation}
+        class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 md:p-8 max-w-3xl mx-auto mb-8"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+          <div>
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">{uni.abbreviation} Percentage Converter</h2>
+            <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mt-0.5">{ruleInfo.formula}</p>
+          </div>
+          <div class="inline-flex p-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs font-semibold">
+            <button id="uni-mode-to-pct" type="button" class="px-3 py-1.5 rounded-md bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-sm cursor-pointer">
+              CGPA &rarr; %
+            </button>
+            <button id="uni-mode-to-cgpa" type="button" class="px-3 py-1.5 rounded-md text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer">
+              % &rarr; CGPA
+            </button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6 items-center">
+          <div>
+            <label id="uni-pct-input-label" for="uni-pct-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-mono mb-2">
+              Enter {uni.abbreviation} CGPA / SGPA (0 – {maxGPA})
+            </label>
+            <input
+              id="uni-pct-input"
+              type="number"
+              step="0.01"
+              min="0"
+              max={maxGPA}
+              value={exampleGpa}
+              placeholder={`e.g. ${exampleGpa}`}
+              class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3.5 text-2xl font-semibold tabular-nums text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
+            />
+            <p id="uni-pct-formula-hint" class="text-xs text-neutral-400 dark:text-neutral-500 mt-2 font-mono">
+              Formula: {ruleInfo.formula}
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 text-center">
+            <p id="uni-pct-output-label" class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-mono mb-1">
+              Equivalent Percentage
+            </p>
+            <div id="uni-pct-output" class="text-4xl md:text-5xl font-bold tracking-tight tabular-nums text-neutral-900 dark:text-white">
+              {examplePct}%
+            </div>
+            <p id="uni-pct-standing" class="text-xs font-medium text-neutral-600 dark:text-neutral-400 mt-2">
+              {getStandingLabel(parseFloat(examplePct))}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grading System Select (Shown for CGPA/SGPA calculators) -->
+    <div id="uni-scale-bar" class="hidden mb-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
       <span class="font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500 shrink-0">Selected Scale</span>
       <div class="relative w-full max-w-full sm:w-auto sm:max-w-md flex-1 custom-dropdown">
         <button
           type="button"
           class="custom-dropdown-trigger w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-4 py-2 text-sm font-medium text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors cursor-pointer flex items-center justify-between gap-2"
         >
-          <span class="custom-dropdown-selected-text">Loading...</span>
+          <span class="custom-dropdown-selected-text">{systemInfo.shortName || systemInfo.name}</span>
           <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
           </svg>
@@ -166,45 +329,18 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       </div>
     </div>
 
-    <!-- Switch Tabs -->
-    <div class="flex justify-center mb-8">
-      <div class="inline-flex p-1 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200/50 dark:border-neutral-700/50" role="tablist">
-        <button
-          id="tab-cgpa"
-          type="button"
-          role="tab"
-          aria-selected="true"
-          aria-controls="panel-cgpa"
-          class="px-5 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer bg-white dark:bg-neutral-900 shadow-sm text-neutral-900 dark:text-neutral-100"
-        >
-          CGPA Calculator (Semester-Wise)
-        </button>
-        <button
-          id="tab-sgpa"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-sgpa"
-          class="px-5 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200"
-        >
-          SGPA Calculator (Course-Wise)
-        </button>
-      </div>
-    </div>
-
     <!-- ── Tab Panel 1: CGPA Calculator ── -->
-    <div id="panel-cgpa" role="tabpanel" aria-labelledby="tab-cgpa" class="block">
-      <!-- Formula Explanation -->
+    <div id="panel-cgpa" role="tabpanel" aria-labelledby="tab-cgpa" class="hidden">
       <div class="mb-6 p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
         <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-4 leading-relaxed">
-          <strong>CGPA Calculator:</strong> Enter your GPAs and credits for each semester. The tool calculates your cumulative average weighted by credits:
+          <strong>{uni.abbreviation} CGPA Calculator:</strong> Enter your semester SGPAs and credit hours. We calculate your credit-weighted cumulative CGPA and equivalent percentage automatically:
         </p>
         <div class="flex items-center justify-center py-2 select-none">
           <div class="flex items-center font-sans text-neutral-800 dark:text-neutral-100">
             <span class="text-base sm:text-lg font-medium mr-4">CGPA =</span>
             <div class="flex flex-col items-center">
               <span class="px-4 pb-1.5 border-b border-neutral-300 dark:border-neutral-700 text-sm sm:text-base font-medium">
-                &sum; (Semester GPA &times; Semester Credits)
+                &sum; (Semester SGPA &times; Semester Credits)
               </span>
               <span class="px-4 pt-1.5 text-sm sm:text-base font-medium">
                 &sum; Semester Credits
@@ -215,18 +351,15 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       </div>
 
       <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-sm overflow-hidden mb-8">
-        <!-- Semester table -->
         <div class="px-5 py-5 md:px-6">
           <div class="hidden sm:grid sm:grid-cols-[1fr_140px_140px_40px] gap-3 mb-3">
             <span class="font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">Semester</span>
-            <span class="font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">GPA</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">GPA / SGPA</span>
             <span class="font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">Credits</span>
             <span class="sr-only">Remove</span>
           </div>
 
-          <div id="semester-rows" class="space-y-3" role="list" aria-label="Semester entries">
-            <!-- Rows populated by JS -->
-          </div>
+          <div id="semester-rows" class="space-y-3" role="list" aria-label="Semester entries"></div>
 
           <button
             id="add-semester-btn"
@@ -240,7 +373,6 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
           </button>
         </div>
 
-        <!-- Result section -->
         <div id="cgpa-result-section" class="border-t border-neutral-200 dark:border-neutral-800 px-5 py-8 md:px-6 flex flex-col sm:flex-row items-center gap-6 sm:gap-10" style="display:none;">
           <div class="shrink-0">
             <svg id="cgpa-gauge-svg" width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
@@ -252,10 +384,11 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
             <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 font-mono mb-1">Cumulative CGPA</p>
             <div class="flex items-baseline gap-1.5 justify-center sm:justify-start">
               <span id="cgpa-result-gpa" class="text-4xl md:text-5xl font-semibold tracking-tight tabular-nums">0.00</span>
-              <span id="cgpa-result-scale" class="text-lg text-neutral-400 dark:text-neutral-500 font-medium">/ 10</span>
+              <span id="cgpa-result-scale" class="text-lg text-neutral-400 dark:text-neutral-500 font-medium">/ {maxGPA}</span>
             </div>
             <div class="mt-2 flex flex-wrap items-center gap-2 justify-center sm:justify-start">
               <span id="cgpa-result-label" class="inline-block text-sm font-medium px-2.5 py-0.5 rounded-full"></span>
+              <span id="cgpa-result-pct" class="inline-block text-sm font-semibold text-indigo-600 dark:text-indigo-400"></span>
               <span id="cgpa-result-credits" class="text-sm text-neutral-400 dark:text-neutral-500"></span>
             </div>
           </div>
@@ -265,10 +398,9 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 
     <!-- ── Tab Panel 2: SGPA Calculator ── -->
     <div id="panel-sgpa" role="tabpanel" aria-labelledby="tab-sgpa" class="hidden">
-      <!-- SGPA Explanation -->
       <div class="mb-6 p-5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
         <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-4 leading-relaxed">
-          <strong>SGPA Calculator:</strong> Calculate your GPA for a single semester. Enter course name, credit weight, and select grade letter:
+          <strong>{uni.abbreviation} SGPA Calculator:</strong> Enter your subject names, credits, and grades to compute your single-semester SGPA and percentage:
         </p>
         <div class="flex items-center justify-center py-2 select-none">
           <div class="flex items-center font-sans text-neutral-800 dark:text-neutral-100">
@@ -286,7 +418,6 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       </div>
 
       <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-sm overflow-hidden mb-8">
-        <!-- Courses Container -->
         <div class="px-5 py-5 md:px-6">
           <div class="hidden sm:grid sm:grid-cols-[1fr_120px_180px_40px] gap-3 mb-2 px-1">
             <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 font-mono">Course Name</span>
@@ -295,9 +426,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
             <span></span>
           </div>
 
-          <div id="course-rows" class="space-y-3" role="list" aria-label="Course entries">
-            <!-- Rows populated by JS -->
-          </div>
+          <div id="course-rows" class="space-y-3" role="list" aria-label="Course entries"></div>
 
           <button
             id="add-course-btn"
@@ -311,7 +440,6 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
           </button>
         </div>
 
-        <!-- Result section -->
         <div id="sgpa-result-section" class="border-t border-neutral-200 dark:border-neutral-800 px-5 py-8 md:px-6 flex flex-col sm:flex-row items-center gap-6 sm:gap-10" style="display:none;">
           <div class="shrink-0">
             <svg id="sgpa-gauge-svg" width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
@@ -323,10 +451,11 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
             <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 font-mono mb-1">Semester SGPA</p>
             <div class="flex items-baseline gap-1.5 justify-center sm:justify-start">
               <span id="sgpa-result-gpa" class="text-4xl md:text-5xl font-semibold tracking-tight tabular-nums">0.00</span>
-              <span id="sgpa-result-scale" class="text-lg text-neutral-400 dark:text-neutral-500 font-medium">/ 10</span>
+              <span id="sgpa-result-scale" class="text-lg text-neutral-400 dark:text-neutral-500 font-medium">/ {maxGPA}</span>
             </div>
             <div class="mt-2 flex flex-wrap items-center gap-2 justify-center sm:justify-start">
               <span id="sgpa-result-label" class="inline-block text-sm font-medium px-2.5 py-0.5 rounded-full"></span>
+              <span id="sgpa-result-pct" class="inline-block text-sm font-semibold text-indigo-600 dark:text-indigo-400"></span>
               <span id="sgpa-result-credits" class="text-sm text-neutral-400 dark:text-neutral-500"></span>
             </div>
           </div>
@@ -335,19 +464,47 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     </div>
   </section>
 
-  <!-- ── Collapsible Reference Table ── -->
+  <!-- ── Pre-Rendered University CGPA-to-Percentage Chart (Static HTML for SEO & Featured Snippets) ── -->
   <section class="container-page pb-16">
-    <details id="grading-table-details" class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-sm overflow-hidden group" open>
-      <summary class="flex items-center justify-between cursor-pointer px-5 py-4 md:px-6 text-sm font-medium select-none hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
-        <span>
-          <span class="font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mr-2">Reference</span>
-          Grade Table for <span id="grading-table-title" class="text-indigo-600 dark:text-indigo-400">{uni.name}</span>
-        </span>
-        <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </summary>
-      <div class="px-5 pb-5 md:px-6">
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Conversion Chart -->
+      <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-xl font-semibold tracking-tight mb-2">
+          {uni.abbreviation} CGPA to Percentage Conversion Chart
+        </h2>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-5">
+          Quick reference table computed with the official {uni.abbreviation} formula (<code class="font-mono text-xs">{ruleInfo.formula}</code>).
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-neutral-200 dark:border-neutral-800">
+                <th class="text-left font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500 py-2 pr-4">{uni.abbreviation} CGPA</th>
+                <th class="text-left font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500 py-2 pr-4">Percentage (%)</th>
+                <th class="text-left font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500 py-2">Standing</th>
+              </tr>
+            </thead>
+            <tbody>
+              {conversionChart.map((row) => (
+                <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0 hover:bg-neutral-50 dark:hover:bg-neutral-800/20">
+                  <td class="py-2.5 pr-4 font-mono font-semibold text-neutral-900 dark:text-white">{row.gpa}</td>
+                  <td class="py-2.5 pr-4 font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums">{row.pct}%</td>
+                  <td class="py-2.5 text-neutral-500 dark:text-neutral-400 text-xs">{row.standing}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pre-Rendered Grade Point Table -->
+      <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-xl font-semibold tracking-tight mb-2">
+          {uni.abbreviation} Official Grading Scale (<span id="grading-table-title">{systemInfo.shortName}</span>)
+        </h2>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-5">
+          Letter grades, grade points, and equivalent marks percentage ranges for {uni.name}.
+        </p>
         <div class="overflow-x-auto">
           <table id="grading-table" class="w-full text-sm" role="table">
             <thead>
@@ -358,12 +515,54 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
               </tr>
             </thead>
             <tbody id="grading-table-body">
-              <!-- Populated by JS -->
+              {systemInfo.grades.map((g: { letter: string; point: number; range: string }) => (
+                <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0 hover:bg-neutral-50 dark:hover:bg-neutral-800/20">
+                  <td class="py-2.5 pr-4 font-mono font-medium">{g.letter}</td>
+                  <td class="py-2.5 pr-4 tabular-nums text-neutral-600 dark:text-neutral-400">{g.point.toFixed(g.point % 1 === 0 ? 0 : 2)}</td>
+                  <td class="py-2.5 text-neutral-500 dark:text-neutral-500">{g.range}%</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       </div>
-    </details>
+    </div>
+  </section>
+
+  <!-- ── Detailed Step-by-Step Guide & Worked Example (Unique per University) ── -->
+  <section class="container-page pb-16">
+    <article class="max-w-4xl mx-auto bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-10 shadow-sm space-y-6">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+        How to Convert {uni.name} ({uni.abbreviation}) CGPA to Percentage
+      </h2>
+      <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Students graduating from <strong>{uni.name}</strong> ({uni.location}) frequently need to convert their cumulative CGPA or semester SGPA into percentage marks for campus placements, GATE/CAT/UPSC applications, scholarships, and international university admissions.
+      </p>
+      <div class="p-5 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30">
+        <p class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold mb-1">Official {uni.abbreviation} Conversion Formula</p>
+        <p class="font-mono text-lg sm:text-xl font-bold text-neutral-900 dark:text-white">{ruleInfo.formula}</p>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Reverse formula: <span class="font-mono">{ruleInfo.reverseFormula}</span></p>
+      </div>
+
+      <h3 class="text-xl font-semibold text-neutral-900 dark:text-white pt-2">
+        Worked Example for {uni.abbreviation} Students
+      </h3>
+      <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Suppose you earned a cumulative GPA of <strong>{exampleGpa}</strong> out of {maxGPA} at {uni.abbreviation}. Applying the official conversion formula (<span class="font-mono">{ruleInfo.formula}</span>):
+      </p>
+      <ul class="list-disc list-inside space-y-2 text-neutral-600 dark:text-neutral-400 ml-2">
+        <li><strong>Step 1:</strong> Take your official {uni.abbreviation} CGPA or SGPA: <strong>{exampleGpa}</strong>.</li>
+        <li><strong>Step 2:</strong> Apply <code>{ruleInfo.formula}</code>.</li>
+        <li><strong>Step 3:</strong> Your equivalent aggregate percentage is <strong>{examplePct}%</strong> ({getStandingLabel(parseFloat(examplePct))}).</li>
+      </ul>
+
+      <h3 class="text-xl font-semibold text-neutral-900 dark:text-white pt-2">
+        Important Note for {uni.abbreviation} Transcripts
+      </h3>
+      <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        {officialNote} Always check the reverse side of your official {uni.abbreviation} grade card or university conversion circular before submitting percentages on government recruitment or foreign admission portals.
+      </p>
+    </article>
   </section>
 
   <!-- ── FAQ ── -->
@@ -371,7 +570,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     <div class="container-page py-16 md:py-20">
       <div class="text-center mb-10">
         <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 font-mono mb-2 block">FAQ</span>
-        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Frequently Asked Questions</h2>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">{uni.abbreviation} CGPA &amp; Percentage FAQs</h2>
       </div>
 
       <div class="max-w-2xl mx-auto space-y-3">
@@ -391,20 +590,98 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       </div>
     </div>
   </section>
+
+  <!-- ── Related Universities & Calculators (Internal Linking Mesh) ── -->
+  <section class="container-page py-16">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight">Related University Calculators</h2>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Explore official CGPA to percentage calculators for other universities in {uni.country} and worldwide.</p>
+        </div>
+        <a href="/universities/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+          View all universities &rarr;
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+        {relatedUniversities.map((peer) => {
+          const peerMeta = getUniversityConversionMeta(peer);
+          const peerRule = conversionRules[peerMeta.conversionRule] || conversionRules['cbse-ugc-india'];
+          return (
+            <a
+              href={`/university/${peer.slug}/`}
+              class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-sm"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-semibold text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  {peer.abbreviation} Calculator
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400">
+                  {peer.country}
+                </span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1 mb-2">{peer.name}</p>
+              <p class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400">{peerRule.formula}</p>
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+        <a href="/cgpa-to-percentage/" class="px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 transition-colors">
+          CGPA to Percentage Calculator
+        </a>
+        <a href="/sgpa-to-percentage-calculator/" class="px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 transition-colors">
+          SGPA to Percentage Calculator
+        </a>
+        <a href="/sgpa-to-cgpa-calculator/" class="px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 transition-colors">
+          SGPA to CGPA Calculator
+        </a>
+        <a href="/cgpa-to-gpa-calculator/" class="px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 transition-colors">
+          CGPA to 4.0 GPA Converter
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <script>
-  import { gradingSystems, getGradeClassification } from '../../data/grading-systems.js';
+  import {
+    gradingSystems,
+    conversionRules,
+    cgpaToPercentage,
+    percentageToCGPA,
+    getGradeClassification
+  } from '../../data/grading-systems.js';
 
   // ── DOM References ──
   const systemSelect = document.getElementById('grading-system-select') as HTMLSelectElement;
-  const defaultSystem = systemSelect.dataset.defaultSystem;
+  const defaultSystem = systemSelect.dataset.defaultSystem || 'cbse-ugc-india';
+  const pctContainer = document.getElementById('uni-pct-converter')!;
+  const ruleId = pctContainer.dataset.ruleId || 'cbse-ugc-india';
+  const uniMaxGPA = parseFloat(pctContainer.dataset.maxGpa || '10');
+  const uniAbbr = pctContainer.dataset.uniAbbr || 'University';
 
   // Tabs
+  const tabPct = document.getElementById('tab-pct')!;
   const tabCGPA = document.getElementById('tab-cgpa')!;
   const tabSGPA = document.getElementById('tab-sgpa')!;
+  const panelPct = document.getElementById('panel-pct')!;
   const panelCGPA = document.getElementById('panel-cgpa')!;
   const panelSGPA = document.getElementById('panel-sgpa')!;
+  const scaleBar = document.getElementById('uni-scale-bar')!;
+
+  // Percentage Converter Elements
+  const modeToPctBtn = document.getElementById('uni-mode-to-pct')!;
+  const modeToCgpaBtn = document.getElementById('uni-mode-to-cgpa')!;
+  const pctInput = document.getElementById('uni-pct-input') as HTMLInputElement;
+  const pctInputLabel = document.getElementById('uni-pct-input-label')!;
+  const pctOutputLabel = document.getElementById('uni-pct-output-label')!;
+  const pctOutput = document.getElementById('uni-pct-output')!;
+  const pctStanding = document.getElementById('uni-pct-standing')!;
+  const pctFormulaHint = document.getElementById('uni-pct-formula-hint')!;
+  let pctMode: 'to-pct' | 'to-cgpa' = 'to-pct';
 
   // CGPA panel elements
   const semesterRows = document.getElementById('semester-rows')!;
@@ -413,6 +690,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
   const cgpaResultGpa = document.getElementById('cgpa-result-gpa')!;
   const cgpaResultScale = document.getElementById('cgpa-result-scale')!;
   const cgpaResultLabel = document.getElementById('cgpa-result-label')!;
+  const cgpaResultPct = document.getElementById('cgpa-result-pct')!;
   const cgpaResultCredits = document.getElementById('cgpa-result-credits')!;
   const cgpaResultContent = document.getElementById('cgpa-result-content')!;
   const cgpaGaugeRing = document.getElementById('cgpa-gauge-ring') as SVGCircleElement;
@@ -424,6 +702,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
   const sgpaResultGpa = document.getElementById('sgpa-result-gpa')!;
   const sgpaResultScale = document.getElementById('sgpa-result-scale')!;
   const sgpaResultLabel = document.getElementById('sgpa-result-label')!;
+  const sgpaResultPct = document.getElementById('sgpa-result-pct')!;
   const sgpaResultCredits = document.getElementById('sgpa-result-credits')!;
   const sgpaResultContent = document.getElementById('sgpa-result-content')!;
   const sgpaGaugeRing = document.getElementById('sgpa-gauge-ring') as SVGCircleElement;
@@ -436,9 +715,68 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
   let semesterCount = 0;
   let courseCount = 0;
 
-  // ── Helpers ──
+  function getStanding(pct: number): string {
+    if (pct >= 75) return 'First Class with Distinction';
+    if (pct >= 60) return 'First Class / Division';
+    if (pct >= 50) return 'Second Class / Division';
+    if (pct >= 40) return 'Pass Class';
+    return 'Below Pass Threshold';
+  }
+
+  function updatePctConverter() {
+    const val = parseFloat(pctInput.value);
+    const rule = conversionRules[ruleId] || conversionRules['cbse-ugc-india'];
+    if (isNaN(val) || val < 0) {
+      pctOutput.textContent = '—';
+      pctStanding.textContent = 'Enter a valid number above';
+      return;
+    }
+
+    if (pctMode === 'to-pct') {
+      const clamped = Math.min(val, uniMaxGPA);
+      const rawPct = cgpaToPercentage(ruleId, clamped) ?? 0;
+      const pct = Math.max(0, Math.min(100, rawPct));
+      pctOutput.textContent = `${pct.toFixed(2)}%`;
+      pctStanding.textContent = getStanding(pct);
+      pctFormulaHint.textContent = `Formula: ${rule.formula}`;
+    } else {
+      const clamped = Math.min(val, 100);
+      const rawGpa = percentageToCGPA(ruleId, clamped) ?? 0;
+      const gpa = Math.max(0, Math.min(uniMaxGPA, rawGpa));
+      pctOutput.textContent = `${gpa.toFixed(2)} / ${uniMaxGPA}`;
+      pctStanding.textContent = getStanding(clamped);
+      pctFormulaHint.textContent = `Formula: ${rule.reverseFormula}`;
+    }
+  }
+
+  function setPctMode(mode: 'to-pct' | 'to-cgpa') {
+    pctMode = mode;
+    const activeCls = 'px-3 py-1.5 rounded-md bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-sm cursor-pointer';
+    const inactiveCls = 'px-3 py-1.5 rounded-md text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer';
+    if (mode === 'to-pct') {
+      modeToPctBtn.className = activeCls;
+      modeToCgpaBtn.className = inactiveCls;
+      pctInputLabel.textContent = `Enter ${uniAbbr} CGPA / SGPA (0 – ${uniMaxGPA})`;
+      pctOutputLabel.textContent = 'Equivalent Percentage';
+      pctInput.max = String(uniMaxGPA);
+      pctInput.value = uniMaxGPA === 10 ? '8.25' : uniMaxGPA === 7 ? '6.0' : uniMaxGPA === 5 ? '4.2' : '3.5';
+    } else {
+      modeToCgpaBtn.className = activeCls;
+      modeToPctBtn.className = inactiveCls;
+      pctInputLabel.textContent = `Enter ${uniAbbr} Percentage (0 – 100%)`;
+      pctOutputLabel.textContent = `Equivalent ${uniAbbr} CGPA`;
+      pctInput.max = '100';
+      pctInput.value = '78.5';
+    }
+    updatePctConverter();
+  }
+
+  modeToPctBtn.addEventListener('click', () => setPctMode('to-pct'));
+  modeToCgpaBtn.addEventListener('click', () => setPctMode('to-cgpa'));
+  pctInput.addEventListener('input', updatePctConverter);
+
   function getCurrentSystem() {
-    return gradingSystems[systemSelect.value];
+    return gradingSystems[systemSelect.value] || gradingSystems['cbse-ugc-india'];
   }
 
   function getGradeOptionsHtml() {
@@ -451,24 +789,24 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
   }
 
   // ── Tab Switcher Logic ──
-  function setTab(active: 'cgpa' | 'sgpa') {
-    if (active === 'cgpa') {
-      tabCGPA.className = 'px-5 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer bg-white dark:bg-neutral-900 shadow-sm text-neutral-900 dark:text-neutral-100';
-      tabSGPA.className = 'px-5 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200';
-      panelCGPA.classList.remove('hidden');
-      panelCGPA.classList.add('block');
-      panelSGPA.classList.remove('block');
-      panelSGPA.classList.add('hidden');
-    } else {
-      tabSGPA.className = 'px-5 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer bg-white dark:bg-neutral-900 shadow-sm text-neutral-900 dark:text-neutral-100';
-      tabCGPA.className = 'px-5 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200';
-      panelSGPA.classList.remove('hidden');
-      panelSGPA.classList.add('block');
-      panelCGPA.classList.remove('block');
-      panelCGPA.classList.add('hidden');
-    }
+  function setTab(active: 'pct' | 'cgpa' | 'sgpa') {
+    const activeTabCls = 'px-4 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer bg-white dark:bg-neutral-900 shadow-sm text-neutral-900 dark:text-neutral-100';
+    const inactiveTabCls = 'px-4 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200';
+
+    tabPct.className = active === 'pct' ? activeTabCls : inactiveTabCls;
+    tabCGPA.className = active === 'cgpa' ? activeTabCls : inactiveTabCls;
+    tabSGPA.className = active === 'sgpa' ? activeTabCls : inactiveTabCls;
+    tabPct.setAttribute('aria-selected', String(active === 'pct'));
+    tabCGPA.setAttribute('aria-selected', String(active === 'cgpa'));
+    tabSGPA.setAttribute('aria-selected', String(active === 'sgpa'));
+
+    panelPct.classList.toggle('hidden', active !== 'pct');
+    panelCGPA.classList.toggle('hidden', active !== 'cgpa');
+    panelSGPA.classList.toggle('hidden', active !== 'sgpa');
+    scaleBar.classList.toggle('hidden', active === 'pct');
   }
 
+  tabPct.addEventListener('click', () => setTab('pct'));
   tabCGPA.addEventListener('click', () => setTab('cgpa'));
   tabSGPA.addEventListener('click', () => setTab('sgpa'));
 
@@ -489,7 +827,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
         <input type="text" value="${name}" class="semester-name w-full bg-transparent border-b border-neutral-200 dark:border-neutral-700 focus:border-indigo-500 outline-none text-sm py-1.5 transition-colors placeholder:text-neutral-300 dark:placeholder:text-neutral-600" placeholder="Semester name" />
       </div>
       <div class="col-span-1 flex justify-center sm:hidden">
-        <button type="button" class="remove-btn w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-red-500 dark:hover:text-red-400 transition-colors rounded-md hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer">
+        <button type="button" aria-label="Remove semester" class="remove-btn w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-red-500 dark:hover:text-red-400 transition-colors rounded-md hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -502,7 +840,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
         <input type="number" min="1" step="1" class="semester-credits w-full bg-transparent border-b border-neutral-200 dark:border-neutral-700 focus:border-indigo-500 outline-none text-sm py-1.5 transition-colors tabular-nums placeholder:text-neutral-300 dark:placeholder:text-neutral-600" placeholder="0" />
       </div>
       <div class="hidden sm:flex sm:justify-center">
-        <button type="button" class="remove-btn w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-red-500 dark:hover:text-red-400 transition-colors rounded-md hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer">
+        <button type="button" aria-label="Remove semester" class="remove-btn w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-red-500 dark:hover:text-red-400 transition-colors rounded-md hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -514,9 +852,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     row.querySelectorAll('.remove-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         row.remove();
-        if (semesterRows.children.length === 0) {
-          addSemester();
-        }
+        if (semesterRows.children.length === 0) addSemester();
         calculateCGPA();
       });
     });
@@ -526,8 +862,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 
   function addSemester() {
     const count = semesterRows.children.length + 1;
-    const row = createSemesterRow(`Semester ${count}`);
-    semesterRows.appendChild(row);
+    semesterRows.appendChild(createSemesterRow(`Semester ${count}`));
   }
 
   // ── SGPA Calculator Row Setup ──
@@ -546,7 +881,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
         <input type="text" value="${name}" class="course-name w-full bg-white dark:bg-neutral-900 sm:bg-neutral-50 sm:dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors" placeholder="Course name" />
       </div>
       <div class="col-span-1 flex justify-center sm:hidden">
-        <button type="button" class="remove-btn w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950 transition-colors cursor-pointer">
+        <button type="button" aria-label="Remove course" class="remove-btn w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950 transition-colors cursor-pointer">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -561,7 +896,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
         </select>
       </div>
       <div class="hidden sm:flex items-center justify-center">
-        <button type="button" class="remove-btn w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950 transition-colors cursor-pointer">
+        <button type="button" aria-label="Remove course" class="remove-btn w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950 transition-colors cursor-pointer">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -573,9 +908,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     row.querySelectorAll('.remove-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         row.remove();
-        if (courseRows.children.length === 0) {
-          addCourse();
-        }
+        if (courseRows.children.length === 0) addCourse();
         calculateSGPA();
       });
     });
@@ -585,8 +918,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
 
   function addCourse() {
     const count = courseRows.children.length + 1;
-    const row = createCourseRow(`Course ${count}`);
-    courseRows.appendChild(row);
+    courseRows.appendChild(createCourseRow(`Course ${count}`));
   }
 
   function rebuildGradeDropdowns() {
@@ -595,13 +927,10 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       const el = select as HTMLSelectElement;
       const current = el.value;
       el.innerHTML = optionsHtml;
-      if (el.querySelector(`option[value="${current}"]`)) {
-        el.value = current;
-      }
+      if (el.querySelector(`option[value="${current}"]`)) el.value = current;
     });
   }
 
-  // ── Calculation ──
   function calculateCGPA() {
     const rows = semesterRows.querySelectorAll('[role="listitem"]');
     let totalWeighted = 0;
@@ -609,44 +938,34 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     const maxGPA = getCurrentSystem().maxGPA;
 
     rows.forEach((row) => {
-      const gpaInput = row.querySelector('.semester-gpa') as HTMLInputElement;
-      const creditsInput = row.querySelector('.semester-credits') as HTMLInputElement;
-      const gpa = parseFloat(gpaInput.value);
-      const credits = parseFloat(creditsInput.value);
-
+      const gpa = parseFloat((row.querySelector('.semester-gpa') as HTMLInputElement).value);
+      const credits = parseFloat((row.querySelector('.semester-credits') as HTMLInputElement).value);
       if (!isNaN(gpa) && !isNaN(credits) && credits > 0 && gpa >= 0 && gpa <= maxGPA) {
         totalWeighted += gpa * credits;
         totalCredits += credits;
       }
     });
 
-    saveCGPAToLocalStorage();
-
     if (totalCredits === 0) {
       cgpaResultSection.style.display = 'none';
       return;
     }
 
-    const cgpa = totalWeighted / totalCredits;
-    const roundedCGPA = Math.round(cgpa * 100) / 100;
+    const roundedCGPA = Math.round((totalWeighted / totalCredits) * 100) / 100;
     const classification = getGradeClassification(roundedCGPA, maxGPA);
+    const equivPct = Math.max(0, Math.min(100, cgpaToPercentage(ruleId, roundedCGPA) ?? 0));
 
     cgpaResultSection.style.display = '';
     cgpaResultGpa.textContent = roundedCGPA.toFixed(2);
     cgpaResultScale.textContent = `/ ${maxGPA}`;
-
     cgpaResultLabel.textContent = classification.label;
     cgpaResultLabel.className = `inline-block text-sm font-medium px-2.5 py-0.5 rounded-full ${classification.bg} ${classification.color}`;
+    cgpaResultPct.textContent = `≈ ${equivPct.toFixed(2)}%`;
     cgpaResultCredits.textContent = `${totalCredits} credit${totalCredits !== 1 ? 's' : ''} total`;
 
-    const ratio = roundedCGPA / maxGPA;
-    const offset = CIRCUMFERENCE - (ratio * CIRCUMFERENCE);
+    const offset = CIRCUMFERENCE - ((roundedCGPA / maxGPA) * CIRCUMFERENCE);
     cgpaGaugeRing.style.strokeDashoffset = String(offset);
     cgpaGaugeRing.setAttribute('stroke', classification.ring);
-
-    cgpaResultContent.classList.remove('result-pop');
-    void cgpaResultContent.offsetWidth;
-    cgpaResultContent.classList.add('result-pop');
   }
 
   function calculateSGPA() {
@@ -656,134 +975,39 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     const maxGPA = getCurrentSystem().maxGPA;
 
     rows.forEach((row) => {
-      const creditsInput = row.querySelector('.course-credits') as HTMLInputElement;
-      const gradeSelect = row.querySelector('.course-grade') as HTMLSelectElement;
-      const credits = parseFloat(creditsInput.value);
-      const grade = parseFloat(gradeSelect.value);
-
+      const credits = parseFloat((row.querySelector('.course-credits') as HTMLInputElement).value);
+      const grade = parseFloat((row.querySelector('.course-grade') as HTMLSelectElement).value);
       if (!isNaN(credits) && !isNaN(grade) && credits > 0) {
         totalWeighted += grade * credits;
         totalCredits += credits;
       }
     });
 
-    saveSGPAToLocalStorage();
-
     if (totalCredits === 0) {
       sgpaResultSection.style.display = 'none';
       return;
     }
 
-    const sgpa = totalWeighted / totalCredits;
-    const roundedSGPA = Math.round(sgpa * 100) / 100;
+    const roundedSGPA = Math.round((totalWeighted / totalCredits) * 100) / 100;
     const classification = getGradeClassification(roundedSGPA, maxGPA);
+    const equivPct = Math.max(0, Math.min(100, cgpaToPercentage(ruleId, roundedSGPA) ?? 0));
 
     sgpaResultSection.style.display = '';
     sgpaResultGpa.textContent = roundedSGPA.toFixed(2);
     sgpaResultScale.textContent = `/ ${maxGPA}`;
-
     sgpaResultLabel.textContent = classification.label;
     sgpaResultLabel.className = `inline-block text-sm font-medium px-2.5 py-0.5 rounded-full ${classification.bg} ${classification.color}`;
+    sgpaResultPct.textContent = `≈ ${equivPct.toFixed(2)}%`;
     sgpaResultCredits.textContent = `${totalCredits} credit${totalCredits !== 1 ? 's' : ''} total`;
 
-    const ratio = roundedSGPA / maxGPA;
-    const offset = CIRCUMFERENCE - (ratio * CIRCUMFERENCE);
+    const offset = CIRCUMFERENCE - ((roundedSGPA / maxGPA) * CIRCUMFERENCE);
     sgpaGaugeRing.style.strokeDashoffset = String(offset);
     sgpaGaugeRing.setAttribute('stroke', classification.ring);
-
-    sgpaResultContent.classList.remove('result-pop');
-    void sgpaResultContent.offsetWidth;
-    sgpaResultContent.classList.add('result-pop');
   }
 
-  // ── LocalStorage ──
-  function saveCGPAToLocalStorage() {
-    const rows = semesterRows.querySelectorAll('[role="listitem"]');
-    const semestersData = Array.from(rows).map((row) => {
-      const nameVal = (row.querySelector('.semester-name') as HTMLInputElement).value;
-      const gpaVal = (row.querySelector('.semester-gpa') as HTMLInputElement).value;
-      const creditsVal = (row.querySelector('.semester-credits') as HTMLInputElement).value;
-      return { name: nameVal, gpa: gpaVal, credits: creditsVal };
-    });
-    localStorage.setItem(`cgpa-helper-uni-cgpa-${defaultSystem}`, JSON.stringify({
-      system: systemSelect.value,
-      semesters: semestersData
-    }));
-  }
-
-  function loadCGPAFromLocalStorage() {
-    try {
-      const stored = localStorage.getItem(`cgpa-helper-uni-cgpa-${defaultSystem}`);
-      if (stored) {
-        const { system, semesters } = JSON.parse(stored);
-        if (system && gradingSystems[system]) {
-          systemSelect.value = system;
-        }
-        if (Array.isArray(semesters) && semesters.length > 0) {
-          semesterRows.innerHTML = '';
-          semesters.forEach((sem) => {
-            const row = createSemesterRow(sem.name);
-            semesterRows.appendChild(row);
-            const gpaInput = row.querySelector('.semester-gpa') as HTMLInputElement;
-            const creditsInput = row.querySelector('.semester-credits') as HTMLInputElement;
-            gpaInput.value = sem.gpa || '';
-            creditsInput.value = sem.credits || '';
-          });
-          return true;
-        }
-      }
-    } catch (e) {
-      console.error('Error loading CGPA from localStorage:', e);
-    }
-    return false;
-  }
-
-  function saveSGPAToLocalStorage() {
-    const rows = courseRows.querySelectorAll('.course-row');
-    const coursesData = Array.from(rows).map((row) => {
-      const nameVal = (row.querySelector('.course-name') as HTMLInputElement).value;
-      const creditsVal = (row.querySelector('.course-credits') as HTMLInputElement).value;
-      const gradeVal = (row.querySelector('.course-grade') as HTMLSelectElement).value;
-      return { name: nameVal, credits: creditsVal, grade: gradeVal };
-    });
-    localStorage.setItem(`cgpa-helper-uni-sgpa-${defaultSystem}`, JSON.stringify({
-      system: systemSelect.value,
-      courses: coursesData
-    }));
-  }
-
-  function loadSGPAFromLocalStorage() {
-    try {
-      const stored = localStorage.getItem(`cgpa-helper-uni-sgpa-${defaultSystem}`);
-      if (stored) {
-        const { system, courses } = JSON.parse(stored);
-        if (system && gradingSystems[system]) {
-          systemSelect.value = system;
-        }
-        if (Array.isArray(courses) && courses.length > 0) {
-          courseRows.innerHTML = '';
-          courses.forEach((c) => {
-            const row = createCourseRow(c.name);
-            courseRows.appendChild(row);
-            const creditsInput = row.querySelector('.course-credits') as HTMLInputElement;
-            const gradeSelect = row.querySelector('.course-grade') as HTMLSelectElement;
-            creditsInput.value = c.credits || '';
-            gradeSelect.value = c.grade || '';
-          });
-          return true;
-        }
-      }
-    } catch (e) {
-      console.error('Error loading SGPA from localStorage:', e);
-    }
-    return false;
-  }
-
-  // ── Reference Table ──
   function updateGradingTable() {
     const system = getCurrentSystem();
     gradingTableTitle.textContent = system.shortName;
-
     gradingTableBody.innerHTML = system.grades
       .map(
         (g: { letter: string; point: number; range: string }) => `
@@ -797,21 +1021,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       .join('');
   }
 
-  function updateMaxGPAValidation() {
-    const maxGPA = getCurrentSystem().maxGPA;
-    const inputs = semesterRows.querySelectorAll('.semester-gpa') as NodeListOf<HTMLInputElement>;
-    inputs.forEach((input) => {
-      input.max = String(maxGPA);
-      const val = parseFloat(input.value);
-      if (!isNaN(val) && val > maxGPA) {
-        input.value = String(maxGPA);
-      }
-    });
-  }
-
-  // ── Global Events ──
   systemSelect.addEventListener('change', () => {
-    updateMaxGPAValidation();
     rebuildGradeDropdowns();
     updateGradingTable();
     calculateCGPA();
@@ -821,27 +1031,17 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
   addSemesterBtn.addEventListener('click', addSemester);
   addCourseBtn.addEventListener('click', addCourse);
 
-  // Initialize
   if (defaultSystem && gradingSystems[defaultSystem]) {
     systemSelect.value = defaultSystem;
   }
 
-  // Load or Seed CGPA
-  const loadedCGPA = loadCGPAFromLocalStorage();
-  if (!loadedCGPA) {
-    semesterRows.appendChild(createSemesterRow('Semester 1'));
-    semesterRows.appendChild(createSemesterRow('Semester 2'));
+  semesterRows.appendChild(createSemesterRow('Semester 1'));
+  semesterRows.appendChild(createSemesterRow('Semester 2'));
+  for (let i = 1; i <= 3; i++) {
+    courseRows.appendChild(createCourseRow(`Course ${i}`));
   }
 
-  // Load or Seed SGPA
-  const loadedSGPA = loadSGPAFromLocalStorage();
-  if (!loadedSGPA) {
-    for (let i = 1; i <= 3; i++) {
-      courseRows.appendChild(createCourseRow(`Course ${i}`));
-    }
-  }
-
-  updateGradingTable();
+  updatePctConverter();
   calculateCGPA();
   calculateSGPA();
 </script>

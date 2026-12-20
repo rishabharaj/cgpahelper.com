@@ -21,7 +21,21 @@ const faqs = [
 ];
 ---
 
-<Layout title={title} description={description} keywords={keywords} faqs={faqs} canonicalPath="/cgpa-to-gpa-calculator">
+<Layout
+  title={title}
+  description={description}
+  keywords={keywords}
+  faqs={faqs}
+  canonicalPath="/cgpa-to-gpa-calculator/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'CGPA to GPA Converter', url: '/cgpa-to-gpa-calculator/' }
+  ]}
+  webApp={{
+    name: 'CGPA to GPA Converter',
+    description: description
+  }}
+>
   <!-- Backdrop subtle gradient -->
   <div class="absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-indigo-50/40 via-transparent to-transparent dark:from-indigo-950/15 pointer-events-none" aria-hidden="true"></div>
 
@@ -401,7 +415,7 @@ const faqs = [
           <ul class="list-disc list-inside space-y-2 text-neutral-600 dark:text-neutral-400 mb-6 ml-4">
             <li><strong>Focus on High-Credit Modules:</strong> Courses carrying 4 or 5 credits impact your cumulative score far more than 1 or 2 credit electives.</li>
             <li><strong>Track Your Academic Trajectory:</strong> Consistently improving your marks across semesters looks positive to graduate admissions panels.</li>
-            <li><strong>Leverage Free Tool Sets:</strong> Use our integrated tools to calculate your semester values dynamically at <a href="/cgpa-calculator?tab=sgpa" class="text-indigo-600 dark:text-indigo-400 hover:underline">SGPA Calculator</a> or cumulative progress at <a href="/cgpa-calculator" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA Calculator</a>.</li>
+            <li><strong>Leverage Free Tool Sets:</strong> Use our integrated tools to calculate your semester values dynamically at <a href="/sgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">SGPA Calculator</a> or cumulative progress at <a href="/cgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA Calculator</a>.</li>
           </ul>
 
         </div>
@@ -419,7 +433,7 @@ const faqs = [
           If you are applying for MS, MBA, or PhD programs in the United States, Canada, the UK, or Australia, converting your Indian CGPA to the American GPA scale is one of the first steps in your application journey. Most US universities require a 4.0 GPA equivalent on your application, and many admission committees use this number as a preliminary screening criterion. Our <strong>CGPA to GPA converter</strong> gives you an instant linear estimate, which is accepted by a majority of programs for initial applications.
         </p>
         <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-          Graduate programs in STEM fields typically look for a US GPA equivalent of 3.0 or higher (roughly 7.5 on a 10-point CGPA scale). Competitive MBA programs at top-tier schools often expect 3.5+ (approximately 8.75 CGPA). Use our <a href="/cgpa-calculator" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA Calculator</a> to first compute your cumulative CGPA across all semesters, then convert it here using the standard <strong>GPA to CGPA converter</strong> options.
+          Graduate programs in STEM fields typically look for a US GPA equivalent of 3.0 or higher (roughly 7.5 on a 10-point CGPA scale). Competitive MBA programs at top-tier schools often expect 3.5+ (approximately 8.75 CGPA). Use our <a href="/cgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA Calculator</a> to first compute your cumulative CGPA across all semesters, then convert it here using the standard <strong>GPA to CGPA converter</strong> options.
         </p>
 
         <h3 class="text-xl font-semibold text-neutral-900 dark:text-white mt-8 mb-3">
@@ -435,7 +449,7 @@ const faqs = [
           <li><strong>Germany / Europe (1–5 scale, inverted):</strong> Requires special mapping — 1.0 is highest, 5.0 is lowest</li>
         </ul>
         <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-          For more complex multi-scale conversions, try our <a href="/universal-gpa-converter" class="text-indigo-600 dark:text-indigo-400 hover:underline">Universal GPA Converter</a> which supports dozens of international grading scales, making it the perfect <strong>international GPA conversion</strong> assistant.
+          For more complex multi-scale conversions, try our <a href="/universal-gpa-converter/" class="text-indigo-600 dark:text-indigo-400 hover:underline">Universal GPA Converter</a> which supports dozens of international grading scales, making it the perfect <strong>international GPA conversion</strong> assistant.
         </p>
 
         <h3 class="text-xl font-semibold text-neutral-900 dark:text-white mt-8 mb-3">
@@ -458,7 +472,7 @@ const faqs = [
         </p>
         <ul class="list-disc list-inside space-y-2 text-neutral-600 dark:text-neutral-400 mb-6 ml-4">
           <li><strong>Using the wrong scale maximum:</strong> Some Indian universities grade on a 4-point scale, not 10-point. Always verify your institution's grading policy before you <strong>convert CGPA to GPA</strong>.</li>
-          <li><strong>Confusing SGPA with CGPA:</strong> Your semester GPA (SGPA) is not the same as your cumulative GPA (CGPA). Universities want your cumulative score. Calculate it first using our <a href="/cgpa-calculator?tab=sgpa" class="text-indigo-600 dark:text-indigo-400 hover:underline">SGPA Calculator</a>.</li>
+          <li><strong>Confusing SGPA with CGPA:</strong> Your semester GPA (SGPA) is not the same as your cumulative GPA (CGPA). Universities want your cumulative score. Calculate it first using our <a href="/sgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">SGPA Calculator</a>.</li>
           <li><strong>Assuming linear conversion equals WES GPA:</strong> A linear estimate is a helpful approximation, but it is not an official WES evaluation. Do not report a linear conversion as your "WES GPA" on applications.</li>
           <li><strong>Ignoring credit weighting:</strong> Courses with higher credit hours have a larger impact on your cumulative GPA. Two A-grades in 1-credit labs count far less than one B in a 5-credit core course.</li>
         </ul>
@@ -506,7 +520,7 @@ const faqs = [
 </Layout>
 
 <script>
-  import { jsPDF } from 'jspdf';
+  // jsPDF loaded lazily on PDF download click
   // ── DOM Elements Left Card ──
   const cg1Select = document.getElementById('cg1-scale-select') as HTMLSelectElement;
   const gpa1Select = document.getElementById('gpa1-scale-select') as HTMLSelectElement;
@@ -616,6 +630,7 @@ const faqs = [
     `;
 
     try {
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pageWidth = doc.internal.pageSize.getWidth();
       const margin = 20;

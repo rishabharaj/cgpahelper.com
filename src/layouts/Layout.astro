@@ -12,11 +12,48 @@ interface Props {
   faqs?: Array<{ question: string; answer: string }>;
   breadcrumbs?: Array<{ name: string; url?: string }>;
   ogType?: string;
+  noindex?: boolean;
+  webApp?: {
+    name: string;
+    description: string;
+    applicationCategory?: string;
+  };
+  article?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified?: string;
+    authorName: string;
+    image?: string;
+  };
 }
 
-const { title, description, canonicalPath, ogImage, keywords, faqs, breadcrumbs, ogType = 'website' } = Astro.props;
-const ogImageURL = ogImage ? new URL(ogImage, Astro.site).toString() : new URL('/og-default.png', Astro.site).toString();
-const canonicalURL = new URL(canonicalPath || Astro.url.pathname, Astro.site);
+function normalizePath(path: string): string {
+  if (!path || path === '/') return '/';
+  const [pathname] = path.split(/[?#]/);
+  if (pathname.endsWith('/') || /\.[a-zA-Z0-9]+$/.test(pathname)) {
+    return pathname;
+  }
+  return `${pathname}/`;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  keywords,
+  faqs,
+  breadcrumbs,
+  ogType = 'website',
+  noindex = false,
+  webApp,
+  article
+} = Astro.props;
+const ogImageURL = ogImage
+  ? (ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astro.site).toString())
+  : new URL('/og-default.png', Astro.site).toString();
+const canonicalURL = new URL(normalizePath(canonicalPath || Astro.url.pathname), Astro.site);
 
 // Clean title to prevent double branding (e.g. "Page | CGPA Helper | CGPA Helper")
 const cleanTitle = title
@@ -37,7 +74,8 @@ const fullTitle = cleanTitle === 'CGPA Helper' || cleanTitle === 'CGPAHelper'
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Google AdSense (deferred — not render-blocking) -->
+    <!-- Google AdSense Verification & Deferred Script -->
+    <meta name="google-adsense-account" content="ca-pub-9692128749713900" />
     <script is:inline>
       (function() {
         function loadAdSense() {
@@ -86,7 +124,7 @@ const fullTitle = cleanTitle === 'CGPA Helper' || cleanTitle === 'CGPAHelper'
     {keywords && <meta name="keywords" content={keywords} />}
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="author" content="CGPA Helper" />
     <meta name="theme-color" content="#4f46e5" />
 
@@ -137,8 +175,13 @@ const fullTitle = cleanTitle === 'CGPA Helper' || cleanTitle === 'CGPAHelper'
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'CGPA Helper',
-        url: 'https://cgpahelper.com',
-        description: 'Free CGPA, SGPA, and percentage calculators for college students worldwide.',
+        url: 'https://cgpahelper.com/',
+        description: 'Free CGPA, SGPA, and CGPA to percentage calculators with official university grading scales.',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: 'https://cgpahelper.com/universities/?q={search_term_string}',
+          'query-input': 'required name=search_term_string'
+        }
       })}
     />
 
@@ -149,11 +192,67 @@ const fullTitle = cleanTitle === 'CGPA Helper' || cleanTitle === 'CGPAHelper'
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: 'CGPA Helper',
-        url: 'https://cgpahelper.com',
+        url: 'https://cgpahelper.com/',
         logo: new URL('/icon.png', Astro.site).toString(),
         description: 'Free academic calculators pre-loaded with official university grading scales.'
       })}
     />
+
+    {/* WebApplication Schema if provided */}
+    {webApp && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: webApp.name,
+          url: canonicalURL.toString(),
+          description: webApp.description,
+          applicationCategory: webApp.applicationCategory || 'EducationalApplication',
+          operatingSystem: 'Any',
+          browserRequirements: 'Requires JavaScript',
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD'
+          }
+        })}
+      />
+    )}
+
+    {/* Article Schema if provided */}
+    {article && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: article.headline,
+          description: article.description,
+          image: article.image
+            ? (article.image.startsWith('http') ? article.image : new URL(article.image, Astro.site).toString())
+            : ogImageURL,
+          datePublished: article.datePublished,
+          dateModified: article.dateModified || article.datePublished,
+          author: {
+            '@type': 'Person',
+            name: article.authorName
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'CGPA Helper',
+            logo: {
+              '@type': 'ImageObject',
+              url: new URL('/icon.png', Astro.site).toString()
+            }
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonicalURL.toString()
+          }
+        })}
+      />
+    )}
 
     {/* Breadcrumb Schema if provided */}
     {breadcrumbs && breadcrumbs.length > 0 && (
@@ -166,7 +265,7 @@ const fullTitle = cleanTitle === 'CGPA Helper' || cleanTitle === 'CGPAHelper'
             '@type': 'ListItem',
             position: index + 1,
             name: b.name,
-            item: b.url ? new URL(b.url, Astro.site).toString() : undefined
+            item: b.url ? new URL(normalizePath(b.url), Astro.site).toString() : undefined
           }))
         })}
       />
@@ -188,23 +287,35 @@ const fullTitle = cleanTitle === 'CGPA Helper' || cleanTitle === 'CGPAHelper'
       />
     )}
 
-    <!-- Google Translate Loader -->
+    <!-- Google Translate Lazy Loader (only loads on demand for non-English users) -->
     <script is:inline>
+      window.__gtLoading = false;
+      window.__gtReady = false;
+      window.__gtQueue = [];
       window.googleTranslateElementInit = function() {
         new google.translate.TranslateElement({
           pageLanguage: 'en',
           includedLanguages: 'en,es,fr,de,hi,ar,pt,bn,ur,ms,ne,zh-CN,ja',
           autoDisplay: false
         }, 'google_translate_element');
+        window.__gtReady = true;
+        window.__gtQueue.forEach(function(cb) { cb(); });
+        window.__gtQueue = [];
       };
-      
-      (function() {
+      window.loadGoogleTranslate = function(cb) {
+        if (window.__gtReady) {
+          if (cb) cb();
+          return;
+        }
+        if (cb) window.__gtQueue.push(cb);
+        if (window.__gtLoading) return;
+        window.__gtLoading = true;
         var s = document.createElement('script');
         s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
         s.async = true;
         s.defer = true;
         document.head.appendChild(s);
-      })();
+      };
     </script>
 
     <!-- Global CSS to hide translation widgets and headers natively -->

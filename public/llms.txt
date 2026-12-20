@@ -1,15 +1,24 @@
 # CGPA Helper
 
-> Free academic calculators for CGPA, SGPA, GPA conversion, and percentage calculation.
+> Free academic calculators for CGPA, SGPA, CGPA to percentage, percentage to CGPA, and official university GPA conversions.
 
-## Tools
+## Core Calculators
 
-- [CGPA Calculator](https://cgpahelper.com/cgpa-calculator): Calculate CGPA and SGPA with official university grading scales
-- [CGPA to GPA Converter](https://cgpahelper.com/cgpa-to-gpa-calculator): Convert between different GPA scales
-- [Universal GPA Converter](https://cgpahelper.com/universal-gpa-converter): Course-by-course transcript conversion across global scales
-- [CGPA vs SGPA](https://cgpahelper.com/cgpa-vs-sgpa): Understand the difference between CGPA and SGPA
-- [ICSE Calculator](https://cgpahelper.com/icse-percentage-calculator): ICSE board percentage calculator
+- [Home](https://cgpahelper.com/): Quick CGPA, SGPA, and percentage conversion hub
+- [CGPA Calculator](https://cgpahelper.com/cgpa-calculator/): Calculate cumulative CGPA, semester SGPA, and percentage with official university grading scales
+- [CGPA to Percentage Calculator](https://cgpahelper.com/cgpa-to-percentage/): Convert CGPA to percentage with official CBSE, UGC, VTU, MAKAUT, Mumbai University, SPPU, GTU, and 4.0 formulas
+- [Percentage to CGPA Calculator](https://cgpahelper.com/percentage-to-cgpa/): Convert percentage marks back into 10-point, 4.0, or 5.0 CGPA
+- [SGPA Calculator](https://cgpahelper.com/sgpa-calculator/): Calculate course-wise Semester Grade Point Average (SGPA) and percentage
+- [SGPA to CGPA Calculator](https://cgpahelper.com/sgpa-to-cgpa-calculator/): Convert multiple semester SGPAs into overall CGPA
+- [SGPA to Percentage Calculator](https://cgpahelper.com/sgpa-to-percentage-calculator/): Convert semester SGPA to percentage using official university formulas
+- [CBSE CGPA to Percentage Calculator](https://cgpahelper.com/cbse-cgpa-to-percentage-calculator/): Official CBSE 9.5 multiplier and subject-wise Class 10 calculator
+- [ICSE & Board Percentage Calculator](https://cgpahelper.com/icse-percentage-calculator/): ICSE, CBSE, IGCSE, and State Board percentage calculator
+- [CGPA to GPA Converter](https://cgpahelper.com/cgpa-to-gpa-calculator/): Convert 10-point CGPA to 4.0 GPA and vice versa
+- [Universal GPA Converter](https://cgpahelper.com/universal-gpa-converter/): Course-by-course transcript conversion across US, UK, ECTS, Canada, India, and Australia scales
+- [University Directory](https://cgpahelper.com/universities/): 120+ university-specific CGPA, SGPA, and percentage calculators
+- [CGPA vs SGPA Guide](https://cgpahelper.com/cgpa-vs-sgpa/): Complete explanation and interactive compounding simulator
+- [Academic Blog](https://cgpahelper.com/blog/): Guides on grading systems, conversions, and GPA strategies
 
 ## About
 
-CGPA Helper provides privacy-first academic calculators. All calculations run entirely in the browser — no data is collected or stored.
+CGPA Helper provides fast, privacy-first academic calculators. All grade calculations run directly in the browser without storing personal transcripts.

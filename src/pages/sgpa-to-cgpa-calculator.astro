@@ -1,0 +1,248 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'SGPA to CGPA Calculator — Convert Semester SGPAs to Overall CGPA';
+const description = 'Convert your semester SGPAs to cumulative CGPA using equal-credit or credit-weighted formulas. Instant SGPA to CGPA and percentage conversion for B.Tech, BCA, BBA, and MBA students.';
+
+const faqs = [
+  {
+    question: 'How do I convert SGPA to CGPA?',
+    answer: 'If all semesters carry equal credits, simply average your SGPAs: CGPA = (Sum of all Semester SGPAs) ÷ (Number of Semesters). If semesters have different credit totals (common in B.Tech and CBCS programs), use the credit-weighted formula: CGPA = Σ(Semester SGPA × Semester Credits) ÷ Σ(Semester Credits).'
+  },
+  {
+    question: 'Can I convert 2, 4, 6, or 8 semester SGPAs into CGPA?',
+    answer: 'Yes. Add as many semesters as you have completed (from 2 up to 10+ semesters) using the "+ Add Semester" button above, and the calculator computes both your cumulative CGPA and equivalent percentage immediately.'
+  },
+  {
+    question: 'What is the difference between simple average and credit-weighted CGPA?',
+    answer: 'Simple average treats every semester equally. Credit-weighted CGPA multiplies each semester\'s SGPA by its credit load, so a 24-credit semester influences your final CGPA more than an 18-credit semester. Most universities (VTU, MAKAUT, AKTU, Anna University, SPPU, Mumbai University) use credit-weighted CGPA.'
+  },
+  {
+    question: 'How do I convert my resulting CGPA to percentage?',
+    answer: 'Multiply your CGPA by your university\'s official formula — e.g. × 9.5 for CBSE/UGC, × 10 for AKTU/Anna University/RGPV/VIT, (CGPA − 0.75) × 10 for MAKAUT/VTU (2018), or (CGPA − 0.5) × 10 for GTU/JNTUH/BPUT.'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/sgpa-to-cgpa-calculator/"
+  keywords="sgpa to cgpa calculator, convert sgpa to cgpa, sgpa to cgpa formula, calculate cgpa from sgpa, 8 semester sgpa to cgpa"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'SGPA to CGPA Calculator', url: '/sgpa-to-cgpa-calculator/' }
+  ]}
+  webApp={{
+    name: 'SGPA to CGPA Calculator',
+    description: description
+  }}
+>
+  <nav aria-label="Breadcrumb" class="container-page pt-6 pb-2">
+    <ol class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-500">
+      <li><a href="/" class="hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><span class="text-neutral-700 dark:text-neutral-200 font-medium" aria-current="page">SGPA to CGPA Calculator</span></li>
+    </ol>
+  </nav>
+
+  <header class="container-page pt-6 pb-10">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.15] mb-4">
+      SGPA to CGPA <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Calculator</span>
+    </h1>
+    <p class="text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
+      Combine your semester SGPAs into an accurate cumulative CGPA. Switch between <strong>Credit-Weighted Mode</strong> (exact university formula) and <strong>Equal-Credit Quick Mode</strong>, and view your equivalent percentage instantly.
+    </p>
+  </header>
+
+  <section class="container-page pb-16">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 md:p-8 max-w-3xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-neutral-200 dark:border-neutral-800">
+        <div class="inline-flex p-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs font-semibold">
+          <button id="s2c-mode-weighted" type="button" class="px-3 py-1.5 rounded-md bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-sm cursor-pointer">
+            Credit-Weighted (Official)
+          </button>
+          <button id="s2c-mode-equal" type="button" class="px-3 py-1.5 rounded-md text-neutral-500 dark:text-neutral-400 cursor-pointer">
+            Equal Credits (Quick)
+          </button>
+        </div>
+        <select id="s2c-scale" aria-label="Max GPA scale" class="bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-xs font-semibold cursor-pointer">
+          <option value="10" selected>10.0 Scale (India)</option>
+          <option value="4">4.0 Scale (US / PK / BD)</option>
+          <option value="5">5.0 Scale</option>
+        </select>
+      </div>
+
+      <div id="s2c-rows" class="space-y-3"></div>
+
+      <div class="mt-4 flex items-center justify-between">
+        <button id="s2c-add" type="button" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+          + Add Semester
+        </button>
+        <button id="s2c-reset" type="button" class="text-xs text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 cursor-pointer">
+          Reset
+        </button>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800 grid sm:grid-cols-3 gap-4 text-center">
+        <div class="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
+          <p class="text-xs font-mono uppercase text-indigo-600 dark:text-indigo-400 mb-1">Cumulative CGPA</p>
+          <p id="s2c-cgpa" class="text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">8.35</p>
+        </div>
+        <div class="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-xs font-mono uppercase text-neutral-500 mb-1">CBSE/UGC % (×9.5)</p>
+          <p id="s2c-pct95" class="text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">79.33%</p>
+        </div>
+        <div class="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-xs font-mono uppercase text-neutral-500 mb-1">Standard % (×10)</p>
+          <p id="s2c-pct10" class="text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">83.50%</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/cgpa-to-percentage/" class="text-indigo-600 dark:text-indigo-400 hover:underline">University-Specific CGPA to % &rarr;</a>
+        <span class="text-neutral-300 dark:text-neutral-700">|</span>
+        <a href="/sgpa-to-percentage-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">SGPA to Percentage Calculator &rarr;</a>
+        <span class="text-neutral-300 dark:text-neutral-700">|</span>
+        <a href="/cgpa-vs-sgpa/" class="text-indigo-600 dark:text-indigo-400 hover:underline">CGPA vs SGPA Explained &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Worked Example -->
+  <section class="container-page pb-16">
+    <article class="max-w-3xl mx-auto bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
+      <h2 class="text-2xl font-semibold tracking-tight">SGPA to CGPA Conversion Formula</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-xs font-mono uppercase text-indigo-600 dark:text-indigo-400 font-semibold mb-1">1. Equal-Credit Formula</p>
+          <p class="font-mono text-sm">CGPA = (SGPA₁ + SGPA₂ + ... + SGPAₙ) ÷ n</p>
+        </div>
+        <div class="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-xs font-mono uppercase text-indigo-600 dark:text-indigo-400 font-semibold mb-1">2. Credit-Weighted Formula</p>
+          <p class="font-mono text-sm">CGPA = Σ(SGPAᵢ × Creditsᵢ) ÷ Σ(Creditsᵢ)</p>
+        </div>
+      </div>
+      <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        <strong>Example:</strong> Suppose your 4 semesters have SGPAs of <strong>8.1</strong> (20 credits), <strong>8.4</strong> (22 credits), <strong>8.2</strong> (21 credits), and <strong>8.7</strong> (22 credits). Weighted total = (8.1×20) + (8.4×22) + (8.2×21) + (8.7×22) = <strong>710.4</strong>. Dividing by total credits (<strong>85</strong>) gives a cumulative CGPA of <strong>8.36</strong>.
+      </p>
+    </article>
+  </section>
+
+  <section class="bg-white dark:bg-neutral-900 border-y border-neutral-200 dark:border-neutral-800">
+    <div class="container-page py-16">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 font-mono mb-2 block">FAQ</span>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">SGPA to CGPA FAQs</h2>
+      </div>
+      <div class="max-w-2xl mx-auto space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const rowsEl = document.getElementById('s2c-rows')!;
+  const addBtn = document.getElementById('s2c-add')!;
+  const resetBtn = document.getElementById('s2c-reset')!;
+  const modeWeightedBtn = document.getElementById('s2c-mode-weighted')!;
+  const modeEqualBtn = document.getElementById('s2c-mode-equal')!;
+  const scaleSelect = document.getElementById('s2c-scale') as HTMLSelectElement;
+  const cgpaOut = document.getElementById('s2c-cgpa')!;
+  const pct95Out = document.getElementById('s2c-pct95')!;
+  const pct10Out = document.getElementById('s2c-pct10')!;
+
+  let weightedMode = true;
+
+  function addRow(sgpa = '', credits = '20') {
+    const num = rowsEl.children.length + 1;
+    const max = scaleSelect.value;
+    const row = document.createElement('div');
+    row.className = 's2c-row grid grid-cols-[1fr_110px_110px_32px] gap-3 items-center';
+    row.innerHTML = `
+      <span class="text-sm font-medium text-neutral-700 dark:text-neutral-300">Semester ${num}</span>
+      <input type="number" step="0.01" min="0" max="${max}" value="${sgpa}" placeholder="SGPA" aria-label="Semester ${num} SGPA" class="s2c-sgpa bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm tabular-nums" />
+      <input type="number" step="1" min="1" value="${credits}" placeholder="Credits" aria-label="Semester ${num} Credits" class="s2c-credits bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm tabular-nums ${weightedMode ? '' : 'opacity-40 pointer-events-none'}" />
+      <button type="button" aria-label="Remove semester" class="s2c-del text-neutral-400 hover:text-red-500 font-bold text-lg cursor-pointer">&times;</button>
+    `;
+    row.querySelector('.s2c-sgpa')!.addEventListener('input', calc);
+    row.querySelector('.s2c-credits')!.addEventListener('input', calc);
+    row.querySelector('.s2c-del')!.addEventListener('click', () => {
+      row.remove();
+      if (rowsEl.children.length === 0) addRow();
+      calc();
+    });
+    rowsEl.appendChild(row);
+  }
+
+  function calc() {
+    const max = parseFloat(scaleSelect.value);
+    let num = 0;
+    let den = 0;
+    rowsEl.querySelectorAll('.s2c-row').forEach((row) => {
+      const s = parseFloat((row.querySelector('.s2c-sgpa') as HTMLInputElement).value);
+      const c = weightedMode ? parseFloat((row.querySelector('.s2c-credits') as HTMLInputElement).value) : 1;
+      if (!isNaN(s) && s >= 0 && s <= max && !isNaN(c) && c > 0) {
+        num += s * c;
+        den += c;
+      }
+    });
+    if (den === 0) {
+      cgpaOut.textContent = '0.00';
+      pct95Out.textContent = '0.00%';
+      pct10Out.textContent = '0.00%';
+      return;
+    }
+    const cgpa = num / den;
+    cgpaOut.textContent = cgpa.toFixed(2);
+    if (max === 10) {
+      pct95Out.textContent = `${Math.min(100, cgpa * 9.5).toFixed(2)}%`;
+      pct10Out.textContent = `${Math.min(100, cgpa * 10).toFixed(2)}%`;
+    } else {
+      const pct = Math.min(100, (cgpa / max) * 100);
+      pct95Out.textContent = `${pct.toFixed(2)}%`;
+      pct10Out.textContent = `${pct.toFixed(2)}%`;
+    }
+  }
+
+  function setMode(isWeighted: boolean) {
+    weightedMode = isWeighted;
+    const active = 'px-3 py-1.5 rounded-md bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-sm cursor-pointer';
+    const inactive = 'px-3 py-1.5 rounded-md text-neutral-500 dark:text-neutral-400 cursor-pointer';
+    modeWeightedBtn.className = isWeighted ? active : inactive;
+    modeEqualBtn.className = !isWeighted ? active : inactive;
+    rowsEl.querySelectorAll('.s2c-credits').forEach((el) => {
+      el.classList.toggle('opacity-40', !isWeighted);
+      el.classList.toggle('pointer-events-none', !isWeighted);
+    });
+    calc();
+  }
+
+  function seed() {
+    rowsEl.innerHTML = '';
+    addRow('8.10', '20');
+    addRow('8.40', '22');
+    addRow('8.20', '21');
+    addRow('8.70', '22');
+    calc();
+  }
+
+  modeWeightedBtn.addEventListener('click', () => setMode(true));
+  modeEqualBtn.addEventListener('click', () => setMode(false));
+  scaleSelect.addEventListener('change', calc);
+  addBtn.addEventListener('click', () => { addRow('', '20'); calc(); });
+  resetBtn.addEventListener('click', seed);
+  seed();
+</script>

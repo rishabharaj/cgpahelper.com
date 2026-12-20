@@ -1,3 +1,280 @@
 ---
-return Astro.redirect('/cgpa-calculator');
+import Layout from '../layouts/Layout.astro';
+import { conversionRules } from '../data/grading-systems.js';
+
+const title = 'CGPA Helper — Free CGPA, SGPA & CGPA to Percentage Calculator';
+const description = 'Calculate CGPA, SGPA, and convert CGPA or SGPA to percentage instantly using official formulas for CBSE, VTU, MAKAUT, Mumbai University, SPPU, AKTU, GTU, JNTUH, Anna University, RGPV, and 120+ global universities.';
+
+const coreTools = [
+  { title: 'CGPA Calculator', desc: 'Calculate cumulative CGPA from semester GPAs & credits with PDF export.', href: '/cgpa-calculator/', badge: 'Popular' },
+  { title: 'CGPA to Percentage', desc: 'Convert 10-point & 4.0 CGPA to percentage with official university formulas.', href: '/cgpa-to-percentage/', badge: 'Most Used' },
+  { title: 'SGPA Calculator', desc: 'Calculate single-semester SGPA from subject credits and letter grades.', href: '/sgpa-calculator/', badge: 'Core' },
+  { title: 'SGPA to Percentage', desc: 'Convert MAKAUT, VTU, GTU, JNTUH, BPUT, SPPU & UGC SGPA to marks %.', href: '/sgpa-to-percentage-calculator/', badge: 'Hot' },
+  { title: 'SGPA to CGPA', desc: 'Combine 2 to 8+ semester SGPAs using credit-weighted or equal-credit mode.', href: '/sgpa-to-cgpa-calculator/', badge: 'Core' },
+  { title: 'Percentage to CGPA', desc: 'Convert marks percentage back into 10-point CGPA or 4.0 GPA.', href: '/percentage-to-cgpa/', badge: 'Reverse' },
+  { title: 'CBSE CGPA Calculator', desc: 'Official CBSE 9.5 multiplier & Class 10 5-subject CGPA calculator.', href: '/cbse-cgpa-to-percentage-calculator/', badge: 'Board' },
+  { title: 'ICSE & Board Calculator', desc: 'ICSE Best of 5, State Boards, and IGCSE marks to percentage & GPA.', href: '/icse-percentage-calculator/', badge: 'Board' },
+  { title: 'CGPA to 4.0 GPA', desc: 'Interactive slider converter between 10-point CGPA and US 4.0 GPA.', href: '/cgpa-to-gpa-calculator/', badge: 'Study Abroad' },
+  { title: 'Universal GPA Converter', desc: 'Course-by-course WES-style transcript converter across global scales.', href: '/universal-gpa-converter/', badge: 'Global' }
+];
+
+const featuredUniversities = [
+  { abbr: 'MAKAUT', formula: '(CGPA − 0.75) × 10', href: '/university/makaut-cgpa-calculator/' },
+  { abbr: 'VTU', formula: '(CGPA − 0.75) × 10 / × 10', href: '/university/vtu-cgpa-calculator/' },
+  { abbr: 'Mumbai Univ', formula: '(7.1 × CGPA) + 11', href: '/university/mumbai-university-cgpa-calculator/' },
+  { abbr: 'SPPU Pune', formula: 'CGPA × 8.9', href: '/university/sppu-cgpa-calculator/' },
+  { abbr: 'AKTU', formula: 'CGPA × 10', href: '/university/aktu-cgpa-calculator/' },
+  { abbr: 'Anna Univ', formula: 'CGPA × 10', href: '/university/anna-university-cgpa-calculator/' },
+  { abbr: 'GTU', formula: '(CGPA − 0.5) × 10', href: '/university/gtu-cgpa-calculator/' },
+  { abbr: 'JNTUH', formula: '(CGPA − 0.5) × 10', href: '/university/jntuh-cgpa-calculator/' },
+  { abbr: 'RGPV', formula: 'CGPA × 10', href: '/university/rgpv-cgpa-calculator/' },
+  { abbr: 'BPUT', formula: '(CGPA − 0.5) × 10', href: '/university/bput-cgpa-calculator/' },
+  { abbr: 'MDU Rohtak', formula: 'CGPA × 9.5', href: '/university/mdu-cgpa-calculator/' },
+  { abbr: 'KTU Kerala', formula: 'CGPA × 10', href: '/university/ktu-cgpa-calculator/' },
+  { abbr: 'Delhi Univ', formula: 'CGPA × 9.5 / × 10', href: '/university/delhi-university-cgpa-calculator/' },
+  { abbr: 'VIT', formula: 'CGPA × 10', href: '/university/vit-cgpa-calculator/' },
+  { abbr: 'SRM', formula: 'CGPA × 10', href: '/university/srm-cgpa-calculator/' },
+  { abbr: 'RTU Kota', formula: 'CGPA × 10', href: '/university/rtu-cgpa-calculator/' },
+  { abbr: 'NIT Trichy', formula: 'CGPA × 10', href: '/university/nit-trichy-cgpa-calculator/' },
+  { abbr: 'IGNOU', formula: 'CGPA × 9.5', href: '/university/ignou-cgpa-calculator/' },
+  { abbr: 'Manipal', formula: 'CGPA × 10', href: '/university/manipal-cgpa-calculator/' },
+  { abbr: 'KIIT', formula: '(CGPA − 0.5) × 10', href: '/university/kiit-cgpa-calculator/' },
+  { abbr: 'Harvard', formula: '4.0 US Scale', href: '/university/harvard-gpa-calculator/' },
+  { abbr: 'Oxford', formula: 'UK Honours', href: '/university/oxford-gpa-calculator/' },
+  { abbr: 'U of T', formula: '4.0 Canada Scale', href: '/university/toronto-gpa-calculator/' },
+  { abbr: 'NUST', formula: '4.0 HEC Scale', href: '/university/nust-cgpa-calculator/' }
+];
+
+const quickChart = [6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0].map((val) => ({
+  cgpa: val.toFixed(1),
+  ugc: (val * 9.5).toFixed(2),
+  tenX: (val * 10).toFixed(2),
+  minus75: Math.max(0, (val - 0.75) * 10).toFixed(2),
+  minus50: Math.max(0, (val - 0.5) * 10).toFixed(2)
+}));
+
+const faqs = [
+  {
+    question: 'How does CGPA Helper calculate CGPA and percentage?',
+    answer: 'CGPA Helper uses each university\'s official grading scale and conversion formula — including CBSE/UGC (× 9.5), standard 10-point (× 10), MAKAUT and VTU ((CGPA − 0.75) × 10), GTU/JNTUH/BPUT ((CGPA − 0.5) × 10), Mumbai University ((7.1 × CGPA) + 11), SPPU (× 8.9), and US 4.0 (× 25).'
+  },
+  {
+    question: 'Are all calculators on CGPA Helper free and private?',
+    answer: 'Yes. Every calculator on CGPA Helper is 100% free with no login required, and all grade calculations execute locally in your browser so your academic data never leaves your device.'
+  },
+  {
+    question: 'Which universities are supported?',
+    answer: 'We support over 120 universities across India, the United States, the United Kingdom, Canada, Australia, Bangladesh, Pakistan, Singapore, Malaysia, Germany, New Zealand, and Nepal — plus CBSE, ICSE, IGCSE, and Indian State Boards.'
+  }
+];
 ---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  keywords="cgpa helper, cgpa calculator, cgpa to percentage calculator, sgpa calculator, sgpa to percentage, sgpa to cgpa, university cgpa calculator, percentage to cgpa"
+  faqs={faqs}
+  breadcrumbs={[{ name: 'Home', url: '/' }]}
+  webApp={{
+    name: 'CGPA Helper — Free CGPA, SGPA & Percentage Calculators',
+    description: description
+  }}
+>
+  <!-- Hero & Instant Converter -->
+  <section class="container-page pt-10 pb-14 md:pt-14 md:pb-20">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40">
+          120+ Official University &amp; Board Grading Scales
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.12] text-neutral-900 dark:text-white">
+          Free <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">CGPA, SGPA &amp; Percentage</span> Calculators
+        </h1>
+        <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Convert CGPA or SGPA to percentage, calculate semester-wise grades, or translate transcripts to US 4.0 GPA using verified official university formulas — fast, free, and 100% private in your browser.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/cgpa-calculator/" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            Open Full CGPA Calculator
+          </a>
+          <a href="/universities/" class="px-5 py-3 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-sm font-semibold text-neutral-800 dark:text-neutral-200 transition-colors">
+            Find Your University &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Instant Converter Widget -->
+      <div class="lg:col-span-6">
+        <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm space-y-5">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-neutral-100 dark:border-neutral-800">
+            <h2 class="text-base font-semibold text-neutral-900 dark:text-white">Quick CGPA / SGPA to Percentage</h2>
+            <a href="/cgpa-to-percentage/" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Full tool &rarr;</a>
+          </div>
+          <div>
+            <label for="home-rule" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">University Formula</label>
+            <select id="home-rule" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm font-medium cursor-pointer">
+              {Object.entries(conversionRules).map(([id, rule]) => (
+                <option value={id} selected={id === 'cbse-ugc-india'}>{rule.shortName} — {rule.formula}</option>
+              ))}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-4 items-center">
+            <div>
+              <label for="home-cgpa" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">CGPA / SGPA</label>
+              <input
+                id="home-cgpa"
+                type="number"
+                step="0.01"
+                min="0"
+                max="10"
+                value="8.5"
+                class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-2xl font-bold tabular-nums"
+              />
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 text-center">
+              <p class="text-[11px] font-mono uppercase text-indigo-600 dark:text-indigo-400">Percentage</p>
+              <p id="home-pct" class="text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">80.75%</p>
+            </div>
+          </div>
+          <p id="home-formula-note" class="text-xs font-mono text-neutral-500">Formula: Percentage = CGPA × 9.5</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Calculators Grid -->
+  <section class="container-page pb-16">
+    <div class="mb-8">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">All Academic Calculators</h2>
+      <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Choose a dedicated tool for CGPA, SGPA, board exams, or international GPA conversion.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+      {coreTools.map((tool) => (
+        <a href={tool.href} class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md flex flex-col">
+          <span class="self-start text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-3">
+            {tool.badge}
+          </span>
+          <h3 class="font-semibold text-base text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 mb-1.5">
+            {tool.title}
+          </h3>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed flex-1">
+            {tool.desc}
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Popular Universities Hub (Passes Homepage Authority to Top University Pages) -->
+  <section class="container-page pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Popular University Calculators</h2>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Pre-configured with each university's exact official CGPA &amp; SGPA to percentage formula.</p>
+      </div>
+      <a href="/universities/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+        Browse all 120+ universities &rarr;
+      </a>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
+      {featuredUniversities.map((u) => (
+        <a href={u.href} class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all">
+          <p class="font-semibold text-sm text-neutral-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{u.abbr}</p>
+          <p class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 mt-1 truncate">{u.formula}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Quick Conversion Chart -->
+  <section class="container-page pb-16">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <h2 class="text-xl md:text-2xl font-semibold tracking-tight">Quick CGPA to Percentage Reference Table</h2>
+        <a href="/cgpa-to-percentage/" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">See full chart &rarr;</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200 dark:border-neutral-800">
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2 pr-4">CGPA</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2 pr-4">CBSE / UGC (×9.5)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2 pr-4">AKTU / Anna / RGPV (×10)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2 pr-4">MAKAUT / VTU (−0.75)</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2">GTU / JNTU / BPUT (−0.5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {quickChart.map((row) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0">
+                <td class="py-2 pr-4 font-mono font-semibold">{row.cgpa}</td>
+                <td class="py-2 pr-4 font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums">{row.ugc}%</td>
+                <td class="py-2 pr-4 tabular-nums">{row.tenX}%</td>
+                <td class="py-2 pr-4 tabular-nums">{row.minus75}%</td>
+                <td class="py-2 tabular-nums">{row.minus50}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-white dark:bg-neutral-900 border-y border-neutral-200 dark:border-neutral-800">
+    <div class="container-page py-16">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 font-mono mb-2 block">FAQ</span>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Frequently Asked Questions</h2>
+      </div>
+      <div class="max-w-2xl mx-auto space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { conversionRules, cgpaToPercentage } from '../data/grading-systems.js';
+
+  const ruleSel = document.getElementById('home-rule') as HTMLSelectElement;
+  const cgpaIn = document.getElementById('home-cgpa') as HTMLInputElement;
+  const pctOut = document.getElementById('home-pct')!;
+  const noteEl = document.getElementById('home-formula-note')!;
+
+  function calc() {
+    const id = ruleSel.value;
+    const rule = conversionRules[id] || conversionRules['cbse-ugc-india'];
+    cgpaIn.max = String(rule.maxGPA);
+    noteEl.textContent = `Formula: ${rule.formula}`;
+    const val = parseFloat(cgpaIn.value);
+    if (isNaN(val) || val < 0) {
+      pctOut.textContent = '—';
+      return;
+    }
+    const clamped = Math.min(val, rule.maxGPA);
+    const pct = Math.max(0, Math.min(100, cgpaToPercentage(id, clamped) ?? 0));
+    pctOut.textContent = `${pct.toFixed(2)}%`;
+  }
+
+  ruleSel.addEventListener('change', () => {
+    const rule = conversionRules[ruleSel.value];
+    if (rule && parseFloat(cgpaIn.value) > rule.maxGPA) {
+      cgpaIn.value = String(rule.maxGPA === 4 ? 3.5 : rule.maxGPA === 5 ? 4.2 : 8.5);
+    }
+    calc();
+  });
+  cgpaIn.addEventListener('input', calc);
+  calc();
+</script>

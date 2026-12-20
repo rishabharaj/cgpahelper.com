@@ -1,3 +1,275 @@
 ---
-return Astro.redirect('/cgpa-calculator?tab=sgpa');
+import Layout from '../layouts/Layout.astro';
+import { gradingSystems } from '../data/grading-systems.js';
+
+const title = 'SGPA Calculator — Calculate Semester GPA & Percentage Online';
+const description = 'Free online SGPA calculator for college and university students. Enter course credits and grades to compute your Semester Grade Point Average (SGPA) and equivalent percentage instantly.';
+
+const defaultSystem = gradingSystems['cbse-ugc-india'];
+const systemKeys = ['cbse-ugc-india', 'rgpv', 'us-4-0', 'pk-bd-unis', 'five-point', 'aus-7-0', 'can-4-33', 'ects', 'sg-5-0'];
+
+const faqs = [
+  {
+    question: 'How is SGPA calculated from grades and credits?',
+    answer: 'Multiply each subject\'s grade point by its credit hours, sum all the products to get Total Credit Points, then divide by Total Credits for that semester: SGPA = Σ(Grade Point × Credits) ÷ Σ(Credits).'
+  },
+  {
+    question: 'What is a good SGPA on a 10-point scale?',
+    answer: 'On an Indian 10-point grading scale, an SGPA above 8.0 is generally considered Very Good to Excellent (First Class with Distinction at most universities), while 7.0–7.99 is First Class and 9.0+ is Outstanding.'
+  },
+  {
+    question: 'How do I convert my SGPA to percentage?',
+    answer: 'Multiply your SGPA using your university\'s official conversion rule — for example, SGPA × 9.5 for CBSE/UGC, SGPA × 10 for AKTU/Anna University/RGPV/VIT, (SGPA − 0.75) × 10 for MAKAUT/VTU (2018), or (SGPA − 0.5) × 10 for GTU/JNTUH/BPUT.'
+  },
+  {
+    question: 'How do I combine multiple semester SGPAs into CGPA?',
+    answer: 'Use our SGPA to CGPA Calculator to compute the credit-weighted average across all completed semesters.'
+  }
+];
 ---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/sgpa-calculator/"
+  keywords="sgpa calculator, semester gpa calculator, calculate sgpa, college sgpa calculator, sgpa formula, btech sgpa calculator"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'SGPA Calculator', url: '/sgpa-calculator/' }
+  ]}
+  webApp={{
+    name: 'SGPA Calculator',
+    description: description
+  }}
+>
+  <nav aria-label="Breadcrumb" class="container-page pt-6 pb-2">
+    <ol class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-500">
+      <li><a href="/" class="hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><span class="text-neutral-700 dark:text-neutral-200 font-medium" aria-current="page">SGPA Calculator</span></li>
+    </ol>
+  </nav>
+
+  <header class="container-page pt-6 pb-10">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.15] mb-4">
+      SGPA <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Calculator</span>
+    </h1>
+    <p class="text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
+      Calculate your Semester Grade Point Average (SGPA) in real time by entering your subjects, credit hours, and grades. Supports Indian 10-point scales (VTU, AKTU, MAKAUT, Mumbai University, Anna University, RGPV, SPPU) and international 4.0 / 5.0 / 7.0 systems.
+    </p>
+  </header>
+
+  <section class="container-page pb-16">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 md:p-8 max-w-4xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-neutral-200 dark:border-neutral-800">
+        <div>
+          <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">Enter Semester Subjects</h2>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400">SGPA updates automatically as you type.</p>
+        </div>
+        <select
+          id="sgpa-scale"
+          aria-label="Select grading scale"
+          class="bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-2.5 text-sm font-medium text-neutral-900 dark:text-white cursor-pointer"
+        >
+          {systemKeys.map((key) => (
+            <option value={key} selected={key === 'cbse-ugc-india'}>{gradingSystems[key].shortName}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="hidden sm:grid sm:grid-cols-[1fr_110px_190px_40px] gap-3 mb-2 px-1 text-xs font-mono uppercase tracking-wider text-neutral-400">
+        <span>Subject / Course</span>
+        <span>Credits</span>
+        <span>Grade</span>
+        <span></span>
+      </div>
+
+      <div id="sgpa-rows" class="space-y-3"></div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+        <button id="sgpa-add-btn" type="button" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 cursor-pointer">
+          + Add Subject
+        </button>
+        <button id="sgpa-reset-btn" type="button" class="text-xs font-medium text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 cursor-pointer">
+          Reset Courses
+        </button>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800 grid sm:grid-cols-3 gap-4 text-center">
+        <div class="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
+          <p class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Your SGPA</p>
+          <p id="sgpa-out" class="text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">8.75 / 10</p>
+        </div>
+        <div class="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-xs font-mono uppercase tracking-wider text-neutral-500 mb-1">Est. Percentage (UGC ×9.5)</p>
+          <p id="sgpa-pct-out" class="text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">83.13%</p>
+        </div>
+        <div class="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-xs font-mono uppercase tracking-wider text-neutral-500 mb-1">Total Credits</p>
+          <p id="sgpa-credits-out" class="text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">16</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/sgpa-to-percentage-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">Convert SGPA to Percentage (University Formulas) &rarr;</a>
+        <span class="text-neutral-300 dark:text-neutral-700">|</span>
+        <a href="/sgpa-to-cgpa-calculator/" class="text-indigo-600 dark:text-indigo-400 hover:underline">Convert SGPA to CGPA &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide & Reference Table -->
+  <section class="container-page pb-16">
+    <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <article class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
+        <h2 class="text-2xl font-semibold tracking-tight">SGPA Formula &amp; Worked Example</h2>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Your Semester Grade Point Average is the credit-weighted mean of the grade points earned across every subject in a single semester:
+        </p>
+        <div class="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 font-mono text-sm text-center text-indigo-700 dark:text-indigo-300">
+          SGPA = &Sigma;(Subject Credits &times; Grade Point) &divide; &Sigma;(Subject Credits)
+        </div>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          <strong>Example:</strong> If you earn Grade <strong>O (10)</strong> in a 4-credit Math course, <strong>A+ (9)</strong> in a 4-credit CS course, <strong>A (8)</strong> in a 4-credit Physics course, and <strong>A (8)</strong> in a 4-credit Lab:
+          <br />Total Credit Points = (4×10) + (4×9) + (4×8) + (4×8) = <strong>140</strong>.
+          <br />Total Credits = 4 + 4 + 4 + 4 = <strong>16</strong>.
+          <br />SGPA = 140 ÷ 16 = <strong>8.75</strong>.
+        </p>
+      </article>
+
+      <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+        <h2 class="text-2xl font-semibold tracking-tight mb-4">Standard 10-Point Grade Table</h2>
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200 dark:border-neutral-800">
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2 pr-4">Grade</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2 pr-4">Grade Point</th>
+              <th class="text-left font-mono text-xs uppercase text-neutral-400 py-2">Marks Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            {defaultSystem.grades.map((g) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0">
+                <td class="py-2 pr-4 font-mono font-medium">{g.letter}</td>
+                <td class="py-2 pr-4 tabular-nums">{g.point}</td>
+                <td class="py-2 text-neutral-500">{g.range}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white dark:bg-neutral-900 border-y border-neutral-200 dark:border-neutral-800">
+    <div class="container-page py-16">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 font-mono mb-2 block">FAQ</span>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">SGPA Calculator FAQs</h2>
+      </div>
+      <div class="max-w-2xl mx-auto space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { gradingSystems } from '../data/grading-systems.js';
+
+  const scaleSelect = document.getElementById('sgpa-scale') as HTMLSelectElement;
+  const rowsContainer = document.getElementById('sgpa-rows')!;
+  const addBtn = document.getElementById('sgpa-add-btn')!;
+  const resetBtn = document.getElementById('sgpa-reset-btn')!;
+  const sgpaOut = document.getElementById('sgpa-out')!;
+  const pctOut = document.getElementById('sgpa-pct-out')!;
+  const creditsOut = document.getElementById('sgpa-credits-out')!;
+
+  function getSys() {
+    return gradingSystems[scaleSelect.value] || gradingSystems['cbse-ugc-india'];
+  }
+
+  function gradeOptionsHtml(selectedIndex = 1) {
+    return getSys().grades
+      .map((g: { letter: string; point: number }, idx: number) =>
+        `<option value="${g.point}" ${idx === selectedIndex ? 'selected' : ''}>${g.letter} (${g.point})</option>`
+      )
+      .join('');
+  }
+
+  function addRow(name = '', credits = 4, gradeIdx = 1) {
+    const idx = rowsContainer.children.length + 1;
+    const row = document.createElement('div');
+    row.className = 'sgpa-row grid grid-cols-6 sm:grid-cols-[1fr_110px_190px_40px] gap-3 items-center';
+    row.innerHTML = `
+      <input type="text" value="${name || `Subject ${idx}`}" placeholder="Subject name" class="col-span-6 sm:col-span-1 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+      <input type="number" min="0.5" step="0.5" value="${credits}" aria-label="Credits" class="row-credits col-span-2 sm:col-span-1 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm tabular-nums" />
+      <select aria-label="Grade" class="row-grade col-span-3 sm:col-span-1 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm cursor-pointer">${gradeOptionsHtml(gradeIdx)}</select>
+      <button type="button" aria-label="Remove subject" class="row-del col-span-1 text-neutral-400 hover:text-red-500 font-bold text-lg cursor-pointer">&times;</button>
+    `;
+    row.querySelector('.row-credits')!.addEventListener('input', calculate);
+    row.querySelector('.row-grade')!.addEventListener('change', calculate);
+    row.querySelector('.row-del')!.addEventListener('click', () => {
+      row.remove();
+      if (rowsContainer.children.length === 0) addRow();
+      calculate();
+    });
+    rowsContainer.appendChild(row);
+  }
+
+  function calculate() {
+    const sys = getSys();
+    let weighted = 0;
+    let totalCredits = 0;
+    rowsContainer.querySelectorAll('.sgpa-row').forEach((row) => {
+      const c = parseFloat((row.querySelector('.row-credits') as HTMLInputElement).value);
+      const g = parseFloat((row.querySelector('.row-grade') as HTMLSelectElement).value);
+      if (!isNaN(c) && !isNaN(g) && c > 0) {
+        weighted += c * g;
+        totalCredits += c;
+      }
+    });
+    if (totalCredits === 0) {
+      sgpaOut.textContent = `0.00 / ${sys.maxGPA}`;
+      pctOut.textContent = '0.00%';
+      creditsOut.textContent = '0';
+      return;
+    }
+    const sgpa = weighted / totalCredits;
+    const pct = sys.maxGPA === 10 ? Math.min(100, sgpa * 9.5) : Math.min(100, (sgpa / sys.maxGPA) * 100);
+    sgpaOut.textContent = `${sgpa.toFixed(2)} / ${sys.maxGPA}`;
+    pctOut.textContent = `${pct.toFixed(2)}%`;
+    creditsOut.textContent = String(totalCredits);
+  }
+
+  function seed() {
+    rowsContainer.innerHTML = '';
+    addRow('Subject 1', 4, 0);
+    addRow('Subject 2', 4, 1);
+    addRow('Subject 3', 4, 2);
+    addRow('Subject 4', 4, 2);
+    calculate();
+  }
+
+  scaleSelect.addEventListener('change', () => {
+    const opts = gradeOptionsHtml(1);
+    rowsContainer.querySelectorAll('.row-grade').forEach((sel) => {
+      (sel as HTMLSelectElement).innerHTML = opts;
+    });
+    calculate();
+  });
+  addBtn.addEventListener('click', () => { addRow(); calculate(); });
+  resetBtn.addEventListener('click', seed);
+  seed();
+</script>

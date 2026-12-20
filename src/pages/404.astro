@@ -5,7 +5,7 @@ const title = 'Page Not Found — CGPA Helper';
 const description = 'Oops! The page you are looking for does not exist or has been moved.';
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} noindex={true}>
   <div class="container-page min-h-[60vh] flex flex-col items-center justify-center text-center py-16 md:py-24">
     <!-- Big Stylized 404 Badge -->
     <div class="relative mb-6">
@@ -37,7 +37,7 @@ const description = 'Oops! The page you are looking for does not exist or has be
         </svg>
       </a>
       <a
-        href="/cgpa-calculator"
+        href="/cgpa-calculator/"
         class="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 px-6 py-3 rounded-full border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors w-full sm:w-auto justify-center"
       >
         Calculate CGPA

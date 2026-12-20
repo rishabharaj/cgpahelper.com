@@ -1,47 +1,60 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const title = 'Privacy Policy — Privacy-First Calculations';
-const description = 'Read the privacy policy for CGPA Helper. We do not store or collect your academic details or grades.';
+const title = 'Privacy Policy — Data Privacy, Analytics & Advertising';
+const description = 'Read the privacy policy for CGPA Helper, including how local browser calculations, Google Analytics, and Google AdSense advertising cookies work.';
 ---
 
 <Layout
   title={title}
   description={description}
-  canonicalPath="/privacy"
+  canonicalPath="/privacy/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Privacy Policy', url: '/privacy' }
+    { name: 'Privacy Policy', url: '/privacy/' }
   ]}
 >
   <div class="container-page py-16 md:py-24 max-w-3xl">
     <h1 class="text-4xl font-bold tracking-tight mb-6">Privacy Policy</h1>
     
     <div class="prose prose-neutral dark:prose-invert max-w-none text-neutral-600 dark:text-neutral-400 space-y-6 leading-relaxed">
-      <p><em>Last updated: June 25, 2026</em></p>
+      <p><em>Last updated: December 20, 2026</em></p>
       
       <p>
-        At CGPA Helper, we take student privacy extremely seriously. This Privacy Policy details our approach to privacy and data handling across our calculators and conversion utilities.
+        At CGPA Helper (<strong>cgpahelper.com</strong>), we respect your privacy. This Privacy Policy explains how your academic inputs are processed, how local storage is used, and how third-party analytics and advertising partners (including Google Analytics and Google AdSense) operate on this website.
       </p>
 
-      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">1. No Data Collection</h2>
+      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">1. Local-Only Academic Calculations</h2>
       <p>
-        All calculations, inputs, semesters, course names, and grades entered into CGPA Helper are processed entirely on your local device using JavaScript. None of this information is sent to our servers, stored in databases, or shared with third parties.
+        All grades, course names, credit hours, SGPAs, and CGPAs entered into CGPA Helper calculators are computed entirely inside your web browser using JavaScript. We never transmit, collect, or store your personal marks or transcripts on any server or database.
       </p>
 
-      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">2. Local Storage</h2>
+      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">2. Browser Local Storage</h2>
       <p>
-        To make the tool convenient, we use the browser's standard <code>localStorage</code> API to automatically save your semester and course list. This ensures that you don't lose your entries when you refresh or close the page. This data remains completely local to your browser and can be cleared at any time by deleting your browser cookies/site data.
+        For convenience, our calculators may use your browser's <code>localStorage</code> to remember your theme preference (light/dark mode), language selection, or recently entered rows so you do not lose work on refresh. This data stays strictly on your device and can be cleared anytime through your browser settings.
       </p>
 
-      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">3. External Links</h2>
+      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">3. Google Analytics</h2>
       <p>
-        Our website may contain links to external sites (such as official university domains). We are not responsible for the privacy practices or content of these external websites.
+        We use Google Analytics (GA4) to understand aggregate, anonymized usage trends — such as which calculators and university scales are most helpful to students. Google Analytics may set cookies to measure page views and traffic sources. You can opt out using the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">Google Analytics Opt-out Browser Add-on</a>.
       </p>
 
-      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">4. Consent</h2>
+      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">4. Google AdSense &amp; Advertising Cookies</h2>
       <p>
-        By using our website, you hereby consent to our Privacy Policy.
+        To keep CGPA Helper 100% free for all students, we display advertisements served by <strong>Google AdSense</strong>. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.
+      </p>
+      <p>
+        Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to CGPA Helper and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">Google Ads Settings</a> or learn more about how Google manages data in its ad products at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">Google Advertising Policies</a>.
+      </p>
+
+      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">5. External Links</h2>
+      <p>
+        Our university directory links to official university websites for student verification. We are not responsible for the privacy practices or content of external websites.
+      </p>
+
+      <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mt-8 mb-3">6. Contact &amp; Consent</h2>
+      <p>
+        By using cgpahelper.com, you consent to this Privacy Policy. If you have questions about privacy or cookies, please reach out via our <a href="/contact/" class="text-indigo-600 dark:text-indigo-400 underline">Contact Us</a> page.
       </p>
     </div>
   </div>
