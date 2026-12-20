@@ -1,0 +1,294 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Final Grade Calculator — What Do I Need on My Final Exam?';
+const description = 'Find out the exact score you need on your final exam to get an A, B, or pass your class. Includes weighted course grade calculator and instant score scenario table.';
+
+const faqs = [
+  {
+    question: 'How do I calculate what I need on my final exam?',
+    answer: 'Use the weighted final exam formula: Required Final Score = (Desired Course Grade − Current Grade × (1 − Final Weight)) ÷ Final Weight. For example, if you have an 86% right now, want a 90% (A-), and your final exam is worth 25% (0.25), you need (90 − 86 × 0.75) ÷ 0.25 = 102%.'
+  },
+  {
+    question: 'What if the calculator says I need more than 100% on the final?',
+    answer: 'A required score above 100% means that target grade isn\'t mathematically possible from the final exam alone unless your professor offers extra credit, curves the exam, or drops your lowest quiz/assignment.'
+  },
+  {
+    question: 'How does a weighted class grade work?',
+    answer: 'Each category (Homework, Quizzes, Midterms, Labs, Final Exam) carries a percentage weight of your total grade that sums to 100%. Multiply your average in each category by its weight and add them together to find your overall class percentage.'
+  },
+  {
+    question: 'Can I use this final grade calculator for both high school and college classes?',
+    answer: 'Yes. This calculator works for any percentage-based high school, AP/IB, undergraduate, or graduate course in the US, Canada, UK, Australia, or worldwide.'
+  },
+  {
+    question: 'How does my final class grade affect my overall GPA?',
+    answer: 'Once you see your projected final letter grade (A, A-, B+, B, etc.), plug it into our College & High School 4.0 GPA Calculator to see exactly how it shifts your semester and cumulative GPA.'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/final-grade-calculator/"
+  keywords="final grade calculator, what do i need on my final, final exam calculator, weighted grade calculator, college grade calculator, class grade calculator"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Final Grade Calculator', url: '/final-grade-calculator/' }
+  ]}
+  webApp={{
+    name: 'Final Grade & Weighted Class Grade Calculator',
+    description: description
+  }}
+>
+  <section class="container-page pt-10 pb-14">
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs text-neutral-500">
+      <a href="/" class="hover:text-indigo-600">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-neutral-800 dark:text-neutral-200 font-medium">Final Grade Calculator</span>
+    </nav>
+
+    <div class="max-w-3xl mb-10">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40 mb-4">
+        High School &amp; College • US / Canada / Global
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4">
+        Final Grade <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Calculator</span>
+      </h1>
+      <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Instantly find out <strong>what score you need on your final exam</strong> to hit your target letter grade, or calculate your current weighted class percentage across homework, midterms, and labs.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Final Exam Calculator -->
+      <div class="lg:col-span-7 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm space-y-6">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">What Do I Need on My Final Exam?</h2>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label for="fg-current" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Current Grade (%)</label>
+            <input id="fg-current" type="number" step="0.1" min="0" max="120" value="87" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-xl font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="fg-target" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Target Grade (%)</label>
+            <input id="fg-target" type="number" step="0.1" min="0" max="120" value="90" class="w-full bg-indigo-50/40 dark:bg-indigo-950/20 border-2 border-indigo-400 dark:border-indigo-600 rounded-xl px-4 py-3 text-xl font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="fg-weight" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Final Weight (%)</label>
+            <input id="fg-weight" type="number" step="1" min="1" max="99" value="25" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-xl font-bold tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Quick Target Buttons -->
+        <div>
+          <p class="text-xs font-mono uppercase text-neutral-500 mb-2">Quick Target Letter Grade</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-target="93" class="fg-preset px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-xs font-semibold">A (93%)</button>
+            <button type="button" data-target="90" class="fg-preset px-3 py-1.5 rounded-lg border border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">A- (90%)</button>
+            <button type="button" data-target="87" class="fg-preset px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-xs font-semibold">B+ (87%)</button>
+            <button type="button" data-target="83" class="fg-preset px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-xs font-semibold">B (83%)</button>
+            <button type="button" data-target="80" class="fg-preset px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-xs font-semibold">B- (80%)</button>
+            <button type="button" data-target="70" class="fg-preset px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-xs font-semibold">C- / Pass (70%)</button>
+          </div>
+        </div>
+
+        <!-- Scenario Matrix -->
+        <div class="pt-4 border-t border-neutral-100 dark:border-neutral-800">
+          <h3 class="text-sm font-semibold mb-3">If You Score X% on Your Final, Your Class Grade Will Be:</h3>
+          <div id="fg-scenarios" class="grid grid-cols-5 gap-2 text-center"></div>
+        </div>
+      </div>
+
+      <!-- Right: Result Card -->
+      <div class="lg:col-span-5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm text-center space-y-4">
+        <p class="text-xs font-mono uppercase tracking-wider text-neutral-500">Score Needed on Final Exam</p>
+        <p id="fg-needed" class="text-6xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">99.0%</p>
+        <div id="fg-status" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300">
+          Challenging — Requires Near-Perfect Score
+        </div>
+        <p id="fg-summary" class="text-xs text-neutral-500 leading-relaxed pt-3 border-t border-neutral-100 dark:border-neutral-800">
+          With an 87% current grade (75% weight) and a 25% final exam, you need 99.0% on the final to finish with 90%.
+        </p>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <a href="/gpa-calculator/" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+            4.0 GPA Calculator &rarr;
+          </a>
+          <a href="/uk-grade-calculator/" class="py-2.5 px-3 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-xs font-semibold transition-colors">
+            UK Degree Calc &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weighted Class Grade Calculator -->
+    <div class="mt-12 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-100 dark:border-neutral-800">
+        <div>
+          <h2 class="text-xl font-semibold text-neutral-900 dark:text-white">Weighted Class Grade Calculator</h2>
+          <p class="text-xs text-neutral-500 mt-0.5">Don't know your current grade? Enter your syllabus categories below.</p>
+        </div>
+        <button id="wg-add" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">+ Add Category</button>
+      </div>
+      <div id="wg-rows" class="space-y-3">
+        <div class="wg-row grid grid-cols-12 gap-2 items-center">
+          <input type="text" value="Homework / Assignments" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+          <input type="number" step="0.1" value="94" placeholder="Grade %" class="wg-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+          <input type="number" step="1" value="20" placeholder="Weight %" class="wg-weight col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+          <button type="button" class="wg-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+        </div>
+        <div class="wg-row grid grid-cols-12 gap-2 items-center">
+          <input type="text" value="Quizzes &amp; Labs" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+          <input type="number" step="0.1" value="88" class="wg-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+          <input type="number" step="1" value="25" class="wg-weight col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+          <button type="button" class="wg-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+        </div>
+        <div class="wg-row grid grid-cols-12 gap-2 items-center">
+          <input type="text" value="Midterm Exam" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+          <input type="number" step="0.1" value="82" class="wg-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+          <input type="number" step="1" value="30" class="wg-weight col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+          <button type="button" class="wg-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+        </div>
+      </div>
+      <div class="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-mono text-neutral-500">Current Weighted Average (<span id="wg-total-weight">75</span>% of course completed)</p>
+          <p id="wg-avg" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">87.20%</p>
+        </div>
+        <button id="wg-apply" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+          Use in Final Exam Calculator &uarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="mt-12 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-semibold tracking-tight text-center mb-6">Final Grade Calculator FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const curEl = document.getElementById('fg-current') as HTMLInputElement;
+  const tarEl = document.getElementById('fg-target') as HTMLInputElement;
+  const wEl = document.getElementById('fg-weight') as HTMLInputElement;
+  const neededEl = document.getElementById('fg-needed')!;
+  const statusEl = document.getElementById('fg-status')!;
+  const summaryEl = document.getElementById('fg-summary')!;
+  const scenariosEl = document.getElementById('fg-scenarios')!;
+
+  function calcFinal() {
+    const c = parseFloat(curEl.value || '0');
+    const t = parseFloat(tarEl.value || '0');
+    const w = Math.max(1, Math.min(99, parseFloat(wEl.value || '25')));
+    const wFrac = w / 100;
+    const needed = (t - c * (1 - wFrac)) / wFrac;
+
+    neededEl.textContent = `${needed.toFixed(1)}%`;
+    summaryEl.textContent = `With a ${c}% current grade (${100 - w}% weight) and a ${w}% final exam, you need ${needed.toFixed(1)}% on the final to finish with ${t}%.`;
+
+    if (needed <= 0) {
+      statusEl.textContent = 'Target Already Secured!';
+    } else if (needed <= 85) {
+      statusEl.textContent = 'Very Achievable';
+    } else if (needed <= 100) {
+      statusEl.textContent = 'Challenging — Requires Strong Final';
+    } else {
+      statusEl.textContent = 'Above 100% — Needs Curve / Extra Credit';
+    }
+
+    const scores = [60, 70, 80, 90, 100];
+    scenariosEl.innerHTML = scores
+      .map((s) => {
+        const finalCourse = c * (1 - wFrac) + s * wFrac;
+        return `<div class="p-2.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-[10px] font-mono text-neutral-500">Exam ${s}%</p>
+          <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">${finalCourse.toFixed(1)}%</p>
+        </div>`;
+      })
+      .join('');
+  }
+
+  document.querySelectorAll('.fg-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tarEl.value = (btn as HTMLElement).dataset.target || '90';
+      calcFinal();
+    });
+  });
+
+  [curEl, tarEl, wEl].forEach((el) => el.addEventListener('input', calcFinal));
+  calcFinal();
+
+  // Weighted class calculator
+  const wgRows = document.getElementById('wg-rows')!;
+  const wgAvgEl = document.getElementById('wg-avg')!;
+  const wgWeightEl = document.getElementById('wg-total-weight')!;
+  let lastWgAvg = 87.2;
+  let lastWgWeight = 75;
+
+  function calcWeighted() {
+    let weightedSum = 0;
+    let totalW = 0;
+    wgRows.querySelectorAll('.wg-row').forEach((r) => {
+      const g = parseFloat((r.querySelector('.wg-grade') as HTMLInputElement).value || '0');
+      const w = parseFloat((r.querySelector('.wg-weight') as HTMLInputElement).value || '0');
+      if (w > 0) {
+        weightedSum += g * w;
+        totalW += w;
+      }
+    });
+    lastWgAvg = totalW > 0 ? weightedSum / totalW : 0;
+    lastWgWeight = totalW;
+    wgAvgEl.textContent = `${lastWgAvg.toFixed(2)}%`;
+    wgWeightEl.textContent = String(totalW);
+  }
+
+  document.getElementById('wg-add')?.addEventListener('click', () => {
+    const div = document.createElement('div');
+    div.className = 'wg-row grid grid-cols-12 gap-2 items-center';
+    div.innerHTML = `
+      <input type="text" value="Category" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+      <input type="number" step="0.1" value="85" class="wg-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+      <input type="number" step="1" value="10" class="wg-weight col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+      <button type="button" class="wg-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+    `;
+    wgRows.appendChild(div);
+    calcWeighted();
+  });
+
+  wgRows.addEventListener('input', calcWeighted);
+  wgRows.addEventListener('click', (e) => {
+    const del = (e.target as HTMLElement).closest('.wg-del');
+    if (del && wgRows.querySelectorAll('.wg-row').length > 1) {
+      del.closest('.wg-row')?.remove();
+      calcWeighted();
+    }
+  });
+
+  document.getElementById('wg-apply')?.addEventListener('click', () => {
+    curEl.value = lastWgAvg.toFixed(2);
+    const remaining = Math.max(5, Math.min(95, 100 - lastWgWeight));
+    if (lastWgWeight > 0 && lastWgWeight < 100) {
+      wEl.value = String(remaining);
+    }
+    calcFinal();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  calcWeighted();
+</script>

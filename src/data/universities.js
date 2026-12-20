@@ -1410,6 +1410,506 @@ export const universities = [
     est: '2012',
     system: 'cbse-ugc-india',
     website: 'https://www.cuchd.in'
+  },
+  // Tier-1 High-Volume US Universities (4.0 Scale)
+  {
+    slug: 'ucla-gpa-calculator',
+    abbreviation: 'UCLA',
+    name: 'University of California, Los Angeles',
+    location: 'Los Angeles, California, USA',
+    country: 'United States',
+    description: 'UCLA is a top-ranked public research university operating on a quarter system and the standard 4.0 US GPA scale across undergraduate and graduate programs.',
+    est: '1919',
+    system: 'us-4-0',
+    website: 'https://www.ucla.edu'
+  },
+  {
+    slug: 'nyu-gpa-calculator',
+    abbreviation: 'NYU',
+    name: 'New York University',
+    location: 'New York City, New York, USA',
+    country: 'United States',
+    description: 'New York University (NYU) is a major private global research university using a 4.0 GPA grading scale with plus/minus letter grades (A = 4.0, A- = 3.7, B+ = 3.3).',
+    est: '1831',
+    system: 'us-4-0',
+    website: 'https://www.nyu.edu'
+  },
+  {
+    slug: 'ut-austin-gpa-calculator',
+    abbreviation: 'UT Austin',
+    name: 'University of Texas at Austin',
+    location: 'Austin, Texas, USA',
+    country: 'United States',
+    description: 'The University of Texas at Austin is a flagship public research university awarding grades on the standard 4.0 plus/minus GPA scale (A = 4.0, A- = 3.67/3.7, B+ = 3.33/3.3).',
+    est: '1883',
+    system: 'us-4-0',
+    website: 'https://www.utexas.edu'
+  },
+  {
+    slug: 'umich-gpa-calculator',
+    abbreviation: 'UMich',
+    name: 'University of Michigan',
+    location: 'Ann Arbor, Michigan, USA',
+    country: 'United States',
+    description: 'The University of Michigan is a premier public research university in Ann Arbor calculating semester and cumulative GPA on a 4.0 honor-point scale.',
+    est: '1817',
+    system: 'us-4-0',
+    website: 'https://umich.edu'
+  },
+  {
+    slug: 'psu-gpa-calculator',
+    abbreviation: 'Penn State',
+    name: 'Pennsylvania State University',
+    location: 'University Park, Pennsylvania, USA',
+    country: 'United States',
+    description: 'Penn State is one of the largest public research universities in the United States, using a 4.0 GPA scale across its campuses and World Campus programs.',
+    est: '1855',
+    system: 'us-4-0',
+    website: 'https://www.psu.edu'
+  },
+  {
+    slug: 'osu-gpa-calculator',
+    abbreviation: 'Ohio State',
+    name: 'The Ohio State University',
+    location: 'Columbus, Ohio, USA',
+    country: 'United States',
+    description: 'The Ohio State University (OSU) is a flagship public land-grant university in Columbus computing cumulative Point-Hour Ratio (GPA) on a 4.0 scale.',
+    est: '1870',
+    system: 'us-4-0',
+    website: 'https://www.osu.edu'
+  },
+  {
+    slug: 'asu-gpa-calculator',
+    abbreviation: 'ASU',
+    name: 'Arizona State University',
+    location: 'Tempe, Arizona, USA',
+    country: 'United States',
+    description: 'Arizona State University (ASU) is one of the largest public universities in the US by enrollment, using a 4.0 plus/minus grading scale (including A+ = 4.0/4.33 in select programs).',
+    est: '1885',
+    system: 'us-4-0',
+    website: 'https://www.asu.edu'
+  },
+  {
+    slug: 'purdue-gpa-calculator',
+    abbreviation: 'Purdue',
+    name: 'Purdue University',
+    location: 'West Lafayette, Indiana, USA',
+    country: 'United States',
+    description: 'Purdue University is a globally renowned public STEM and engineering university calculating semester GPA and cumulative GPA index on a 4.0 scale.',
+    est: '1869',
+    system: 'us-4-0',
+    website: 'https://www.purdue.edu'
+  },
+  {
+    slug: 'uiuc-gpa-calculator',
+    abbreviation: 'UIUC',
+    name: 'University of Illinois Urbana-Champaign',
+    location: 'Urbana-Champaign, Illinois, USA',
+    country: 'United States',
+    description: 'UIUC is a top-tier public research university known for computer science and engineering, using a 4.0 plus/minus GPA scale across all colleges.',
+    est: '1867',
+    system: 'us-4-0',
+    website: 'https://illinois.edu'
+  },
+  {
+    slug: 'georgia-tech-gpa-calculator',
+    abbreviation: 'Georgia Tech',
+    name: 'Georgia Institute of Technology',
+    location: 'Atlanta, Georgia, USA',
+    country: 'United States',
+    description: 'Georgia Tech is a leading US public technological university using a straight 4.0 scale (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0) without plus/minus modifiers.',
+    est: '1885',
+    system: 'us-4-0',
+    website: 'https://www.gatech.edu'
+  },
+  {
+    slug: 'uf-gpa-calculator',
+    abbreviation: 'UF',
+    name: 'University of Florida',
+    location: 'Gainesville, Florida, USA',
+    country: 'United States',
+    description: 'The University of Florida (UF) is a top-ranked public research university in Gainesville calculating cumulative GPA on a 4.0 plus/minus scale.',
+    est: '1853',
+    system: 'us-4-0',
+    website: 'https://www.ufl.edu'
+  },
+  {
+    slug: 'usc-gpa-calculator',
+    abbreviation: 'USC',
+    name: 'University of Southern California',
+    location: 'Los Angeles, California, USA',
+    country: 'United States',
+    description: 'USC is a leading private research university in Los Angeles calculating undergraduate and graduate GPA on the standard 4.0 plus/minus scale.',
+    est: '1880',
+    system: 'us-4-0',
+    website: 'https://www.usc.edu'
+  },
+  {
+    slug: 'uw-gpa-calculator',
+    abbreviation: 'UW Seattle',
+    name: 'University of Washington',
+    location: 'Seattle, Washington, USA',
+    country: 'United States',
+    description: 'The University of Washington (UW) uses a decimal 4.0 grading scale (0.0 to 4.0 in 0.1 increments) across its Seattle, Bothell, and Tacoma campuses.',
+    est: '1861',
+    system: 'us-4-0',
+    website: 'https://www.washington.edu'
+  },
+  {
+    slug: 'ucsd-gpa-calculator',
+    abbreviation: 'UCSD',
+    name: 'University of California, San Diego',
+    location: 'La Jolla, California, USA',
+    country: 'United States',
+    description: 'UC San Diego is a premier public STEM research university operating on a quarter system with a 4.0 plus/minus GPA grading scale.',
+    est: '1960',
+    system: 'us-4-0',
+    website: 'https://ucsd.edu'
+  },
+  {
+    slug: 'cornell-gpa-calculator',
+    abbreviation: 'Cornell',
+    name: 'Cornell University',
+    location: 'Ithaca, New York, USA',
+    country: 'United States',
+    description: 'Cornell University is an Ivy League research university in Ithaca using a 4.0/4.3 plus/minus grading scale across its undergraduate and graduate schools.',
+    est: '1865',
+    system: 'us-4-0',
+    website: 'https://www.cornell.edu'
+  },
+  {
+    slug: 'upenn-gpa-calculator',
+    abbreviation: 'UPenn',
+    name: 'University of Pennsylvania',
+    location: 'Philadelphia, Pennsylvania, USA',
+    country: 'United States',
+    description: 'The University of Pennsylvania (Penn) is an Ivy League institution home to Wharton and Penn Engineering, calculating GPA on a 4.0 scale.',
+    est: '1740',
+    system: 'us-4-0',
+    website: 'https://www.upenn.edu'
+  },
+  // Tier-1 High-Volume UK Russell Group Universities
+  {
+    slug: 'manchester-gpa-calculator',
+    abbreviation: 'Manchester',
+    name: 'University of Manchester',
+    location: 'Manchester, United Kingdom',
+    country: 'United Kingdom',
+    description: 'The University of Manchester is a leading UK Russell Group university awarding Honours degrees classified as First Class (70%+), 2:1 (60–69%), 2:2 (50–59%), and Third (40–49%).',
+    est: '1824',
+    system: 'uk-honours',
+    website: 'https://www.manchester.ac.uk'
+  },
+  {
+    slug: 'edinburgh-gpa-calculator',
+    abbreviation: 'Edinburgh',
+    name: 'University of Edinburgh',
+    location: 'Edinburgh, Scotland, United Kingdom',
+    country: 'United Kingdom',
+    description: 'The University of Edinburgh is a historic Scottish Russell Group university using the UK Honours Common Marking Scheme (70%+ First, 60–69% 2:1, 50–59% 2:2, 40–49% Third).',
+    est: '1583',
+    system: 'uk-honours',
+    website: 'https://www.ed.ac.uk'
+  },
+  {
+    slug: 'kcl-gpa-calculator',
+    abbreviation: 'KCL',
+    name: "King's College London",
+    location: 'London, United Kingdom',
+    country: 'United Kingdom',
+    description: "King's College London (KCL) is a prestigious London Russell Group university awarding UK Honours degree classifications based on weighted module percentages.",
+    est: '1829',
+    system: 'uk-honours',
+    website: 'https://www.kcl.ac.uk'
+  },
+  {
+    slug: 'warwick-gpa-calculator',
+    abbreviation: 'Warwick',
+    name: 'University of Warwick',
+    location: 'Coventry, United Kingdom',
+    country: 'United Kingdom',
+    description: 'The University of Warwick is a top-ranked UK research university classifying undergraduate Honours degrees using weighted Year 2 and Year 3 percentage marks.',
+    est: '1965',
+    system: 'uk-honours',
+    website: 'https://warwick.ac.uk'
+  },
+  {
+    slug: 'bristol-gpa-calculator',
+    abbreviation: 'Bristol',
+    name: 'University of Bristol',
+    location: 'Bristol, United Kingdom',
+    country: 'United Kingdom',
+    description: 'The University of Bristol is a Russell Group research university using the UK percentage marking scale for First Class, 2:1, 2:2, and Third Class Honours.',
+    est: '1876',
+    system: 'uk-honours',
+    website: 'https://www.bristol.ac.uk'
+  },
+  {
+    slug: 'leeds-gpa-calculator',
+    abbreviation: 'Leeds',
+    name: 'University of Leeds',
+    location: 'Leeds, United Kingdom',
+    country: 'United Kingdom',
+    description: 'The University of Leeds is one of the largest UK Russell Group universities calculating degree classification from credit-weighted Level 2 and Level 3 module marks.',
+    est: '1904',
+    system: 'uk-honours',
+    website: 'https://www.leeds.ac.uk'
+  },
+  {
+    slug: 'birmingham-gpa-calculator',
+    abbreviation: 'Birmingham',
+    name: 'University of Birmingham',
+    location: 'Birmingham, United Kingdom',
+    country: 'United Kingdom',
+    description: 'The University of Birmingham is a founding Russell Group university classifying Honours degrees on the standard UK 0–100% scale (70%+ First, 60–69% 2:1).',
+    est: '1900',
+    system: 'uk-honours',
+    website: 'https://www.birmingham.ac.uk'
+  },
+  {
+    slug: 'nottingham-gpa-calculator',
+    abbreviation: 'Nottingham',
+    name: 'University of Nottingham',
+    location: 'Nottingham, United Kingdom',
+    country: 'United Kingdom',
+    description: 'The University of Nottingham is a major UK Russell Group institution awarding Honours classifications from weighted stage percentage averages.',
+    est: '1881',
+    system: 'uk-honours',
+    website: 'https://www.nottingham.ac.uk'
+  },
+  {
+    slug: 'glasgow-gpa-calculator',
+    abbreviation: 'Glasgow',
+    name: 'University of Glasgow',
+    location: 'Glasgow, Scotland, United Kingdom',
+    country: 'United Kingdom',
+    description: 'The University of Glasgow is one of Scotland\'s ancient universities using a 22-point Honours grade-point schedule mapped to UK Honours classifications.',
+    est: '1451',
+    system: 'uk-honours',
+    website: 'https://www.gla.ac.uk'
+  },
+  {
+    slug: 'lse-gpa-calculator',
+    abbreviation: 'LSE',
+    name: 'London School of Economics and Political Science',
+    location: 'London, United Kingdom',
+    country: 'United Kingdom',
+    description: 'LSE is a world-leading social sciences university in London awarding UK Honours degree classifications (First, 2:1, 2:2, Third) from weighted course percentages.',
+    est: '1895',
+    system: 'uk-honours',
+    website: 'https://www.lse.ac.uk'
+  },
+  // Tier-1 High-Volume Canadian Universities (4.0, 4.33, 9.0, 12.0 scales)
+  {
+    slug: 'york-gpa-calculator',
+    abbreviation: 'YorkU',
+    name: 'York University',
+    location: 'Toronto, Ontario, Canada',
+    country: 'Canada',
+    description: 'York University in Toronto is one of Canada\'s largest universities and uses a distinctive 9.0 GPA scale (9 = A+ 90–100%, 8 = A 80–89%, 7 = B+ 75–79%).',
+    est: '1959',
+    system: 'can-9-0',
+    website: 'https://www.yorku.ca'
+  },
+  {
+    slug: 'mcmaster-gpa-calculator',
+    abbreviation: 'McMaster',
+    name: 'McMaster University',
+    location: 'Hamilton, Ontario, Canada',
+    country: 'Canada',
+    description: 'McMaster University in Hamilton is a top Canadian medical-doctoral university operating on its well-known 12.0 GPA scale (12 = A+ 90–100%, 11 = A 85–89%, 10 = A- 80–84%).',
+    est: '1887',
+    system: 'can-12-0',
+    website: 'https://www.mcmaster.ca'
+  },
+  {
+    slug: 'western-gpa-calculator',
+    abbreviation: 'Western',
+    name: 'Western University',
+    location: 'London, Ontario, Canada',
+    country: 'Canada',
+    description: 'Western University (UWO) in Ontario reports percentage grades (80%+ = A) which convert to the OMSAS 4.0 GPA scale for medical, law, and graduate admissions.',
+    est: '1878',
+    system: 'us-4-0',
+    website: 'https://www.uwo.ca'
+  },
+  {
+    slug: 'queens-gpa-calculator',
+    abbreviation: "Queen's",
+    name: "Queen's University",
+    location: 'Kingston, Ontario, Canada',
+    country: 'Canada',
+    description: "Queen's University in Kingston uses a 4.3 GPA scale (A+ = 4.3, A = 4.0, A- = 3.7, B+ = 3.3) across Arts, Science, Engineering, and Smith Commerce.",
+    est: '1841',
+    system: 'can-4-33',
+    website: 'https://www.queensu.ca'
+  },
+  {
+    slug: 'ualberta-gpa-calculator',
+    abbreviation: 'UAlberta',
+    name: 'University of Alberta',
+    location: 'Edmonton, Alberta, Canada',
+    country: 'Canada',
+    description: 'The University of Alberta is a top Canadian research university calculating term and cumulative GPA on a 4.0 letter-grade scale (A+ and A = 4.0, A- = 3.7).',
+    est: '1908',
+    system: 'us-4-0',
+    website: 'https://www.ualberta.ca'
+  },
+  {
+    slug: 'sfu-gpa-calculator',
+    abbreviation: 'SFU',
+    name: 'Simon Fraser University',
+    location: 'Burnaby, British Columbia, Canada',
+    country: 'Canada',
+    description: 'Simon Fraser University (SFU) in British Columbia uses the Canadian 4.33 GPA scale (A+ = 4.33, A = 4.00, A- = 3.67, B+ = 3.33).',
+    est: '1965',
+    system: 'can-4-33',
+    website: 'https://www.sfu.ca'
+  },
+  {
+    slug: 'uottawa-gpa-calculator',
+    abbreviation: 'uOttawa',
+    name: 'University of Ottawa',
+    location: 'Ottawa, Ontario, Canada',
+    country: 'Canada',
+    description: 'The University of Ottawa uses a 10-point official grade-point scale (A+ = 10, A = 9, A- = 8) convertible to OMSAS 4.0 GPA and percentage averages.',
+    est: '1848',
+    system: 'us-4-0',
+    website: 'https://www.uottawa.ca'
+  },
+  // Tier-1 High-Volume Australian Universities (7.0 GPA & WAM)
+  {
+    slug: 'unsw-gpa-calculator',
+    abbreviation: 'UNSW',
+    name: 'University of New South Wales (UNSW Sydney)',
+    location: 'Sydney, New South Wales, Australia',
+    country: 'Australia',
+    description: 'UNSW Sydney is a leading Group of Eight Australian university evaluating students via Weighted Average Mark (WAM, 0–100) and the Australian 7-point GPA scale (HD = 7, D = 6, CR = 5, PS = 4).',
+    est: '1949',
+    system: 'aus-7-0',
+    website: 'https://www.unsw.edu.au'
+  },
+  {
+    slug: 'uq-gpa-calculator',
+    abbreviation: 'UQ',
+    name: 'University of Queensland',
+    location: 'Brisbane, Queensland, Australia',
+    country: 'Australia',
+    description: 'The University of Queensland (UQ) uses the official Australian 7-point GPA scale (7 = High Distinction 85–100%, 6 = Distinction 75–84%, 5 = Credit 65–74%, 4 = Pass 50–64%).',
+    est: '1909',
+    system: 'aus-7-0',
+    website: 'https://www.uq.edu.au'
+  },
+  {
+    slug: 'monash-gpa-calculator',
+    abbreviation: 'Monash',
+    name: 'Monash University',
+    location: 'Melbourne, Victoria, Australia',
+    country: 'Australia',
+    description: 'Monash University is Australia\'s largest university by enrollment, tracking academic performance via WAM (Weighted Average Mark) alongside Australian 4.0 and 7.0 GPA equivalents.',
+    est: '1958',
+    system: 'aus-7-0',
+    website: 'https://www.monash.edu'
+  },
+  {
+    slug: 'uts-gpa-calculator',
+    abbreviation: 'UTS',
+    name: 'University of Technology Sydney',
+    location: 'Sydney, New South Wales, Australia',
+    country: 'Australia',
+    description: 'UTS is a premier Australian technology university awarding High Distinction (HD), Distinction (D), Credit (C), and Pass (P) grades mapped to WAM and 7-point GPA.',
+    est: '1988',
+    system: 'aus-7-0',
+    website: 'https://www.uts.edu.au'
+  },
+  {
+    slug: 'rmit-gpa-calculator',
+    abbreviation: 'RMIT',
+    name: 'RMIT University',
+    location: 'Melbourne, Victoria, Australia',
+    country: 'Australia',
+    description: 'RMIT University in Melbourne awards HD (80–100%), DI (70–79%), CR (60–69%), and PA (50–59%) grades mapped to Australian 4.0/7.0 GPA and WAM.',
+    est: '1887',
+    system: 'aus-7-0',
+    website: 'https://www.rmit.edu.au'
+  },
+  {
+    slug: 'uwa-gpa-calculator',
+    abbreviation: 'UWA',
+    name: 'University of Western Australia',
+    location: 'Perth, Western Australia, Australia',
+    country: 'Australia',
+    description: 'UWA is a Group of Eight research university in Perth using the Australian 7.0 GPA scale (HD = 7, D = 6, CR = 5, P = 4) and Weighted Average Mark (WAM).',
+    est: '1911',
+    system: 'aus-7-0',
+    website: 'https://www.uwa.edu.au'
+  },
+  // Tier-1 High-Volume German Universities (Modified Bavarian Formula & ECTS)
+  {
+    slug: 'rwth-aachen-gpa-calculator',
+    abbreviation: 'RWTH Aachen',
+    name: 'RWTH Aachen University',
+    location: 'Aachen, Germany',
+    country: 'Germany',
+    description: 'RWTH Aachen is Germany\'s largest technical university, using the German 1.0–5.0 grading scale (1.0 = Sehr Gut, 4.0 = Ausreichend) and Modified Bavarian Formula for international applicants.',
+    est: '1870',
+    system: 'ects',
+    website: 'https://www.rwth-aachen.de'
+  },
+  {
+    slug: 'lmu-munich-gpa-calculator',
+    abbreviation: 'LMU Munich',
+    name: 'Ludwig Maximilian University of Munich',
+    location: 'Munich, Germany',
+    country: 'Germany',
+    description: 'LMU Munich is one of Europe\'s top research universities grading students on the German 1.0 (best) to 5.0 (fail) scale and ECTS credits.',
+    est: '1472',
+    system: 'ects',
+    website: 'https://www.lmu.de'
+  },
+  {
+    slug: 'tu-berlin-gpa-calculator',
+    abbreviation: 'TU Berlin',
+    name: 'Technical University of Berlin',
+    location: 'Berlin, Germany',
+    country: 'Germany',
+    description: 'TU Berlin is a leading TU9 German engineering university using the German 1.0–5.0 grading system and uni-assist Modified Bavarian Formula for Master\'s admissions.',
+    est: '1879',
+    system: 'ects',
+    website: 'https://www.tu.berlin'
+  },
+  {
+    slug: 'kit-karlsruhe-gpa-calculator',
+    abbreviation: 'KIT',
+    name: 'Karlsruhe Institute of Technology',
+    location: 'Karlsruhe, Germany',
+    country: 'Germany',
+    description: 'KIT is a top German STEM and engineering research university awarding ECTS credits and German grades from 1.0 (Very Good) to 4.0 (Pass).',
+    est: '1825',
+    system: 'ects',
+    website: 'https://www.kit.edu'
+  },
+  {
+    slug: 'heidelberg-gpa-calculator',
+    abbreviation: 'Heidelberg',
+    name: 'Heidelberg University',
+    location: 'Heidelberg, Germany',
+    country: 'Germany',
+    description: 'Heidelberg University is Germany\'s oldest university, using the German 1.0–5.0 academic grade scale and ECTS credit weighting.',
+    est: '1386',
+    system: 'ects',
+    website: 'https://www.uni-heidelberg.de'
+  },
+  {
+    slug: 'fau-erlangen-gpa-calculator',
+    abbreviation: 'FAU Erlangen',
+    name: 'Friedrich-Alexander-Universität Erlangen-Nürnberg',
+    location: 'Erlangen & Nuremberg, Germany',
+    country: 'Germany',
+    description: 'FAU Erlangen-Nuremberg is a major German research university popular with international STEM Master\'s applicants, converting foreign grades via the Modified Bavarian Formula.',
+    est: '1743',
+    system: 'ects',
+    website: 'https://www.fau.eu'
   }
 ];
 
@@ -1685,6 +2185,8 @@ export function getUniversityConversionMeta(uni) {
     'sg-5-0': 'sg-5-0',
     'nz-9-0': 'nz-9-0',
     'my-4-0': 'my-4-0',
+    'can-9-0': 'can-9-0',
+    'can-12-0': 'can-12-0',
     'icse-board': 'icse-board'
   };
   const ruleId = fallbackRuleBySystem[uni.system] || 'cbse-ugc-india';

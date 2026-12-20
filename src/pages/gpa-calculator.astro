@@ -1,0 +1,435 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'GPA Calculator (4.0 & Weighted 5.0 Scale) — College, High School & Raise GPA';
+const description = 'Free US College and High School GPA calculator on the 4.0 unweighted and 5.0 weighted (AP/IB/Honors) scales. Includes cumulative GPA updater and Raise My GPA planner.';
+
+const usScale = [
+  { letter: 'A+ / A', unw: '4.00', hon: '4.50', ap: '5.00', pct: '93–100%' },
+  { letter: 'A-', unw: '3.70', hon: '4.20', ap: '4.70', pct: '90–92%' },
+  { letter: 'B+', unw: '3.30', hon: '3.80', ap: '4.30', pct: '87–89%' },
+  { letter: 'B', unw: '3.00', hon: '3.50', ap: '4.00', pct: '83–86%' },
+  { letter: 'B-', unw: '2.70', hon: '3.20', ap: '3.70', pct: '80–82%' },
+  { letter: 'C+', unw: '2.30', hon: '2.80', ap: '3.30', pct: '77–79%' },
+  { letter: 'C', unw: '2.00', hon: '2.50', ap: '3.00', pct: '73–76%' },
+  { letter: 'C-', unw: '1.70', hon: '2.20', ap: '2.70', pct: '70–72%' },
+  { letter: 'D+', unw: '1.30', hon: '1.80', ap: '2.30', pct: '67–69%' },
+  { letter: 'D', unw: '1.00', hon: '1.50', ap: '2.00', pct: '63–66%' },
+  { letter: 'F', unw: '0.00', hon: '0.00', ap: '0.00', pct: '0–59%' },
+];
+
+const usUniversities = [
+  { name: 'UCLA', href: '/university/ucla-gpa-calculator/' },
+  { name: 'NYU', href: '/university/nyu-gpa-calculator/' },
+  { name: 'UT Austin', href: '/university/ut-austin-gpa-calculator/' },
+  { name: 'UMich', href: '/university/umich-gpa-calculator/' },
+  { name: 'Penn State', href: '/university/psu-gpa-calculator/' },
+  { name: 'Ohio State', href: '/university/osu-gpa-calculator/' },
+  { name: 'ASU', href: '/university/asu-gpa-calculator/' },
+  { name: 'Purdue', href: '/university/purdue-gpa-calculator/' },
+  { name: 'UIUC', href: '/university/uiuc-gpa-calculator/' },
+  { name: 'Georgia Tech', href: '/university/georgia-tech-gpa-calculator/' },
+  { name: 'UF', href: '/university/uf-gpa-calculator/' },
+  { name: 'USC', href: '/university/usc-gpa-calculator/' },
+  { name: 'Harvard', href: '/university/harvard-gpa-calculator/' },
+  { name: 'Stanford', href: '/university/stanford-gpa-calculator/' },
+  { name: 'MIT', href: '/university/mit-gpa-calculator/' },
+  { name: 'UC Berkeley', href: '/university/berkeley-gpa-calculator/' },
+];
+
+const faqs = [
+  {
+    question: 'How is College GPA calculated on a 4.0 scale?',
+    answer: 'Multiply each course\'s grade point value (A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0, etc.) by its credit hours to get Quality Points. Divide Total Quality Points by Total Credit Hours to get your semester GPA. Include your prior cumulative GPA and completed credits to compute your updated cumulative GPA.'
+  },
+  {
+    question: 'What is the difference between Unweighted (4.0) and Weighted (5.0) High School GPA?',
+    answer: 'Unweighted GPA treats every class equally on a 4.0 maximum scale (an A is always 4.0). Weighted GPA rewards rigorous coursework by adding +0.5 grade points for Honors classes (A = 4.5) and +1.0 grade point for AP, IB, or Dual Enrollment classes (A = 5.0).'
+  },
+  {
+    question: 'How do I calculate what GPA I need next semester to raise my GPA?',
+    answer: 'Use the Raise My GPA Planner below: Required Semester GPA = ((Target GPA × (Completed Credits + Planned Credits)) − (Current GPA × Completed Credits)) ÷ Planned Credits. If the result exceeds 4.0, you will need more credits across multiple semesters to reach your target.'
+  },
+  {
+    question: 'What GPA is needed for Dean\'s List and Latin Honors (Cum Laude)?',
+    answer: 'Most US colleges set Dean\'s List at a 3.5+ semester GPA, Cum Laude around 3.5–3.69, Magna Cum Laude around 3.7–3.89, and Summa Cum Laude at 3.9+.'
+  },
+  {
+    question: 'How do I convert an Indian 10-point CGPA or percentage to a US 4.0 GPA?',
+    answer: 'Use our Universal GPA Converter or CGPA to 4.0 GPA tool for WES-style course-by-course and scale-based conversions.'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/gpa-calculator/"
+  keywords="gpa calculator, college gpa calculator, high school gpa calculator, weighted gpa calculator, unweighted gpa calculator, raise my gpa calculator, cumulative gpa calculator, 4.0 gpa scale"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'GPA Calculator (4.0 & 5.0)', url: '/gpa-calculator/' }
+  ]}
+  webApp={{
+    name: 'College & High School GPA Calculator (4.0 & 5.0 Scale)',
+    description: description
+  }}
+>
+  <section class="container-page pt-10 pb-14">
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs text-neutral-500">
+      <a href="/" class="hover:text-indigo-600">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-neutral-800 dark:text-neutral-200 font-medium">GPA Calculator (4.0 &amp; 5.0 Scale)</span>
+    </nav>
+
+    <div class="max-w-3xl mb-10">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40 mb-4">
+        United States &amp; Canada • 4.0 Unweighted + 5.0 Weighted AP/IB
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4">
+        College &amp; High School <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">GPA Calculator</span>
+      </h1>
+      <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Calculate your <strong>Unweighted 4.0 GPA</strong>, <strong>Weighted 5.0 High School GPA (AP / IB / Honors)</strong>, updated <strong>Cumulative College GPA</strong>, and see exactly what grades you need next term to raise your GPA.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Courses + Prior GPA + Raise Planner -->
+      <div class="lg:col-span-8 space-y-6">
+        <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-100 dark:border-neutral-800">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">Current Semester / High School Courses</h2>
+            <button id="us-add-course" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 transition-colors">
+              + Add Course
+            </button>
+          </div>
+
+          <div id="us-courses" class="space-y-3">
+            <div class="us-row grid grid-cols-12 gap-2 items-center">
+              <input type="text" value="Calculus / Math" aria-label="Course name" class="col-span-4 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+              <select aria-label="Letter grade" class="us-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-sm font-semibold">
+                <option value="4.0" selected>A (4.0)</option>
+                <option value="3.7">A- (3.7)</option>
+                <option value="3.3">B+ (3.3)</option>
+                <option value="3.0">B (3.0)</option>
+                <option value="2.7">B- (2.7)</option>
+                <option value="2.3">C+ (2.3)</option>
+                <option value="2.0">C (2.0)</option>
+                <option value="1.7">C- (1.7)</option>
+                <option value="1.3">D+ (1.3)</option>
+                <option value="1.0">D (1.0)</option>
+                <option value="0.0">F (0.0)</option>
+              </select>
+              <input type="number" step="0.5" min="0.5" max="12" value="4" aria-label="Credits" class="us-credits col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2.5 py-2 text-sm font-mono" />
+              <select aria-label="Course type" class="us-weight col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-xs font-medium">
+                <option value="0" selected>Regular</option>
+                <option value="0.5">Honors (+0.5)</option>
+                <option value="1.0">AP/IB (+1.0)</option>
+              </select>
+              <button type="button" class="us-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+            </div>
+            <div class="us-row grid grid-cols-12 gap-2 items-center">
+              <input type="text" value="Computer Science" aria-label="Course name" class="col-span-4 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+              <select aria-label="Letter grade" class="us-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-sm font-semibold">
+                <option value="4.0">A (4.0)</option>
+                <option value="3.7" selected>A- (3.7)</option>
+                <option value="3.3">B+ (3.3)</option>
+                <option value="3.0">B (3.0)</option>
+                <option value="2.7">B- (2.7)</option>
+                <option value="2.3">C+ (2.3)</option>
+                <option value="2.0">C (2.0)</option>
+                <option value="1.7">C- (1.7)</option>
+                <option value="1.3">D+ (1.3)</option>
+                <option value="1.0">D (1.0)</option>
+                <option value="0.0">F (0.0)</option>
+              </select>
+              <input type="number" step="0.5" min="0.5" max="12" value="3" aria-label="Credits" class="us-credits col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2.5 py-2 text-sm font-mono" />
+              <select aria-label="Course type" class="us-weight col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-xs font-medium">
+                <option value="0">Regular</option>
+                <option value="0.5">Honors (+0.5)</option>
+                <option value="1.0" selected>AP/IB (+1.0)</option>
+              </select>
+              <button type="button" class="us-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+            </div>
+            <div class="us-row grid grid-cols-12 gap-2 items-center">
+              <input type="text" value="English Literature" aria-label="Course name" class="col-span-4 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+              <select aria-label="Letter grade" class="us-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-sm font-semibold">
+                <option value="4.0">A (4.0)</option>
+                <option value="3.7">A- (3.7)</option>
+                <option value="3.3" selected>B+ (3.3)</option>
+                <option value="3.0">B (3.0)</option>
+                <option value="2.7">B- (2.7)</option>
+                <option value="2.3">C+ (2.3)</option>
+                <option value="2.0">C (2.0)</option>
+                <option value="1.7">C- (1.7)</option>
+                <option value="1.3">D+ (1.3)</option>
+                <option value="1.0">D (1.0)</option>
+                <option value="0.0">F (0.0)</option>
+              </select>
+              <input type="number" step="0.5" min="0.5" max="12" value="3" aria-label="Credits" class="us-credits col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2.5 py-2 text-sm font-mono" />
+              <select aria-label="Course type" class="us-weight col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-xs font-medium">
+                <option value="0">Regular</option>
+                <option value="0.5" selected>Honors (+0.5)</option>
+                <option value="1.0">AP/IB (+1.0)</option>
+              </select>
+              <button type="button" class="us-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+            </div>
+            <div class="us-row grid grid-cols-12 gap-2 items-center">
+              <input type="text" value="Economics" aria-label="Course name" class="col-span-4 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+              <select aria-label="Letter grade" class="us-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-sm font-semibold">
+                <option value="4.0" selected>A (4.0)</option>
+                <option value="3.7">A- (3.7)</option>
+                <option value="3.3">B+ (3.3)</option>
+                <option value="3.0">B (3.0)</option>
+                <option value="2.7">B- (2.7)</option>
+                <option value="2.3">C+ (2.3)</option>
+                <option value="2.0">C (2.0)</option>
+                <option value="1.7">C- (1.7)</option>
+                <option value="1.3">D+ (1.3)</option>
+                <option value="1.0">D (1.0)</option>
+                <option value="0.0">F (0.0)</option>
+              </select>
+              <input type="number" step="0.5" min="0.5" max="12" value="3" aria-label="Credits" class="us-credits col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2.5 py-2 text-sm font-mono" />
+              <select aria-label="Course type" class="us-weight col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-xs font-medium">
+                <option value="0" selected>Regular</option>
+                <option value="0.5">Honors (+0.5)</option>
+                <option value="1.0">AP/IB (+1.0)</option>
+              </select>
+              <button type="button" class="us-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+            </div>
+          </div>
+
+          <!-- Optional Prior Cumulative GPA -->
+          <div class="pt-4 border-t border-neutral-100 dark:border-neutral-800">
+            <p class="text-xs font-mono uppercase text-neutral-500 mb-2">Optional: Combine with Prior Cumulative GPA</p>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="us-prev-gpa" class="block text-xs text-neutral-500 mb-1">Prior Cumulative GPA</label>
+                <input id="us-prev-gpa" type="number" step="0.01" min="0" max="5" placeholder="e.g., 3.45" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+              </div>
+              <div>
+                <label for="us-prev-credits" class="block text-xs text-neutral-500 mb-1">Prior Completed Credits</label>
+                <input id="us-prev-credits" type="number" step="1" min="0" max="300" placeholder="e.g., 45" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raise My GPA / Target GPA Planner -->
+        <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm space-y-4">
+          <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">Raise My GPA Planner (Target GPA Calculator)</h2>
+          <div class="grid sm:grid-cols-4 gap-3">
+            <div>
+              <label for="rg-cur" class="block text-xs font-mono text-neutral-500 mb-1">Current GPA</label>
+              <input id="rg-cur" type="number" step="0.01" min="0" max="4" value="3.20" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3 py-2.5 text-base font-bold tabular-nums" />
+            </div>
+            <div>
+              <label for="rg-done" class="block text-xs font-mono text-neutral-500 mb-1">Credits Done</label>
+              <input id="rg-done" type="number" step="1" min="1" max="250" value="45" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3 py-2.5 text-base font-bold tabular-nums" />
+            </div>
+            <div>
+              <label for="rg-target" class="block text-xs font-mono text-neutral-500 mb-1">Target GPA</label>
+              <input id="rg-target" type="number" step="0.01" min="0" max="4" value="3.40" class="w-full bg-indigo-50/40 dark:bg-indigo-950/20 border-2 border-indigo-400 dark:border-indigo-600 rounded-xl px-3 py-2.5 text-base font-bold tabular-nums" />
+            </div>
+            <div>
+              <label for="rg-next" class="block text-xs font-mono text-neutral-500 mb-1">Next Credits</label>
+              <input id="rg-next" type="number" step="1" min="1" max="60" value="15" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3 py-2.5 text-base font-bold tabular-nums" />
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-medium text-neutral-700 dark:text-neutral-300">Minimum GPA Needed Next Term:</span>
+            <span id="rg-needed" class="text-2xl font-bold tabular-nums text-indigo-700 dark:text-indigo-300">4.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live GPA Summary -->
+      <div class="lg:col-span-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm text-center space-y-4 sticky top-20">
+        <p class="text-xs font-mono uppercase tracking-wider text-neutral-500">Unweighted GPA (4.0 Scale)</p>
+        <p id="us-unw-gpa" class="text-5xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">3.77</p>
+        <div id="us-standing" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">
+          Magna Cum Laude / Dean's List
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-4 border-t border-neutral-100 dark:border-neutral-800 text-left">
+          <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950">
+            <p class="text-[11px] font-mono text-neutral-500">Weighted (5.0)</p>
+            <p id="us-w-gpa" class="text-xl font-bold tabular-nums text-violet-600 dark:text-violet-400">4.12</p>
+          </div>
+          <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950">
+            <p class="text-[11px] font-mono text-neutral-500">New Cumulative</p>
+            <p id="us-cum-gpa" class="text-xl font-bold tabular-nums text-neutral-900 dark:text-white">3.77</p>
+          </div>
+        </div>
+        <div class="text-xs font-mono text-neutral-500 flex justify-between px-1">
+          <span>Credits: <strong id="us-tot-cred">13</strong></span>
+          <span>Quality Pts: <strong id="us-tot-pts">49.0</strong></span>
+        </div>
+        <a href="/final-grade-calculator/" class="block w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+          Open Final Grade Calculator &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- US 4.0 & 5.0 Grade Scale Table -->
+    <div class="mt-12 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-2xl font-semibold tracking-tight mb-5">US 4.0 Unweighted &amp; 5.0 Weighted GPA Scale Chart</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200 dark:border-neutral-800 text-left font-mono text-xs uppercase text-neutral-400">
+              <th class="py-2.5 pr-4">Letter Grade</th>
+              <th class="py-2.5 pr-4">Percentage</th>
+              <th class="py-2.5 pr-4">Unweighted (4.0)</th>
+              <th class="py-2.5 pr-4">Honors (+0.5)</th>
+              <th class="py-2.5">AP / IB (+1.0)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {usScale.map((row) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0">
+                <td class="py-2 pr-4 font-mono font-bold">{row.letter}</td>
+                <td class="py-2 pr-4 text-neutral-500">{row.pct}</td>
+                <td class="py-2 pr-4 font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums">{row.unw}</td>
+                <td class="py-2 pr-4 tabular-nums">{row.hon}</td>
+                <td class="py-2 font-semibold text-violet-600 dark:text-violet-400 tabular-nums">{row.ap}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Top US Universities -->
+    <div class="mt-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-xl font-semibold tracking-tight mb-4">Popular US University GPA Calculators</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {usUniversities.map((u) => (
+          <a href={u.href} class="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            {u.name} GPA &rarr;
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="mt-12 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-semibold tracking-tight text-center mb-6">US GPA Calculator FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const coursesWrap = document.getElementById('us-courses')!;
+  const unwEl = document.getElementById('us-unw-gpa')!;
+  const wEl = document.getElementById('us-w-gpa')!;
+  const cumEl = document.getElementById('us-cum-gpa')!;
+  const standingEl = document.getElementById('us-standing')!;
+  const credEl = document.getElementById('us-tot-cred')!;
+  const ptsEl = document.getElementById('us-tot-pts')!;
+  const prevGpaEl = document.getElementById('us-prev-gpa') as HTMLInputElement;
+  const prevCredEl = document.getElementById('us-prev-credits') as HTMLInputElement;
+
+  function calcUS() {
+    let unwPts = 0;
+    let wPts = 0;
+    let totalCred = 0;
+    coursesWrap.querySelectorAll('.us-row').forEach((row) => {
+      const g = parseFloat((row.querySelector('.us-grade') as HTMLSelectElement).value || '0');
+      const c = parseFloat((row.querySelector('.us-credits') as HTMLInputElement).value || '0');
+      const bonus = g > 0 ? parseFloat((row.querySelector('.us-weight') as HTMLSelectElement).value || '0') : 0;
+      if (c > 0) {
+        unwPts += g * c;
+        wPts += (g + bonus) * c;
+        totalCred += c;
+      }
+    });
+
+    const unw = totalCred > 0 ? unwPts / totalCred : 0;
+    const weighted = totalCred > 0 ? wPts / totalCred : 0;
+    unwEl.textContent = unw.toFixed(2);
+    wEl.textContent = weighted.toFixed(2);
+    credEl.textContent = String(totalCred);
+    ptsEl.textContent = unwPts.toFixed(1);
+
+    const pGpa = parseFloat(prevGpaEl.value || '');
+    const pCred = parseFloat(prevCredEl.value || '');
+    let cum = unw;
+    if (!isNaN(pGpa) && !isNaN(pCred) && pCred > 0) {
+      cum = (unwPts + pGpa * pCred) / (totalCred + pCred);
+    }
+    cumEl.textContent = cum.toFixed(2);
+
+    if (unw >= 3.9) standingEl.textContent = 'Summa Cum Laude';
+    else if (unw >= 3.7) standingEl.textContent = "Magna Cum Laude / Dean's List";
+    else if (unw >= 3.5) standingEl.textContent = "Cum Laude / Dean's List";
+    else if (unw >= 3.0) standingEl.textContent = 'Good Academic Standing';
+    else if (unw >= 2.0) standingEl.textContent = 'Satisfactory Standing';
+    else standingEl.textContent = 'Academic Probation Watch';
+  }
+
+  document.getElementById('us-add-course')?.addEventListener('click', () => {
+    const idx = coursesWrap.querySelectorAll('.us-row').length + 1;
+    const div = document.createElement('div');
+    div.className = 'us-row grid grid-cols-12 gap-2 items-center';
+    div.innerHTML = `
+      <input type="text" value="Course ${idx}" class="col-span-4 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+      <select class="us-grade col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-sm font-semibold">
+        <option value="4.0">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option><option value="3.0" selected>B (3.0)</option><option value="2.7">B- (2.7)</option><option value="2.3">C+ (2.3)</option><option value="2.0">C (2.0)</option><option value="1.7">C- (1.7)</option><option value="1.3">D+ (1.3)</option><option value="1.0">D (1.0)</option><option value="0.0">F (0.0)</option>
+      </select>
+      <input type="number" step="0.5" min="0.5" max="12" value="3" class="us-credits col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2.5 py-2 text-sm font-mono" />
+      <select class="us-weight col-span-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2 text-xs font-medium">
+        <option value="0" selected>Regular</option><option value="0.5">Honors (+0.5)</option><option value="1.0">AP/IB (+1.0)</option>
+      </select>
+      <button type="button" class="us-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+    `;
+    coursesWrap.appendChild(div);
+    calcUS();
+  });
+
+  coursesWrap.addEventListener('input', calcUS);
+  coursesWrap.addEventListener('change', calcUS);
+  coursesWrap.addEventListener('click', (e) => {
+    const del = (e.target as HTMLElement).closest('.us-del');
+    if (del && coursesWrap.querySelectorAll('.us-row').length > 1) {
+      del.closest('.us-row')?.remove();
+      calcUS();
+    }
+  });
+  [prevGpaEl, prevCredEl].forEach((el) => el.addEventListener('input', calcUS));
+  calcUS();
+
+  // Raise GPA planner
+  const rgCur = document.getElementById('rg-cur') as HTMLInputElement;
+  const rgDone = document.getElementById('rg-done') as HTMLInputElement;
+  const rgTarget = document.getElementById('rg-target') as HTMLInputElement;
+  const rgNext = document.getElementById('rg-next') as HTMLInputElement;
+  const rgNeeded = document.getElementById('rg-needed')!;
+
+  function calcRaise() {
+    const cur = parseFloat(rgCur.value || '0');
+    const done = parseFloat(rgDone.value || '0');
+    const tar = parseFloat(rgTarget.value || '0');
+    const nxt = parseFloat(rgNext.value || '1');
+    const req = (tar * (done + nxt) - cur * done) / nxt;
+    if (req > 4.0) rgNeeded.textContent = `${req.toFixed(2)} (Needs >1 Term)`;
+    else if (req <= 0) rgNeeded.textContent = 'Already Above Target';
+    else rgNeeded.textContent = `${req.toFixed(2)} / 4.00`;
+  }
+  [rgCur, rgDone, rgTarget, rgNext].forEach((el) => el.addEventListener('input', calcRaise));
+  calcRaise();
+</script>

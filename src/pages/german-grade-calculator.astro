@@ -1,0 +1,289 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'German Grade Calculator (Modified Bavarian Formula) — Free Online Converter';
+const description = 'Convert your CGPA, percentage, US 4.0 GPA, or UK honours grade to the German 1.0–5.0 grading scale using the official Modified Bavarian Formula used by uni-assist, TUM, RWTH Aachen, and TU Berlin.';
+
+const referenceRows = [
+  { cgpa10: '10.0', pct: '100%', us4: '4.00', german: '1.00', label: 'Sehr Gut (Very Good)' },
+  { cgpa10: '9.5', pct: '95%', us4: '3.80', german: '1.25', label: 'Sehr Gut (Very Good)' },
+  { cgpa10: '9.0', pct: '90%', us4: '3.60', german: '1.50', label: 'Sehr Gut (Very Good)' },
+  { cgpa10: '8.5', pct: '85%', us4: '3.40', german: '1.75', label: 'Gut (Good)' },
+  { cgpa10: '8.0', pct: '80%', us4: '3.20', german: '2.00', label: 'Gut (Good)' },
+  { cgpa10: '7.5', pct: '75%', us4: '3.00', german: '2.25', label: 'Gut (Good)' },
+  { cgpa10: '7.0', pct: '70%', us4: '2.80', german: '2.50', label: 'Gut (Good)' },
+  { cgpa10: '6.5', pct: '65%', us4: '2.60', german: '2.75', label: 'Befriedigend (Satisfactory)' },
+  { cgpa10: '6.0', pct: '60%', us4: '2.40', german: '3.00', label: 'Befriedigend (Satisfactory)' },
+  { cgpa10: '5.0', pct: '50%', us4: '2.00', german: '3.50', label: 'Befriedigend (Satisfactory)' },
+  { cgpa10: '4.0', pct: '40%', us4: '1.60', german: '4.00', label: 'Ausreichend (Sufficient)' },
+];
+
+const germanUniversities = [
+  { name: 'TU Munich (TUM)', href: '/university/tum-gpa-calculator/' },
+  { name: 'RWTH Aachen', href: '/university/rwth-aachen-gpa-calculator/' },
+  { name: 'LMU Munich', href: '/university/lmu-munich-gpa-calculator/' },
+  { name: 'TU Berlin', href: '/university/tu-berlin-gpa-calculator/' },
+  { name: 'KIT Karlsruhe', href: '/university/kit-karlsruhe-gpa-calculator/' },
+  { name: 'Heidelberg University', href: '/university/heidelberg-gpa-calculator/' },
+  { name: 'FAU Erlangen', href: '/university/fau-erlangen-gpa-calculator/' },
+];
+
+const faqs = [
+  {
+    question: 'What is the Modified Bavarian Formula used by German universities?',
+    answer: 'The Modified Bavarian Formula (Modifizierte Bayerische Formel) is the official standard used by German universities and uni-assist to convert foreign grades into the German 1.0–5.0 scale: German Grade = 1 + 3 × ((N_max − N_d) ÷ (N_max − N_min)), where N_max is the maximum possible score, N_min is the minimum passing score, and N_d is your grade.'
+  },
+  {
+    question: 'What German grade is required for MS admission in Germany (TUM, RWTH, TU Berlin)?',
+    answer: 'Most English-taught Master\'s programs at German public universities require a German grade of 2.5 or better (Gut). Competitive programs at TUM, RWTH Aachen, or KIT often prefer 2.0 or better (roughly 8.0+ CGPA on a 10-point scale or 3.3+ on a US 4.0 scale).'
+  },
+  {
+    question: 'What is 8.0 CGPA in the German grading system?',
+    answer: 'On a 10-point scale with a minimum passing grade of 4.0, an 8.0 CGPA converts to 1 + 3 × ((10 − 8) ÷ (10 − 4)) = 2.00 (Gut). If your university\'s minimum passing CGPA is 5.0, an 8.0 CGPA converts to 2.20.'
+  },
+  {
+    question: 'What is a 3.5 US GPA in the German grading system?',
+    answer: 'Using a 4.0 maximum and 2.0 minimum passing GPA, a 3.5 US GPA equals 1 + 3 × ((4.0 − 3.5) ÷ (4.0 − 2.0)) = 1.75 (Gut / very competitive for German Master\'s admission).'
+  },
+  {
+    question: 'Should I enter 4.0 or 5.0 as the minimum passing grade for Indian CGPA?',
+    answer: 'Check your university transcript or degree certificate. Many Indian universities (CBSE/UGC/VTU/MAKAUT) set minimum passing grade point at 4.0 (40%), while several IITs, NITs, and postgraduate degrees require 5.0 (50%) or 6.0 (60%) to graduate. uni-assist uses the exact minimum passing grade stated on your official transcript.'
+  },
+  {
+    question: 'Is a lower number better in the German grading system?',
+    answer: 'Yes. Germany uses an inverted scale where 1.0 is the highest possible grade (Sehr Gut / Very Good), 4.0 is the lowest passing grade (Ausreichend / Sufficient), and 5.0 is a failing grade (Nicht Ausreichend).'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/german-grade-calculator/"
+  keywords="german grade calculator, modified bavarian formula calculator, cgpa to german grade, percentage to german grade, us gpa to german grade, uni-assist grade converter, tum grade calculator, rwth aachen grade calculator"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'German Grade Calculator', url: '/german-grade-calculator/' }
+  ]}
+  webApp={{
+    name: 'German Grade Calculator (Modified Bavarian Formula)',
+    description: description
+  }}
+>
+  <section class="container-page pt-10 pb-14">
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs text-neutral-500">
+      <a href="/" class="hover:text-indigo-600">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-neutral-800 dark:text-neutral-200 font-medium">German Grade Calculator</span>
+    </nav>
+
+    <div class="max-w-3xl mb-10">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40 mb-4">
+        Official uni-assist &amp; DAAD Standard • 1.0 to 5.0 Scale
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4">
+        German Grade Calculator <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">(Bavarian Formula)</span>
+      </h1>
+      <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Convert your <strong>CGPA, Percentage, US 4.0 GPA, UK Honours, or Canadian GPA</strong> into the official German 1.0–5.0 university grade using the Modified Bavarian Formula accepted by uni-assist, TUM, RWTH Aachen, LMU Munich, and TU Berlin.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Calculator Card -->
+      <div class="lg:col-span-7 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm space-y-6">
+        <div>
+          <label for="de-preset" class="block text-xs font-mono uppercase text-neutral-500 mb-2">Quick Grading Scale Preset</label>
+          <select id="de-preset" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-sm font-medium cursor-pointer">
+            <option value="10,4,8.5">India / 10-Point CGPA (Max: 10.0, Min Pass: 4.0)</option>
+            <option value="10,5,8.5">India IIT / NIT / PG 10-Point (Max: 10.0, Min Pass: 5.0)</option>
+            <option value="100,40,82">Percentage Marks (Max: 100%, Min Pass: 40%)</option>
+            <option value="100,50,82">Percentage Marks (Max: 100%, Min Pass: 50%)</option>
+            <option value="4,2,3.5">US / International 4.0 GPA (Max: 4.0, Min Pass: 2.0)</option>
+            <option value="4,1,3.5">US Undergraduate 4.0 GPA (Max: 4.0, Min Pass: 1.0)</option>
+            <option value="100,40,72">UK Honours Percentage (Max: 100%, Min Pass: 40%)</option>
+            <option value="7,4,6.0">Australian 7.0 GPA (Max: 7.0, Min Pass: 4.0)</option>
+            <option value="4.33,2,3.7">Canadian 4.33 GPA (Max: 4.33, Min Pass: 2.0)</option>
+          </select>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label for="de-max" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Max Grade (N_max)</label>
+            <input id="de-max" type="number" step="0.01" value="10" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-lg font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="de-min" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Min Pass (N_min)</label>
+            <input id="de-min" type="number" step="0.01" value="4" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-lg font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="de-score" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Your Grade (N_d)</label>
+            <input id="de-score" type="number" step="0.01" value="8.5" class="w-full bg-indigo-50/40 dark:bg-indigo-950/20 border-2 border-indigo-400 dark:border-indigo-600 rounded-xl px-4 py-3 text-lg font-bold tabular-nums" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-[11px] font-mono uppercase text-neutral-500 mb-1">Modified Bavarian Formula Applied</p>
+          <p id="de-formula-live" class="font-mono text-sm text-neutral-800 dark:text-neutral-200">
+            1 + 3 × ((10 − 8.5) ÷ (10 − 4)) = 1.75
+          </p>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="lg:col-span-5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm text-center space-y-4">
+        <p class="text-xs font-mono uppercase tracking-wider text-neutral-500">Your German Grade</p>
+        <p id="de-result" class="text-6xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">1.75</p>
+        <div id="de-badge" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">
+          Gut (Good — Strong MS Eligibility)
+        </div>
+        <div class="pt-4 border-t border-neutral-100 dark:border-neutral-800 grid grid-cols-2 gap-3 text-left">
+          <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950">
+            <p class="text-[11px] font-mono text-neutral-500">Rounded (1 dec.)</p>
+            <p id="de-rounded" class="text-lg font-bold tabular-nums text-neutral-900 dark:text-white">1.7</p>
+          </div>
+          <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950">
+            <p class="text-[11px] font-mono text-neutral-500">2.5 Cutoff Status</p>
+            <p id="de-cutoff" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1">Meets ≤ 2.5</p>
+          </div>
+        </div>
+        <p class="text-xs text-neutral-500 leading-relaxed">
+          Note: German admissions offices typically truncate after the first decimal place (e.g., 1.75 → 1.7) without rounding up.
+        </p>
+      </div>
+    </div>
+
+    <!-- Reference Chart -->
+    <div class="mt-12 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-2xl font-semibold tracking-tight mb-2">CGPA, Percentage &amp; US 4.0 GPA to German Grade Chart</h2>
+      <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-6">
+        Calculated using the official Modified Bavarian Formula (Min Pass: 4.0 / 40% / 1.6 GPA).
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200 dark:border-neutral-800 text-left font-mono text-xs uppercase text-neutral-400">
+              <th class="py-2.5 pr-4">10-Pt CGPA</th>
+              <th class="py-2.5 pr-4">Percentage</th>
+              <th class="py-2.5 pr-4">US 4.0 GPA</th>
+              <th class="py-2.5 pr-4">German Grade</th>
+              <th class="py-2.5">German Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            {referenceRows.map((row) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0">
+                <td class="py-2.5 pr-4 font-mono font-semibold">{row.cgpa10}</td>
+                <td class="py-2.5 pr-4 tabular-nums">{row.pct}</td>
+                <td class="py-2.5 pr-4 tabular-nums">{row.us4}</td>
+                <td class="py-2.5 pr-4 font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">{row.german}</td>
+                <td class="py-2.5 text-neutral-600 dark:text-neutral-400">{row.label}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- German Universities Internal Links -->
+    <div class="mt-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-xl font-semibold tracking-tight mb-4">Top German University Grade Calculators</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
+        {germanUniversities.map((u) => (
+          <a href={u.href} class="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            {u.name} &rarr;
+          </a>
+        ))}
+        <a href="/universal-gpa-converter/" class="p-3.5 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/30 text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+          Universal GPA Converter &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="mt-12 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-semibold tracking-tight text-center mb-6">German Grade Conversion FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const presetEl = document.getElementById('de-preset') as HTMLSelectElement;
+  const maxEl = document.getElementById('de-max') as HTMLInputElement;
+  const minEl = document.getElementById('de-min') as HTMLInputElement;
+  const scoreEl = document.getElementById('de-score') as HTMLInputElement;
+  const resultEl = document.getElementById('de-result')!;
+  const roundedEl = document.getElementById('de-rounded')!;
+  const badgeEl = document.getElementById('de-badge')!;
+  const cutoffEl = document.getElementById('de-cutoff')!;
+  const formulaEl = document.getElementById('de-formula-live')!;
+
+  function calcGerman() {
+    const nMax = parseFloat(maxEl.value);
+    const nMin = parseFloat(minEl.value);
+    const nD = parseFloat(scoreEl.value);
+
+    if (isNaN(nMax) || isNaN(nMin) || isNaN(nD) || nMax <= nMin) {
+      resultEl.textContent = '—';
+      roundedEl.textContent = '—';
+      formulaEl.textContent = 'Ensure Max Grade is greater than Min Pass Grade.';
+      return;
+    }
+
+    if (nD < nMin) {
+      resultEl.textContent = '5.00';
+      roundedEl.textContent = '5.0';
+      badgeEl.textContent = 'Nicht Ausreichend (Fail — Below Min Pass)';
+      cutoffEl.textContent = 'Below Pass';
+      formulaEl.textContent = `Score (${nD}) is below Minimum Passing Grade (${nMin}) → 5.0 (Fail)`;
+      return;
+    }
+
+    const clamped = Math.min(nD, nMax);
+    const raw = 1 + 3 * ((nMax - clamped) / (nMax - nMin));
+    const truncated = Math.floor(raw * 10) / 10;
+
+    resultEl.textContent = raw.toFixed(2);
+    roundedEl.textContent = truncated.toFixed(1);
+    formulaEl.textContent = `1 + 3 × ((${nMax} − ${clamped}) ÷ (${nMax} − ${nMin})) = ${raw.toFixed(2)}`;
+
+    if (raw <= 1.5) {
+      badgeEl.textContent = 'Sehr Gut (Very Good — Top Tier)';
+    } else if (raw <= 2.5) {
+      badgeEl.textContent = 'Gut (Good — Strong MS Eligibility)';
+    } else if (raw <= 3.5) {
+      badgeEl.textContent = 'Befriedigend (Satisfactory)';
+    } else if (raw <= 4.0) {
+      badgeEl.textContent = 'Ausreichend (Sufficient Pass)';
+    } else {
+      badgeEl.textContent = 'Nicht Ausreichend (Fail)';
+    }
+
+    cutoffEl.textContent = raw <= 2.5 ? 'Meets ≤ 2.5 Cutoff' : 'Above 2.5 Cutoff';
+  }
+
+  presetEl?.addEventListener('change', () => {
+    const [mx, mn, sc] = presetEl.value.split(',');
+    maxEl.value = mx;
+    minEl.value = mn;
+    scoreEl.value = sc;
+    calcGerman();
+  });
+
+  [maxEl, minEl, scoreEl].forEach((el) => el?.addEventListener('input', calcGerman));
+  calcGerman();
+</script>

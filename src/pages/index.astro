@@ -2,10 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import { conversionRules } from '../data/grading-systems.js';
 
-const title = 'CGPA Helper — Free CGPA, SGPA & CGPA to Percentage Calculator';
-const description = 'Calculate CGPA, SGPA, and convert CGPA or SGPA to percentage instantly using official formulas for CBSE, VTU, MAKAUT, Mumbai University, SPPU, AKTU, GTU, JNTUH, Anna University, RGPV, and 120+ global universities.';
+const title = 'CGPA Helper — Free GPA, CGPA, SGPA, Final Grade & Percentage Calculators';
+const description = 'Free GPA, CGPA, SGPA, Final Grade, German Bavarian Formula, UK Degree Classification, Australian WAM, and Canadian OMSAS calculators for 165+ global universities across the US, UK, Canada, Australia, Germany, and India.';
 
 const coreTools = [
+  { title: '4.0 & 5.0 GPA Calculator', desc: 'US College & High School unweighted/weighted GPA + Raise My GPA planner.', href: '/gpa-calculator/', badge: 'US / Global' },
+  { title: 'Final Grade Calculator', desc: 'Find the exact score needed on your final exam + weighted class grade.', href: '/final-grade-calculator/', badge: 'US / CA' },
+  { title: 'German Grade Calculator', desc: 'Convert CGPA, % or US GPA to German 1.0–5.0 via Modified Bavarian Formula.', href: '/german-grade-calculator/', badge: 'Germany' },
+  { title: 'UK Degree Calculator', desc: 'Calculate First (1st), 2:1, 2:2 Honours classification + US 4.0 equivalent.', href: '/uk-grade-calculator/', badge: 'UK' },
+  { title: 'Australian WAM & GPA', desc: 'Compute Weighted Average Mark (WAM), 7-point GPA (HD/D/CR/PS) & US 4.0.', href: '/australia-wam-gpa-calculator/', badge: 'Australia' },
+  { title: 'Canadian GPA (OMSAS)', desc: 'Convert between OMSAS 4.0, 4.33, York 9.0, McMaster 12.0 & percentages.', href: '/canadian-gpa-calculator/', badge: 'Canada' },
   { title: 'CGPA Calculator', desc: 'Calculate cumulative CGPA from semester GPAs & credits with PDF export.', href: '/cgpa-calculator/', badge: 'Popular' },
   { title: 'CGPA to Percentage', desc: 'Convert 10-point & 4.0 CGPA to percentage with official university formulas.', href: '/cgpa-to-percentage/', badge: 'Most Used' },
   { title: 'SGPA Calculator', desc: 'Calculate single-semester SGPA from subject credits and letter grades.', href: '/sgpa-calculator/', badge: 'Core' },
@@ -40,9 +46,13 @@ const featuredUniversities = [
   { abbr: 'Manipal', formula: 'CGPA × 10', href: '/university/manipal-cgpa-calculator/' },
   { abbr: 'KIIT', formula: '(CGPA − 0.5) × 10', href: '/university/kiit-cgpa-calculator/' },
   { abbr: 'Harvard', formula: '4.0 US Scale', href: '/university/harvard-gpa-calculator/' },
+  { abbr: 'UCLA', formula: '4.0 US Scale', href: '/university/ucla-gpa-calculator/' },
   { abbr: 'Oxford', formula: 'UK Honours', href: '/university/oxford-gpa-calculator/' },
+  { abbr: 'Manchester', formula: 'UK Honours', href: '/university/manchester-gpa-calculator/' },
   { abbr: 'U of T', formula: '4.0 Canada Scale', href: '/university/toronto-gpa-calculator/' },
-  { abbr: 'NUST', formula: '4.0 HEC Scale', href: '/university/nust-cgpa-calculator/' }
+  { abbr: 'YorkU', formula: '9.0 Canada Scale', href: '/university/york-gpa-calculator/' },
+  { abbr: 'UNSW', formula: 'WAM & 7.0 Scale', href: '/university/unsw-gpa-calculator/' },
+  { abbr: 'RWTH Aachen', formula: 'German 1.0–5.0', href: '/university/rwth-aachen-gpa-calculator/' }
 ];
 
 const quickChart = [6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0].map((val) => ({
@@ -64,7 +74,7 @@ const faqs = [
   },
   {
     question: 'Which universities are supported?',
-    answer: 'We support over 120 universities across India, the United States, the United Kingdom, Canada, Australia, Bangladesh, Pakistan, Singapore, Malaysia, Germany, New Zealand, and Nepal — plus CBSE, ICSE, IGCSE, and Indian State Boards.'
+    answer: 'We support over 165 universities across the United States, United Kingdom, Canada, Australia, Germany, India, Singapore, New Zealand, Bangladesh, Pakistan, Malaysia, and Nepal — plus CBSE, ICSE, IGCSE, and Indian State Boards.'
   }
 ];
 ---
@@ -86,7 +96,7 @@ const faqs = [
     <div class="grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-6 space-y-5">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40">
-          120+ Official University &amp; Board Grading Scales
+          165+ Official Global University &amp; Board Grading Scales
         </span>
         <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.12] text-neutral-900 dark:text-white">
           Free <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">CGPA, SGPA &amp; Percentage</span> Calculators
@@ -149,7 +159,7 @@ const faqs = [
       <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">All Academic Calculators</h2>
       <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Choose a dedicated tool for CGPA, SGPA, board exams, or international GPA conversion.</p>
     </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {coreTools.map((tool) => (
         <a href={tool.href} class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:shadow-md flex flex-col">
           <span class="self-start text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-3">
@@ -174,7 +184,7 @@ const faqs = [
         <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Pre-configured with each university's exact official CGPA &amp; SGPA to percentage formula.</p>
       </div>
       <a href="/universities/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
-        Browse all 120+ universities &rarr;
+        Browse all 165+ universities &rarr;
       </a>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">

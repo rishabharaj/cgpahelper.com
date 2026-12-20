@@ -1,0 +1,282 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Australian WAM & 7-Point GPA Calculator (UNSW, UQ, Monash, UniMelb, USyd)';
+const description = 'Calculate your Australian Weighted Average Mark (WAM), 7-point GPA (HD=7, D=6, CR=5, PS=4), and US 4.0 GPA equivalent instantly for UNSW, UQ, Monash, University of Melbourne, Sydney, and ANU.';
+
+const ausBands = [
+  { grade: 'HD — High Distinction', mark: '85 – 100%', gpa7: '7.0', us4: '4.0', note: 'First-Class Honours standard' },
+  { grade: 'D — Distinction', mark: '75 – 84%', gpa7: '6.0', us4: '3.7', note: 'Strong postgraduate / Honours standing' },
+  { grade: 'CR — Credit', mark: '65 – 74%', gpa7: '5.0', us4: '3.0', note: 'Solid academic standing' },
+  { grade: 'PS — Pass', mark: '50 – 64%', gpa7: '4.0', us4: '2.0', note: 'Minimum passing mark in Australia' },
+  { grade: 'FL — Fail', mark: '0 – 49%', gpa7: '0.0', us4: '0.0', note: 'Below passing threshold' },
+];
+
+const ausUniversities = [
+  { name: 'UNSW Sydney', href: '/university/unsw-gpa-calculator/' },
+  { name: 'UQ Queensland', href: '/university/uq-gpa-calculator/' },
+  { name: 'Monash University', href: '/university/monash-gpa-calculator/' },
+  { name: 'Univ. of Melbourne', href: '/university/melbourne-gpa-calculator/' },
+  { name: 'Univ. of Sydney', href: '/university/sydney-gpa-calculator/' },
+  { name: 'ANU Canberra', href: '/university/anu-gpa-calculator/' },
+  { name: 'UTS Sydney', href: '/university/uts-gpa-calculator/' },
+  { name: 'RMIT Melbourne', href: '/university/rmit-gpa-calculator/' },
+  { name: 'UWA Perth', href: '/university/uwa-gpa-calculator/' },
+];
+
+const faqs = [
+  {
+    question: 'How is WAM (Weighted Average Mark) calculated at Australian universities?',
+    answer: 'WAM is the credit-weighted average of your percentage marks across all completed units: WAM = Σ(Unit Mark × Credit Points) ÷ Σ(Credit Points). Some faculties (such as UNSW Engineering) apply higher weightings to Level 2, 3, and 4 courses.'
+  },
+  {
+    question: 'How does the Australian 7-point GPA scale work?',
+    answer: 'Most Australian universities (UQ, UNSW, ANU, UWA, Griffith) award 7 points for a High Distinction (85–100%), 6 for Distinction (75–84%), 5 for Credit (65–74%), 4 for Pass (50–64%), and 0 for Fail (0–49%). Note that RMIT and Monash use 80%+ for HD.'
+  },
+  {
+    question: 'What is a good WAM in Australia?',
+    answer: 'A WAM of 75+ (Distinction average) is considered very strong for competitive graduate programs and scholarships, while 80–85+ (High Distinction) typically qualifies for First-Class Honours and Dean\'s Honours Lists.'
+  },
+  {
+    question: 'How do I convert an Australian 7.0 GPA or WAM to a US 4.0 GPA?',
+    answer: 'Roughly, a 6.5–7.0 Australian GPA (80–85+ WAM) converts to 3.8–4.0 US GPA, a 6.0 GPA (75 WAM) converts to ~3.6–3.7, and a 5.0 GPA (65 WAM) converts to ~3.0–3.2. Our calculator computes all three simultaneously.'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/australia-wam-gpa-calculator/"
+  keywords="wam calculator, australian gpa calculator, 7 point gpa calculator, wam to gpa calculator, unsw wam calculator, uq gpa calculator, monash wam calculator, unimelb wam calculator"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Australian WAM & GPA Calculator', url: '/australia-wam-gpa-calculator/' }
+  ]}
+  webApp={{
+    name: 'Australian WAM & 7-Point GPA Calculator',
+    description: description
+  }}
+>
+  <section class="container-page pt-10 pb-14">
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs text-neutral-500">
+      <a href="/" class="hover:text-indigo-600">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-neutral-800 dark:text-neutral-200 font-medium">Australian WAM &amp; 7-Point GPA Calculator</span>
+    </nav>
+
+    <div class="max-w-3xl mb-10">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40 mb-4">
+        Australia Go8 &amp; ATN • WAM (0–100) + 7.0 GPA + US 4.0
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4">
+        Australian <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">WAM &amp; 7-Point GPA</span> Calculator
+      </h1>
+      <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Calculate your Australian <strong>Weighted Average Mark (WAM)</strong>, <strong>7-Point GPA (HD/D/CR/PS)</strong>, and <strong>US 4.0 GPA equivalent</strong> simultaneously across UNSW, UQ, Monash, UniMelb, USyd, ANU, UTS, and RMIT.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-100 dark:border-neutral-800">
+          <div class="flex items-center gap-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">Subjects / Units</h2>
+            <select id="au-band-mode" class="bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2.5 py-1 text-xs font-medium">
+              <option value="85" selected>Standard HD ≥ 85% (UNSW/UQ/USyd)</option>
+              <option value="80">HD ≥ 80% (UniMelb/Monash/RMIT)</option>
+            </select>
+          </div>
+          <button id="au-add" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">+ Add Unit</button>
+        </div>
+
+        <div id="au-rows" class="space-y-3">
+          <div class="au-row grid grid-cols-12 gap-2 items-center">
+            <input type="text" value="COMP1511 / Unit 1" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+            <input type="number" min="1" max="48" value="6" placeholder="UOC / CP" class="au-cp col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+            <input type="number" min="0" max="100" value="86" placeholder="Mark %" class="au-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+            <button type="button" class="au-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+          </div>
+          <div class="au-row grid grid-cols-12 gap-2 items-center">
+            <input type="text" value="MATH1131 / Unit 2" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+            <input type="number" min="1" max="48" value="6" class="au-cp col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+            <input type="number" min="0" max="100" value="78" class="au-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+            <button type="button" class="au-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+          </div>
+          <div class="au-row grid grid-cols-12 gap-2 items-center">
+            <input type="text" value="ECON1101 / Unit 3" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+            <input type="number" min="1" max="48" value="6" class="au-cp col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+            <input type="number" min="0" max="100" value="72" class="au-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+            <button type="button" class="au-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+          </div>
+          <div class="au-row grid grid-cols-12 gap-2 items-center">
+            <input type="text" value="PHYS1121 / Unit 4" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+            <input type="number" min="1" max="48" value="6" class="au-cp col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+            <input type="number" min="0" max="100" value="81" class="au-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+            <button type="button" class="au-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+          </div>
+        </div>
+        <p class="text-[11px] font-mono text-neutral-400">Columns: Unit Name | Credit Points / UOC (e.g., 6, 12.5) | Final Mark (%)</p>
+      </div>
+
+      <!-- Result Card -->
+      <div class="lg:col-span-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm text-center space-y-4 sticky top-20">
+        <p class="text-xs font-mono uppercase tracking-wider text-neutral-500">Weighted Average Mark (WAM)</p>
+        <p id="au-wam" class="text-5xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">79.25</p>
+        <div id="au-band" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">
+          Distinction Average (D)
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-4 border-t border-neutral-100 dark:border-neutral-800 text-left">
+          <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950">
+            <p class="text-[11px] font-mono text-neutral-500">7-Point GPA</p>
+            <p id="au-gpa7" class="text-2xl font-bold tabular-nums text-violet-600 dark:text-violet-400">6.00</p>
+          </div>
+          <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950">
+            <p class="text-[11px] font-mono text-neutral-500">Est. US 4.0</p>
+            <p id="au-us4" class="text-2xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">3.68</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scale Table -->
+    <div class="mt-12 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-2xl font-semibold tracking-tight mb-5">Australian WAM to 7-Point GPA &amp; US 4.0 Scale</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200 dark:border-neutral-800 text-left font-mono text-xs uppercase text-neutral-400">
+              <th class="py-2.5 pr-4">Grade</th>
+              <th class="py-2.5 pr-4">WAM / Mark Range</th>
+              <th class="py-2.5 pr-4">7-Point GPA</th>
+              <th class="py-2.5 pr-4">US 4.0 Equivalent</th>
+              <th class="py-2.5">Standing</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ausBands.map((b) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0">
+                <td class="py-2.5 pr-4 font-semibold">{b.grade}</td>
+                <td class="py-2.5 pr-4 font-mono">{b.mark}</td>
+                <td class="py-2.5 pr-4 font-bold text-indigo-600 dark:text-indigo-400">{b.gpa7}</td>
+                <td class="py-2.5 pr-4 font-mono">{b.us4}</td>
+                <td class="py-2.5 text-neutral-500">{b.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Australian Universities -->
+    <div class="mt-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-xl font-semibold tracking-tight mb-4">Australian University WAM &amp; GPA Calculators</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {ausUniversities.map((u) => (
+          <a href={u.href} class="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            {u.name} &rarr;
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="mt-12 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-semibold tracking-tight text-center mb-6">Australian WAM &amp; GPA FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const rowsEl = document.getElementById('au-rows')!;
+  const modeEl = document.getElementById('au-band-mode') as HTMLSelectElement;
+  const wamEl = document.getElementById('au-wam')!;
+  const bandEl = document.getElementById('au-band')!;
+  const gpa7El = document.getElementById('au-gpa7')!;
+  const us4El = document.getElementById('au-us4')!;
+
+  function markToGpa7(m: number, hdCut: number): number {
+    if (hdCut === 80) {
+      if (m >= 80) return 7;
+      if (m >= 70) return 6;
+      if (m >= 60) return 5;
+      if (m >= 50) return 4;
+      return 0;
+    }
+    if (m >= 85) return 7;
+    if (m >= 75) return 6;
+    if (m >= 65) return 5;
+    if (m >= 50) return 4;
+    return 0;
+  }
+
+  function calcAU() {
+    const hdCut = parseInt(modeEl.value || '85', 10);
+    let markSum = 0;
+    let gpa7Sum = 0;
+    let cpSum = 0;
+
+    rowsEl.querySelectorAll('.au-row').forEach((r) => {
+      const cp = parseFloat((r.querySelector('.au-cp') as HTMLInputElement).value || '0');
+      const m = parseFloat((r.querySelector('.au-mark') as HTMLInputElement).value || '0');
+      if (cp > 0 && !isNaN(m)) {
+        markSum += cp * m;
+        gpa7Sum += cp * markToGpa7(m, hdCut);
+        cpSum += cp;
+      }
+    });
+
+    const wam = cpSum > 0 ? markSum / cpSum : 0;
+    const g7 = cpSum > 0 ? gpa7Sum / cpSum : 0;
+    const us4 = Math.min(4.0, Math.max(0, (g7 / 7) * 4.0 + (g7 >= 6 ? 0.25 : 0)));
+
+    wamEl.textContent = wam.toFixed(2);
+    gpa7El.textContent = g7.toFixed(2);
+    us4El.textContent = us4.toFixed(2);
+
+    if (wam >= hdCut) bandEl.textContent = 'High Distinction Average (HD)';
+    else if (wam >= hdCut - 10) bandEl.textContent = 'Distinction Average (D)';
+    else if (wam >= hdCut - 20) bandEl.textContent = 'Credit Average (CR)';
+    else if (wam >= 50) bandEl.textContent = 'Pass Average (PS)';
+    else bandEl.textContent = 'Below Pass Threshold';
+  }
+
+  document.getElementById('au-add')?.addEventListener('click', () => {
+    const idx = rowsEl.querySelectorAll('.au-row').length + 1;
+    const div = document.createElement('div');
+    div.className = 'au-row grid grid-cols-12 gap-2 items-center';
+    div.innerHTML = `
+      <input type="text" value="Unit ${idx}" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+      <input type="number" min="1" max="48" value="6" class="au-cp col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+      <input type="number" min="0" max="100" value="75" class="au-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+      <button type="button" class="au-del col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold">&times;</button>
+    `;
+    rowsEl.appendChild(div);
+    calcAU();
+  });
+
+  rowsEl.addEventListener('input', calcAU);
+  modeEl.addEventListener('change', calcAU);
+  rowsEl.addEventListener('click', (e) => {
+    const del = (e.target as HTMLElement).closest('.au-del');
+    if (del && rowsEl.querySelectorAll('.au-row').length > 1) {
+      del.closest('.au-row')?.remove();
+      calcAU();
+    }
+  });
+  calcAU();
+</script>

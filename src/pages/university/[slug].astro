@@ -20,19 +20,50 @@ const maxGPA = systemInfo.maxGPA;
 
 // Build pre-rendered conversion chart rows unique to this university's exact formula
 const samplePoints =
-  maxGPA === 10
-    ? [5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0]
-    : maxGPA === 9
-      ? [4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0]
-      : maxGPA === 7
-        ? [4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0]
-        : maxGPA === 5
-          ? [2.5, 3.0, 3.5, 4.0, 4.25, 4.5, 4.75, 5.0]
-          : maxGPA === 4.33
-            ? [2.0, 2.5, 2.75, 3.0, 3.33, 3.67, 4.0, 4.33]
-            : [2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0];
+  maxGPA === 12
+    ? [4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]
+    : maxGPA === 10
+      ? [5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0]
+      : maxGPA === 9
+        ? [4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0]
+        : maxGPA === 7
+          ? [4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0]
+          : maxGPA === 5
+            ? [2.5, 3.0, 3.5, 4.0, 4.25, 4.5, 4.75, 5.0]
+            : maxGPA === 4.33
+              ? [2.0, 2.5, 2.75, 3.0, 3.33, 3.67, 4.0, 4.33]
+              : [2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0];
 
 function getStandingLabel(pct: number): string {
+  if (uni.country === 'United States' || uni.country === 'Canada') {
+    if (pct >= 93) return 'Summa Cum Laude / First-Class Honours';
+    if (pct >= 88) return "Magna Cum Laude / Dean's List";
+    if (pct >= 80) return 'Cum Laude / Honours Standing';
+    if (pct >= 70) return 'Good Academic Standing';
+    if (pct >= 60) return 'Satisfactory Pass';
+    return 'Academic Probation / Fail';
+  }
+  if (uni.country === 'United Kingdom') {
+    if (pct >= 70) return 'First Class Honours (1st)';
+    if (pct >= 60) return 'Upper Second-Class Honours (2:1)';
+    if (pct >= 50) return 'Lower Second-Class Honours (2:2)';
+    if (pct >= 40) return 'Third-Class Honours (3rd)';
+    return 'Fail';
+  }
+  if (uni.country === 'Australia') {
+    if (pct >= 85) return 'High Distinction (HD)';
+    if (pct >= 75) return 'Distinction (D)';
+    if (pct >= 65) return 'Credit (CR)';
+    if (pct >= 50) return 'Pass (PS)';
+    return 'Fail (F)';
+  }
+  if (uni.country === 'Germany') {
+    if (pct >= 90) return 'Sehr Gut (1.0–1.5)';
+    if (pct >= 75) return 'Gut (1.6–2.5)';
+    if (pct >= 60) return 'Befriedigend (2.6–3.5)';
+    if (pct >= 50) return 'Ausreichend (3.6–4.0)';
+    return 'Nicht Ausreichend (5.0)';
+  }
   if (pct >= 75) return 'First Class with Distinction';
   if (pct >= 60) return 'First Class / Division';
   if (pct >= 50) return 'Second Class / Division';
@@ -51,12 +82,60 @@ const conversionChart = samplePoints.map((val) => {
 });
 
 // Worked example values tailored to this university's scale & exact formula
-const exampleGpa = maxGPA === 10 ? 8.25 : maxGPA === 9 ? 7.5 : maxGPA === 7 ? 6.0 : maxGPA === 5 ? 4.2 : 3.5;
+const exampleGpa = maxGPA === 12 ? 10.5 : maxGPA === 10 ? 8.25 : maxGPA === 9 ? 7.5 : maxGPA === 7 ? 6.0 : maxGPA === 5 ? 4.2 : 3.5;
 const examplePct = Math.max(0, Math.min(100, cgpaToPercentage(conversionRule, exampleGpa) ?? 0)).toFixed(2);
-const faqGpaA = maxGPA === 10 ? 7.5 : maxGPA === 9 ? 7.0 : maxGPA === 7 ? 5.5 : maxGPA === 5 ? 4.0 : 3.2;
+const faqGpaA = maxGPA === 12 ? 9.5 : maxGPA === 10 ? 7.5 : maxGPA === 9 ? 7.0 : maxGPA === 7 ? 5.5 : maxGPA === 5 ? 4.0 : 3.2;
 const faqPctA = Math.max(0, Math.min(100, cgpaToPercentage(conversionRule, faqGpaA) ?? 0)).toFixed(2);
-const faqGpaB = maxGPA === 10 ? 8.5 : maxGPA === 9 ? 8.0 : maxGPA === 7 ? 6.5 : maxGPA === 5 ? 4.5 : 3.7;
+const faqGpaB = maxGPA === 12 ? 11.0 : maxGPA === 10 ? 8.5 : maxGPA === 9 ? 8.0 : maxGPA === 7 ? 6.5 : maxGPA === 5 ? 4.5 : 3.7;
 const faqPctB = Math.max(0, Math.min(100, cgpaToPercentage(conversionRule, faqGpaB) ?? 0)).toFixed(2);
+
+// Regional SEO localization for high-RPM Tier-1 countries
+const isUS = uni.country === 'United States';
+const isUK = uni.country === 'United Kingdom';
+const isCA = uni.country === 'Canada';
+const isAU = uni.country === 'Australia';
+const isDE = uni.country === 'Germany';
+const isTier1 = isUS || isUK || isCA || isAU || isDE || uni.country === 'New Zealand' || uni.country === 'Singapore';
+
+const regionalTool = isDE
+  ? { label: 'German Grade Calculator (Modified Bavarian Formula)', href: '/german-grade-calculator/' }
+  : isUK
+    ? { label: 'UK University Degree Classification Calculator (1st / 2:1 / 2:2)', href: '/uk-grade-calculator/' }
+    : isAU
+      ? { label: 'Australian WAM & 7-Point GPA Calculator', href: '/australia-wam-gpa-calculator/' }
+      : isCA
+        ? { label: 'Canadian GPA Calculator (4.0, 4.33, 9.0 & 12.0 Scales)', href: '/canadian-gpa-calculator/' }
+        : isUS
+          ? { label: 'US College GPA & Final Grade Calculators', href: '/gpa-calculator/' }
+          : null;
+
+const h1Suffix = isUK
+  ? 'UK Degree Classification & GPA Calculator'
+  : isAU
+    ? 'WAM & 7-Point GPA Calculator'
+    : isDE
+      ? 'German Grade & ECTS GPA Calculator'
+      : isUS || isCA
+        ? `GPA Calculator (${maxGPA}.0 Scale)`
+        : 'CGPA to Percentage & SGPA Calculator';
+
+const title = isUK
+  ? `${uni.abbreviation} Grade & UK Degree Classification Calculator (1st / 2:1)`
+  : isAU
+    ? `${uni.abbreviation} WAM & 7-Point GPA Calculator (${uni.country})`
+    : isDE
+      ? `${uni.abbreviation} German Grade & ECTS Calculator (Bavarian Formula)`
+      : isUS || isCA
+        ? `${uni.abbreviation} GPA Calculator (${maxGPA}.0 Scale) — Cumulative & Semester GPA`
+        : `${uni.abbreviation} CGPA to Percentage & SGPA Calculator (Official Formula)`;
+
+const description = isTier1
+  ? `Free ${uni.name} (${uni.abbreviation}) GPA calculator on the official ${maxGPA}-point ${systemInfo.shortName} scale. Calculate semester GPA, cumulative GPA, grade standing, and percentage conversion instantly.`
+  : `Convert ${uni.abbreviation} CGPA or SGPA to percentage using the official ${ruleInfo.formula} formula. Includes interactive ${uni.name} CGPA calculator, grade chart, and worked examples.`;
+
+const keywords = isTier1
+  ? `${uni.abbreviation} gpa calculator, ${uni.name} gpa calculator, ${uni.abbreviation} grade calculator, ${uni.abbreviation} grading scale, ${uni.abbreviation} cumulative gpa, ${uni.country} university gpa calculator`
+  : `${uni.abbreviation} cgpa to percentage, ${uni.abbreviation} sgpa to percentage, ${uni.name} cgpa calculator, ${uni.abbreviation} cgpa calculator, ${uni.abbreviation} grading system, ${uni.abbreviation} percentage formula`;
 
 // Related universities for strong internal linking mesh (deterministic per university)
 const sameCountryUnis = universities.filter((u) => !u.isBoard && u.slug !== uni.slug && u.country === uni.country);
@@ -68,35 +147,59 @@ for (let i = 0; i < Math.min(6, allPeers.length); i++) {
   relatedUniversities.push(allPeers[(currentIdx + i) % allPeers.length]);
 }
 
-const title = `${uni.abbreviation} CGPA to Percentage & SGPA Calculator (Official Formula)`;
-const description = `Convert ${uni.abbreviation} CGPA or SGPA to percentage using the official ${ruleInfo.formula} formula. Includes interactive ${uni.name} CGPA calculator, grade chart, and worked examples.`;
-
-const faqs = [
-  {
-    question: `How do I convert ${uni.abbreviation} CGPA to percentage?`,
-    answer: `For ${uni.name} (${uni.abbreviation}), use the formula: ${ruleInfo.formula}. For example, a CGPA of ${exampleGpa} equals ${examplePct}%. ${officialNote}`
-  },
-  {
-    question: `What is ${faqGpaA} CGPA in percentage at ${uni.abbreviation}?`,
-    answer: `Using the ${uni.abbreviation} conversion formula (${ruleInfo.formula}), a ${faqGpaA} CGPA (or SGPA) converts to ${faqPctA}%.`
-  },
-  {
-    question: `What is ${faqGpaB} CGPA in percentage at ${uni.abbreviation}?`,
-    answer: `At ${uni.name}, ${faqGpaB} CGPA converts to ${faqPctB}% using the formula ${ruleInfo.formula}.`
-  },
-  {
-    question: `How is ${uni.abbreviation} CGPA calculated from semester SGPAs?`,
-    answer: `Your ${uni.abbreviation} CGPA is the credit-weighted average of all semester SGPAs: CGPA = Σ(Semester SGPA × Semester Credits) ÷ Σ(Semester Credits). Use the Semester-Wise CGPA tab above to calculate it instantly.`
-  },
-  {
-    question: `How is ${uni.abbreviation} SGPA calculated for a single semester?`,
-    answer: `${uni.abbreviation} SGPA is calculated by multiplying each subject's grade points (on the ${maxGPA}-point ${systemInfo.shortName} scale) by its credit hours, summing those values, and dividing by total semester credits.`
-  },
-  {
-    question: `How do I convert percentage back to ${uni.abbreviation} CGPA?`,
-    answer: `Use the reverse formula: ${ruleInfo.reverseFormula}. You can also toggle to "Percentage → CGPA" inside the converter above to calculate it automatically.`
-  }
-];
+const faqs = isTier1
+  ? [
+      {
+        question: `How do I calculate my ${uni.abbreviation} GPA?`,
+        answer: `At ${uni.name} (${uni.abbreviation}), grades are weighted by course credits on the ${maxGPA}-point ${systemInfo.shortName} scale. Multiply each course's grade points by its credit hours, sum them, and divide by total attempted credits.`
+      },
+      {
+        question: `What is a ${faqGpaA} GPA at ${uni.abbreviation} in percentage?`,
+        answer: `On the ${uni.abbreviation} ${maxGPA}-point scale (${ruleInfo.formula}), a ${faqGpaA} GPA corresponds to approximately ${faqPctA}% (${getStandingLabel(parseFloat(faqPctA))}).`
+      },
+      {
+        question: `What is a ${faqGpaB} GPA at ${uni.abbreviation}?`,
+        answer: `A ${faqGpaB} out of ${maxGPA} at ${uni.name} equals approximately ${faqPctB}%, placing you in the ${getStandingLabel(parseFloat(faqPctB))} standing band.`
+      },
+      {
+        question: `How does ${uni.abbreviation} calculate cumulative GPA across semesters?`,
+        answer: `Cumulative GPA at ${uni.abbreviation} equals Total Quality Points earned across all terms divided by Total Credits completed. Switch to the Cumulative CGPA tab above to combine multiple terms.`
+      },
+      {
+        question: `Can I convert my ${uni.abbreviation} GPA to US 4.0 GPA or German grade?`,
+        answer: `Yes — use our Universal GPA Converter or German Grade Calculator (Modified Bavarian Formula) to translate ${uni.abbreviation} transcripts for US, UK, Canadian, Australian, or German graduate admissions.`
+      },
+      {
+        question: `What GPA is considered good at ${uni.abbreviation}?`,
+        answer: `At ${uni.name}, earning ${exampleGpa} out of ${maxGPA} (~${examplePct}%, ${getStandingLabel(parseFloat(examplePct))}) is widely regarded as strong academic standing for honours, scholarships, and graduate school admissions.`
+      }
+    ]
+  : [
+      {
+        question: `How do I convert ${uni.abbreviation} CGPA to percentage?`,
+        answer: `For ${uni.name} (${uni.abbreviation}), use the formula: ${ruleInfo.formula}. For example, a CGPA of ${exampleGpa} equals ${examplePct}%. ${officialNote}`
+      },
+      {
+        question: `What is ${faqGpaA} CGPA in percentage at ${uni.abbreviation}?`,
+        answer: `Using the ${uni.abbreviation} conversion formula (${ruleInfo.formula}), a ${faqGpaA} CGPA (or SGPA) converts to ${faqPctA}%.`
+      },
+      {
+        question: `What is ${faqGpaB} CGPA in percentage at ${uni.abbreviation}?`,
+        answer: `At ${uni.name}, ${faqGpaB} CGPA converts to ${faqPctB}% using the formula ${ruleInfo.formula}.`
+      },
+      {
+        question: `How is ${uni.abbreviation} CGPA calculated from semester SGPAs?`,
+        answer: `Your ${uni.abbreviation} CGPA is the credit-weighted average of all semester SGPAs: CGPA = Σ(Semester SGPA × Semester Credits) ÷ Σ(Semester Credits). Use the Semester-Wise CGPA tab above to calculate it instantly.`
+      },
+      {
+        question: `How is ${uni.abbreviation} SGPA calculated for a single semester?`,
+        answer: `${uni.abbreviation} SGPA is calculated by multiplying each subject's grade points (on the ${maxGPA}-point ${systemInfo.shortName} scale) by its credit hours, summing those values, and dividing by total semester credits.`
+      },
+      {
+        question: `How do I convert percentage back to ${uni.abbreviation} CGPA?`,
+        answer: `Use the reverse formula: ${ruleInfo.reverseFormula}. You can also toggle to "Percentage → CGPA" inside the converter above to calculate it automatically.`
+      }
+    ];
 
 const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
   return [
@@ -120,7 +223,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
   title={title}
   description={description}
   canonicalPath={`/university/${uni.slug}/`}
-  keywords={`${uni.abbreviation} cgpa to percentage, ${uni.abbreviation} sgpa to percentage, ${uni.name} cgpa calculator, ${uni.abbreviation} cgpa calculator, ${uni.abbreviation} grading system, ${uni.abbreviation} percentage formula`}
+  keywords={keywords}
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -128,7 +231,7 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
     { name: `${uni.abbreviation} Calculator`, url: `/university/${uni.slug}/` }
   ]}
   webApp={{
-    name: `${uni.name} CGPA to Percentage & SGPA Calculator`,
+    name: `${uni.name} ${h1Suffix}`,
     description: description
   }}
 >
@@ -167,11 +270,24 @@ const systemEntries = Object.entries(gradingSystems).filter(([key]) => {
       <span class="font-mono">{ruleInfo.formula}</span>
     </div>
     <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.15] mb-4">
-      {uni.name} <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">CGPA to Percentage &amp; SGPA Calculator</span>
+      {uni.name} <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">{h1Suffix}</span>
     </h1>
     <p class="text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed mb-6">
-      Instantly convert {uni.abbreviation} CGPA or SGPA to percentage, or calculate your semester-wise CGPA and course-wise SGPA using the official {uni.name} ({uni.location}) grading scale.
+      {isTier1
+        ? `Calculate your ${uni.abbreviation} semester GPA, cumulative GPA, or convert ${uni.name} (${uni.location}) grades to percentage on the official ${maxGPA}-point ${systemInfo.shortName} scale.`
+        : `Instantly convert ${uni.abbreviation} CGPA or SGPA to percentage, or calculate your semester-wise CGPA and course-wise SGPA using the official ${uni.name} (${uni.location}) grading scale.`}
     </p>
+    {regionalTool && (
+      <div class="mb-5">
+        <a
+          href={regionalTool.href}
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-900/50 text-xs sm:text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:border-indigo-500 transition-colors"
+        >
+          <span>Also try our dedicated {regionalTool.label}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    )}
     <div class="p-5 rounded-xl bg-neutral-100/60 dark:bg-neutral-900/40 border border-neutral-200/70 dark:border-neutral-800/70 max-w-3xl text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
       <div class="mb-2">
         <span class="font-semibold text-neutral-800 dark:text-neutral-200">Official {uni.abbreviation} Formula:</span> {officialNote}

@@ -4,7 +4,13 @@
 
 ## Core Calculators
 
-- [Home](https://cgpahelper.com/): Quick CGPA, SGPA, and percentage conversion hub
+- [Home](https://cgpahelper.com/): Quick GPA, CGPA, SGPA, and percentage conversion hub
+- [College & High School GPA Calculator (4.0 & 5.0)](https://cgpahelper.com/gpa-calculator/): US unweighted 4.0 and weighted 5.0 (AP/IB/Honors) GPA calculator plus Raise My GPA planner
+- [Final Grade Calculator](https://cgpahelper.com/final-grade-calculator/): Calculate the exact score needed on your final exam plus weighted class grade calculator
+- [German Grade Calculator (Modified Bavarian Formula)](https://cgpahelper.com/german-grade-calculator/): Convert CGPA, percentage, or US GPA into German 1.0–5.0 grades for uni-assist, TUM, RWTH Aachen, and TU Berlin
+- [UK University Grade & Degree Classification Calculator](https://cgpahelper.com/uk-grade-calculator/): Calculate First Class (1st), 2:1, 2:2, and Third honours classifications plus US 4.0 GPA equivalence
+- [Australian WAM & 7-Point GPA Calculator](https://cgpahelper.com/australia-wam-gpa-calculator/): Calculate Australian Weighted Average Mark (WAM), 7.0 GPA (HD/D/CR/PS), and US 4.0 equivalent
+- [Canadian GPA & OMSAS 4.0 Calculator](https://cgpahelper.com/canadian-gpa-calculator/): Convert between OMSAS 4.0, 4.33 (SFU/BC), York 9.0, McMaster 12.0, and percentage marks
 - [CGPA Calculator](https://cgpahelper.com/cgpa-calculator/): Calculate cumulative CGPA, semester SGPA, and percentage with official university grading scales
 - [CGPA to Percentage Calculator](https://cgpahelper.com/cgpa-to-percentage/): Convert CGPA to percentage with official CBSE, UGC, VTU, MAKAUT, Mumbai University, SPPU, GTU, and 4.0 formulas
 - [Percentage to CGPA Calculator](https://cgpahelper.com/percentage-to-cgpa/): Convert percentage marks back into 10-point, 4.0, or 5.0 CGPA
@@ -15,7 +21,7 @@
 - [ICSE & Board Percentage Calculator](https://cgpahelper.com/icse-percentage-calculator/): ICSE, CBSE, IGCSE, and State Board percentage calculator
 - [CGPA to GPA Converter](https://cgpahelper.com/cgpa-to-gpa-calculator/): Convert 10-point CGPA to 4.0 GPA and vice versa
 - [Universal GPA Converter](https://cgpahelper.com/universal-gpa-converter/): Course-by-course transcript conversion across US, UK, ECTS, Canada, India, and Australia scales
-- [University Directory](https://cgpahelper.com/universities/): 120+ university-specific CGPA, SGPA, and percentage calculators
+- [University Directory](https://cgpahelper.com/universities/): 165+ university-specific GPA, CGPA, SGPA, WAM, and percentage calculators
 - [CGPA vs SGPA Guide](https://cgpahelper.com/cgpa-vs-sgpa/): Complete explanation and interactive compounding simulator
 - [Academic Blog](https://cgpahelper.com/blog/): Guides on grading systems, conversions, and GPA strategies
 

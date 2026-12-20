@@ -1,0 +1,324 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'UK University Grade & Degree Classification Calculator (First, 2:1, 2:2)';
+const description = 'Calculate your UK Honours degree classification (First Class, 2:1, 2:2, Third), weighted module average, final-year target mark, and US 4.0 GPA equivalent — free for all UK universities.';
+
+const ukBands = [
+  { band: 'First-Class Honours (1st)', range: '70% – 100%', usGpa: '3.7 – 4.0', desc: 'Highest UK undergraduate honours classification' },
+  { band: 'Upper Second-Class Honours (2:1)', range: '60% – 69%', usGpa: '3.3 – 3.6', desc: 'Standard requirement for graduate schemes & UK Masters' },
+  { band: 'Lower Second-Class Honours (2:2)', range: '50% – 59%', usGpa: '2.7 – 3.2', desc: 'Accepted by many employers and postgraduate courses' },
+  { band: 'Third-Class Honours (3rd)', range: '40% – 49%', usGpa: '2.0 – 2.6', desc: 'Minimum honours degree pass classification' },
+  { band: 'Fail / Ordinary Pass', range: '0% – 39%', usGpa: '< 2.0', desc: 'Below honours threshold (compensation may apply at 35–39%)' },
+];
+
+const ukUniversities = [
+  { name: 'Oxford', href: '/university/oxford-gpa-calculator/' },
+  { name: 'Cambridge', href: '/university/cambridge-gpa-calculator/' },
+  { name: 'Imperial College', href: '/university/imperial-gpa-calculator/' },
+  { name: 'UCL', href: '/university/ucl-gpa-calculator/' },
+  { name: 'Manchester', href: '/university/manchester-gpa-calculator/' },
+  { name: 'Edinburgh', href: '/university/edinburgh-gpa-calculator/' },
+  { name: "King's College London", href: '/university/kcl-gpa-calculator/' },
+  { name: 'Warwick', href: '/university/warwick-gpa-calculator/' },
+  { name: 'Bristol', href: '/university/bristol-gpa-calculator/' },
+  { name: 'Leeds', href: '/university/leeds-gpa-calculator/' },
+  { name: 'Birmingham', href: '/university/birmingham-gpa-calculator/' },
+  { name: 'LSE', href: '/university/lse-gpa-calculator/' },
+];
+
+const faqs = [
+  {
+    question: 'How is a UK Honours degree classification calculated?',
+    answer: 'Most 3-year English and Welsh honours degrees weight Year 1 at 0% (pass only), Year 2 at 33% or 40%, and Year 3 (including dissertation) at 67% or 60%. Your credit-weighted module average in each year is multiplied by its year weighting to produce your final overall percentage.'
+  },
+  {
+    question: 'What percentage do I need for a First Class (1st) or 2:1 in the UK?',
+    answer: 'Across UK universities, 70% and above earns a First-Class Honours (1st), 60%–69% earns an Upper Second-Class Honours (2:1), 50%–59% earns a Lower Second (2:2), and 40%–49% earns a Third-Class Honours (3rd). Some universities apply borderline rounding (e.g., 69.5% or 68%+ with half of final-year credits at 70%+).'
+  },
+  {
+    question: 'What is a UK 2:1 equivalent to in US 4.0 GPA?',
+    answer: 'According to Fulbright Commission and WES guidelines, a UK Upper Second-Class Honours (2:1, 60–69%) generally converts to a 3.3–3.6 US GPA, while a First-Class Honours (70%+) converts to a 3.7–4.0 US GPA.'
+  },
+  {
+    question: 'How much is a dissertation worth in a UK degree?',
+    answer: 'A final-year undergraduate dissertation is typically worth 30, 40, or 60 credits out of 120 final-year credits (25%–50% of Year 3). Enter your dissertation as a module with its credit weighting above to see its exact impact on your classification.'
+  },
+  {
+    question: 'Do Scottish 4-year Honours degrees use different weightings?',
+    answer: 'Yes. Scottish universities (such as Edinburgh and Glasgow) typically weight Years 1 and 2 as progression years (0%) and calculate your Honours classification from Year 3 (Junior Honours, 40% or 50%) and Year 4 (Senior Honours, 60% or 50%).'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/uk-grade-calculator/"
+  keywords="uk university grade calculator, uk degree classification calculator, first class calculator, 2:1 degree calculator, uk module grade calculator, dissertation grade calculator, uk grade to us gpa"
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'UK Grade Calculator', url: '/uk-grade-calculator/' }
+  ]}
+  webApp={{
+    name: 'UK University Grade & Degree Classification Calculator',
+    description: description
+  }}
+>
+  <section class="container-page pt-10 pb-14">
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs text-neutral-500">
+      <a href="/" class="hover:text-indigo-600">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-neutral-800 dark:text-neutral-200 font-medium">UK University Grade Calculator</span>
+    </nav>
+
+    <div class="max-w-3xl mb-10">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/40 mb-4">
+        United Kingdom Honours • 1st / 2:1 / 2:2 / 3rd + US GPA
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4">
+        UK University <span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Grade &amp; Degree Calculator</span>
+      </h1>
+      <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Calculate your UK Honours degree classification from module credits and marks, check what grade you need in Year 3 to hit a <strong>First (70%+)</strong> or <strong>2:1 (60%+)</strong>, and see your instant US 4.0 GPA equivalent.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Module & Year Weight Calculator -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Module Calculator -->
+        <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-100 dark:border-neutral-800">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">Module / Year Credit Calculator</h2>
+            <button id="uk-add-row" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 transition-colors">
+              + Add Module
+            </button>
+          </div>
+
+          <div id="uk-rows" class="space-y-3">
+            <div class="uk-row grid grid-cols-12 gap-2 items-center">
+              <input type="text" value="Module 1 (Core)" aria-label="Module name" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+              <input type="number" min="1" max="120" value="20" aria-label="Credits" class="uk-credits col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" placeholder="Credits" />
+              <input type="number" min="0" max="100" step="0.1" value="68" aria-label="Mark percent" class="uk-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" placeholder="Mark %" />
+              <button type="button" class="uk-remove col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold" aria-label="Remove row">&times;</button>
+            </div>
+            <div class="uk-row grid grid-cols-12 gap-2 items-center">
+              <input type="text" value="Module 2 (Option)" aria-label="Module name" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+              <input type="number" min="1" max="120" value="20" aria-label="Credits" class="uk-credits col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+              <input type="number" min="0" max="100" step="0.1" value="72" aria-label="Mark percent" class="uk-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+              <button type="button" class="uk-remove col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold" aria-label="Remove row">&times;</button>
+            </div>
+            <div class="uk-row grid grid-cols-12 gap-2 items-center">
+              <input type="text" value="Module 3 (Core)" aria-label="Module name" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+              <input type="number" min="1" max="120" value="40" aria-label="Credits" class="uk-credits col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+              <input type="number" min="0" max="100" step="0.1" value="65" aria-label="Mark percent" class="uk-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+              <button type="button" class="uk-remove col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold" aria-label="Remove row">&times;</button>
+            </div>
+            <div class="uk-row grid grid-cols-12 gap-2 items-center">
+              <input type="text" value="Dissertation / Project" aria-label="Module name" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+              <input type="number" min="1" max="120" value="40" aria-label="Credits" class="uk-credits col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+              <input type="number" min="0" max="100" step="0.1" value="74" aria-label="Mark percent" class="uk-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+              <button type="button" class="uk-remove col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold" aria-label="Remove row">&times;</button>
+            </div>
+          </div>
+          <p class="text-[11px] font-mono text-neutral-400">Columns: Module Name | Credits (e.g., 15, 20, 30, 40) | Percentage Mark (%)</p>
+        </div>
+
+        <!-- Year Weighting Target Calculator -->
+        <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm space-y-4">
+          <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">What Do I Need in Final Year for a First (70%) or 2:1 (60%)?</h2>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label for="uk-y2-avg" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Year 2 Average (%)</label>
+              <input id="uk-y2-avg" type="number" step="0.1" min="0" max="100" value="64" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3.5 py-2.5 text-lg font-bold tabular-nums" />
+            </div>
+            <div>
+              <label for="uk-y2-weight" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Year 2 Weight (%)</label>
+              <select id="uk-y2-weight" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                <option value="25">25% Year 2 / 75% Year 3</option>
+                <option value="33.33" selected>33% Year 2 / 67% Year 3 (1:2)</option>
+                <option value="40">40% Year 2 / 60% Year 3</option>
+                <option value="50">50% Year 2 / 50% Year 3</option>
+              </select>
+            </div>
+            <div>
+              <label for="uk-target-class" class="block text-xs font-mono uppercase text-neutral-500 mb-1.5">Target Classification</label>
+              <select id="uk-target-class" class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                <option value="70" selected>First Class (70%)</option>
+                <option value="60">Upper Second 2:1 (60%)</option>
+                <option value="50">Lower Second 2:2 (50%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-medium text-neutral-700 dark:text-neutral-300">Required Final-Year Average:</span>
+            <span id="uk-needed-y3" class="text-2xl font-bold tabular-nums text-indigo-700 dark:text-indigo-300">73.0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Result Card -->
+      <div class="lg:col-span-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-7 shadow-sm text-center space-y-4 sticky top-20">
+        <p class="text-xs font-mono uppercase tracking-wider text-neutral-500">Weighted Average Mark</p>
+        <p id="uk-avg" class="text-5xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">69.67%</p>
+        <div id="uk-class-badge" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300">
+          Upper Second-Class Honours (2:1)
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-4 border-t border-neutral-100 dark:border-neutral-800 text-left">
+          <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950">
+            <p class="text-[11px] font-mono text-neutral-500">Total Credits</p>
+            <p id="uk-total-credits" class="text-lg font-bold tabular-nums">120</p>
+          </div>
+          <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950">
+            <p class="text-[11px] font-mono text-neutral-500">Est. US 4.0 GPA</p>
+            <p id="uk-us-gpa" class="text-lg font-bold tabular-nums text-emerald-600 dark:text-emerald-400">3.65</p>
+          </div>
+        </div>
+        <a href="/universal-gpa-converter/" class="block w-full py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-indigo-600 hover:text-white text-xs font-semibold transition-colors">
+          Convert UK Degree to US / German GPA &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Classification Chart -->
+    <div class="mt-12 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-2xl font-semibold tracking-tight mb-5">UK Degree Classification &amp; US GPA Conversion Table</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200 dark:border-neutral-800 text-left font-mono text-xs uppercase text-neutral-400">
+              <th class="py-2.5 pr-4">UK Classification</th>
+              <th class="py-2.5 pr-4">Mark Range</th>
+              <th class="py-2.5 pr-4">US 4.0 GPA Equivalent</th>
+              <th class="py-2.5">Standing Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ukBands.map((b) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-800/50 last:border-0">
+                <td class="py-2.5 pr-4 font-semibold text-neutral-900 dark:text-white">{b.band}</td>
+                <td class="py-2.5 pr-4 font-mono text-indigo-600 dark:text-indigo-400 font-semibold">{b.range}</td>
+                <td class="py-2.5 pr-4 font-mono">{b.usGpa}</td>
+                <td class="py-2.5 text-neutral-500 dark:text-neutral-400">{b.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UK Universities -->
+    <div class="mt-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <h2 class="text-xl font-semibold tracking-tight mb-4">UK Russell Group &amp; University Grade Calculators</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        {ukUniversities.map((u) => (
+          <a href={u.href} class="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            {u.name} &rarr;
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="mt-12 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-semibold tracking-tight text-center mb-6">UK University Grade FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <details class="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 text-sm font-medium select-none">
+              {faq.question}
+              <svg class="w-5 h-5 text-neutral-400 transition-transform duration-200 group-open:rotate-180 shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed -mt-1">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const rowsWrap = document.getElementById('uk-rows')!;
+  const addBtn = document.getElementById('uk-add-row')!;
+  const avgEl = document.getElementById('uk-avg')!;
+  const badgeEl = document.getElementById('uk-class-badge')!;
+  const totalCreditsEl = document.getElementById('uk-total-credits')!;
+  const usGpaEl = document.getElementById('uk-us-gpa')!;
+  const y2AvgEl = document.getElementById('uk-y2-avg') as HTMLInputElement;
+  const y2WeightEl = document.getElementById('uk-y2-weight') as HTMLSelectElement;
+  const targetClassEl = document.getElementById('uk-target-class') as HTMLSelectElement;
+  const neededY3El = document.getElementById('uk-needed-y3')!;
+
+  function ukMarkToUsGpa(pct: number): string {
+    if (pct >= 70) return Math.min(4.0, 3.7 + ((pct - 70) / 30) * 0.3).toFixed(2);
+    if (pct >= 60) return (3.3 + ((pct - 60) / 10) * 0.4).toFixed(2);
+    if (pct >= 50) return (2.7 + ((pct - 50) / 10) * 0.6).toFixed(2);
+    if (pct >= 40) return (2.0 + ((pct - 40) / 10) * 0.7).toFixed(2);
+    return Math.max(0, (pct / 40) * 1.9).toFixed(2);
+  }
+
+  function calcUK() {
+    let sum = 0;
+    let credits = 0;
+    rowsWrap.querySelectorAll('.uk-row').forEach((row) => {
+      const c = parseFloat((row.querySelector('.uk-credits') as HTMLInputElement)?.value || '0');
+      const m = parseFloat((row.querySelector('.uk-mark') as HTMLInputElement)?.value || '0');
+      if (c > 0 && !isNaN(m)) {
+        sum += c * m;
+        credits += c;
+      }
+    });
+    const avg = credits > 0 ? sum / credits : 0;
+    avgEl.textContent = `${avg.toFixed(2)}%`;
+    totalCreditsEl.textContent = String(credits);
+    usGpaEl.textContent = ukMarkToUsGpa(avg);
+
+    if (avg >= 70) badgeEl.textContent = 'First-Class Honours (1st)';
+    else if (avg >= 60) badgeEl.textContent = 'Upper Second-Class Honours (2:1)';
+    else if (avg >= 50) badgeEl.textContent = 'Lower Second-Class Honours (2:2)';
+    else if (avg >= 40) badgeEl.textContent = 'Third-Class Honours (3rd)';
+    else badgeEl.textContent = 'Below Honours Threshold';
+  }
+
+  function calcTargetY3() {
+    const y2 = parseFloat(y2AvgEl.value || '0');
+    const w2 = parseFloat(y2WeightEl.value || '33.33') / 100;
+    const w3 = 1 - w2;
+    const target = parseFloat(targetClassEl.value || '70');
+    const needed = (target - y2 * w2) / w3;
+    if (needed > 100) neededY3El.textContent = `${needed.toFixed(1)}% (Above 100%)`;
+    else if (needed <= 0) neededY3El.textContent = 'Already Achieved!';
+    else neededY3El.textContent = `${needed.toFixed(1)}%`;
+  }
+
+  addBtn.addEventListener('click', () => {
+    const count = rowsWrap.querySelectorAll('.uk-row').length + 1;
+    const div = document.createElement('div');
+    div.className = 'uk-row grid grid-cols-12 gap-2 items-center';
+    div.innerHTML = `
+      <input type="text" value="Module ${count}" aria-label="Module name" class="col-span-5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm" />
+      <input type="number" min="1" max="120" value="20" aria-label="Credits" class="uk-credits col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono" />
+      <input type="number" min="0" max="100" step="0.1" value="65" aria-label="Mark percent" class="uk-mark col-span-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm font-mono font-semibold" />
+      <button type="button" class="uk-remove col-span-1 text-neutral-400 hover:text-red-500 text-lg font-bold" aria-label="Remove row">&times;</button>
+    `;
+    rowsWrap.appendChild(div);
+    calcUK();
+  });
+
+  rowsWrap.addEventListener('input', calcUK);
+  rowsWrap.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.uk-remove');
+    if (btn && rowsWrap.querySelectorAll('.uk-row').length > 1) {
+      btn.closest('.uk-row')?.remove();
+      calcUK();
+    }
+  });
+
+  [y2AvgEl, y2WeightEl, targetClassEl].forEach((el) => el.addEventListener('input', calcTargetY3));
+  calcUK();
+  calcTargetY3();
+</script>
